@@ -67,7 +67,8 @@ const WINDOWS = {
 
 // ElevenLabs voices for each character (voice ids are not secret). One voice
 // speaks both English and Turkish, so KAŞİF sounds the same in both.
-const VOICES = { kasif: '', nova: '' };
+// Chosen by ear: Liam (energetic, young) for KAŞİF, Alice (clear teacher) for NOVA.
+const VOICES = { kasif: 'TX3LPaxmHKxFdv7VOQHJ', nova: 'Xb7hH8MSUJpSbSDYk0k2' };
 // The voices already have character, so the effects are light. Eleven v4 takes
 // only stability and similarity; lower stability = more expressive.
 const ELEVEN = {
