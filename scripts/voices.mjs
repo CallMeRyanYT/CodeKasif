@@ -9,10 +9,9 @@
 //   node scripts/voices.mjs --provider windows   use the offline Windows voices instead
 //   node scripts/voices.mjs --only kasif    only KAŞİF's lines (or: nova)
 //
-// ElevenLabs settings go in .env (never committed):
-//   ELEVENLABS_API_KEY=...
-//   ELEVENLABS_VOICE_KASIF=<voice id>   optional; see --list-voices
-//   ELEVENLABS_VOICE_NOVA=<voice id>    optional
+// The ElevenLabs key lives in .env.local (never committed; made by
+// `npx @elevenlabs/cli onboard init`). The voices are chosen below (VOICES);
+// ELEVENLABS_VOICE_KASIF / ELEVENLABS_VOICE_NOVA can override them.
 //
 // Raw ElevenLabs audio is kept in .voice-cache/, so changing the sound effects
 // or speed later re-processes the files without spending credits again.
@@ -39,15 +38,8 @@ const args = process.argv.slice(2);
 const flag = name => args.includes(name);
 const option = name => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
 
-/** Reads KEY=value lines from .env without printing or logging any value. */
-function loadEnv(path = '.env') {
-  if (!existsSync(path)) return;
-  for (const line of readFileSync(path, 'utf8').split(/\r?\n/)) {
-    const match = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
-    if (match && !process.env[match[1]]) process.env[match[1]] = match[2].replace(/^(['"])(.*)\1$/, '$2');
-  }
-}
-loadEnv();
+// Loads ELEVENLABS_API_KEY from .env.local (or .env) without printing it.
+for (const file of ['.env.local', '.env']) if (existsSync(file)) process.loadEnvFile(file);
 
 const ELEVEN_KEY = process.env.ELEVENLABS_API_KEY || '';
 const PROVIDER = option('--provider') || (ELEVEN_KEY ? 'elevenlabs' : 'windows');
@@ -69,20 +61,23 @@ const WINDOWS = {
   }
 };
 
-// ElevenLabs: the voices already have character, so the effects are light.
-// One multilingual voice speaks both English and Turkish, so KAŞİF sounds the same in both.
+// ElevenLabs voices for each character (voice ids are not secret). One voice
+// speaks both English and Turkish, so KAŞİF sounds the same in both.
+const VOICES = { kasif: '', nova: '' };
+// The voices already have character, so the effects are light. Eleven v4 takes
+// only stability and similarity; lower stability = more expressive.
 const ELEVEN = {
-  model: 'eleven_multilingual_v2',
+  model: 'eleven_v4',
   kasif: {
-    voice: process.env.ELEVENLABS_VOICE_KASIF || '',
-    settings: { stability: 0.4, similarity_boost: 0.8, style: 0.45, use_speaker_boost: true },
+    voice: process.env.ELEVENLABS_VOICE_KASIF || VOICES.kasif,
+    settings: { stability: 0.4, similarityBoost: 0.8 },
     // A touch of robot: a very short metallic echo and a clean top end.
     filter: 'highpass=f=90,aecho=0.8:0.25:7:0.1',
     speed: 1.05
   },
   nova: {
-    voice: process.env.ELEVENLABS_VOICE_NOVA || '',
-    settings: { stability: 0.6, similarity_boost: 0.8, style: 0.2, use_speaker_boost: true },
+    voice: process.env.ELEVENLABS_VOICE_NOVA || VOICES.nova,
+    settings: { stability: 0.6, similarityBoost: 0.8 },
     // Mission control over the lab's speakers: a soft room echo.
     filter: 'highpass=f=100,aecho=0.8:0.5:45|90:0.14|0.07',
     speed: 1.0
@@ -92,29 +87,31 @@ const ELEVEN = {
 // Trim leading silence and shorten long sentence pauses to about a third of a second.
 const TRIM = 'silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.35:stop_threshold=-45dB:stop_silence=0.3';
 
-async function eleven(path, init = {}) {
-  for (let attempt = 0; ; attempt++) {
-    const response = await fetch(`https://api.elevenlabs.io${path}`, { ...init, headers: { 'xi-api-key': ELEVEN_KEY, ...(init.headers || {}) } });
-    if (response.ok) return response;
-    const body = await response.text().catch(() => '');
-    if ((response.status === 429 || response.status >= 500) && attempt < 4) { await new Promise(r => setTimeout(r, 2000 * (attempt + 1))); continue; }
-    if (response.status === 401) throw new Error('ElevenLabs refused the API key (401). Check ELEVENLABS_API_KEY in .env and that the key may use text-to-speech.');
-    throw new Error(`ElevenLabs ${response.status}: ${body.slice(0, 300)}`);
-  }
+let client = null;
+async function elevenClient() {
+  if (client) return client;
+  const { ElevenLabsClient } = await import('@elevenlabs/elevenlabs-js');
+  // The client reads ELEVENLABS_API_KEY from the environment.
+  return (client = new ElevenLabsClient());
 }
+const explain = error => error?.statusCode === 401 ? 'ElevenLabs refused the API key (401). Run `npx @elevenlabs/cli onboard check`.'
+  : error?.statusCode === 402 ? 'This voice needs a paid ElevenLabs plan (402). Pick a pre-made voice from --list-voices, or upgrade.'
+  : String(error?.message || error);
 
 if (flag('--list-voices')) {
-  if (!ELEVEN_KEY) { console.error('Add ELEVENLABS_API_KEY to .env first.'); process.exit(1); }
-  const { voices = [] } = await (await eleven('/v1/voices')).json();
+  if (!ELEVEN_KEY) { console.error('No ELEVENLABS_API_KEY in .env.local (run npx @elevenlabs/cli onboard init).'); process.exit(1); }
+  const { voices = [] } = await (await elevenClient()).voices.getAll();
   for (const v of voices) {
     const labels = Object.values(v.labels || {}).join(', ');
-    console.log(`${v.voice_id}  ${v.name}${labels ? `  (${labels})` : ''}`);
+    console.log(`${v.voiceId}  ${v.category || ''}  ${v.name}${labels ? `  (${labels})` : ''}`);
   }
   process.exit(0);
 }
 
 const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : { lines: {}, recorded: [] };
 const force = flag('--force'), dryRun = flag('--dry-run'), only = option('--only');
+// --ids intro-1,react-win-1: only these lines (for trying voices on a few samples).
+const ids = option('--ids')?.split(',');
 
 // Explorer mission tips are read aloud by KAŞİF; their files are named by the
 // text, so editing a level's tip makes a new file and the old one is removed.
@@ -136,9 +133,9 @@ if (!dryRun) for (const lang of ['en', 'tr']) {
 }
 
 if (PROVIDER === 'elevenlabs') {
-  if (!ELEVEN_KEY) { console.error('No ELEVENLABS_API_KEY in .env (or use --provider windows).'); process.exit(1); }
+  if (!ELEVEN_KEY) { console.error('No ELEVENLABS_API_KEY in .env.local (run npx @elevenlabs/cli onboard init, or use --provider windows).'); process.exit(1); }
   for (const who of ['kasif', 'nova']) {
-    if (!ELEVEN[who].voice && !dryRun) { console.error(`Pick a voice for ${who}: add ELEVENLABS_VOICE_${who.toUpperCase()}=<id> to .env (see --list-voices).`); process.exit(1); }
+    if (!ELEVEN[who].voice && !dryRun) { console.error(`Pick a voice for ${who}: set VOICES.${who} in scripts/voices.mjs (see --list-voices).`); process.exit(1); }
   }
 }
 
@@ -148,7 +145,7 @@ const setupFor = (who, lang) => PROVIDER === 'elevenlabs'
 
 const jobs = [];
 for (const [id, line] of Object.entries(lines)) {
-  if (line.who === 'you' || (only && line.who !== only)) continue;
+  if (line.who === 'you' || (only && line.who !== only) || (ids && !ids.includes(id))) continue;
   for (const lang of ['en', 'tr']) {
     const key = `${lang}/${id}`;
     if (manifest.recorded?.includes(key) || manifest.recorded?.includes(id)) continue;
@@ -166,7 +163,7 @@ for (const [id, line] of Object.entries(lines)) {
 if (!jobs.length) { console.log('All voice lines are up to date.'); process.exit(0); }
 
 // What ElevenLabs will charge: characters of lines not already in the cache.
-const rawKey = job => createHash('sha1').update(JSON.stringify([job.text, ELEVEN.model, job.setup.voice, job.setup.settings])).digest('hex');
+const rawKey = job => createHash('sha1').update(JSON.stringify([job.text, job.lang, ELEVEN.model, job.setup.voice, job.setup.settings])).digest('hex');
 const rawPath = job => join(CACHE, `${rawKey(job)}.mp3`);
 const uncached = PROVIDER === 'elevenlabs' ? jobs.filter(job => !existsSync(rawPath(job))) : jobs;
 const characters = uncached.reduce((sum, job) => sum + job.text.length, 0);
@@ -183,12 +180,14 @@ if (PROVIDER === 'elevenlabs') {
   const queue = [...uncached];
   await Promise.all([0, 1].map(async () => {
     for (let job = queue.shift(); job; job = queue.shift()) {
-      const response = await eleven(`/v1/text-to-speech/${job.setup.voice}?output_format=mp3_44100_128`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
-        body: JSON.stringify({ text: job.text, model_id: ELEVEN.model, voice_settings: job.setup.settings })
-      });
-      writeFileSync(rawPath(job), Buffer.from(await response.arrayBuffer()));
+      let audio;
+      try {
+        audio = await (await elevenClient()).textToSpeech.convert(job.setup.voice, {
+          text: job.text, modelId: ELEVEN.model, languageCode: job.lang,
+          voiceSettings: job.setup.settings, outputFormat: 'mp3_44100_128'
+        });
+      } catch (error) { throw new Error(`${job.key}: ${explain(error)}`); }
+      writeFileSync(rawPath(job), Buffer.from(await new Response(audio).arrayBuffer()));
       console.log(`  ${++done}/${uncached.length} ${job.key}`);
     }
   }));
