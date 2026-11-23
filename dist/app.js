@@ -217,18 +217,56 @@ function showStory() {
   const dialog = document.querySelector('dialog[open]');
   dialog?.classList.add('story-dialog');
 }
+function openChapters() { view = 'menu'; menuPage = 'chapters'; render(); window.scrollTo({ top: 0, behavior: 'instant' }); }
+// A new adventure starts with the explorer's name, which goes on the certificate.
+// Asked once per start of the app when no name is saved; it can be skipped.
+let nameAsked = false;
+function askNameFirst(next) {
+  if (nameAsked || readCertificateName()) return false;
+  nameAsked = true;
+  showDialog(`<span class="eyebrow">${text('NEW ADVENTURE', 'YENİ MACERA')}</span><h2>${text('What’s your name, explorer?', 'Adın ne, kâşif?')}</h2><p>${text('KAŞİF will write it on your certificate.', 'KAŞİF adını sertifikana yazacak.')}</p><form class="name-form"><input type="text" maxlength="40" autocomplete="off" spellcheck="false" data-explorer-name placeholder="${text('Your name', 'Adın')}" aria-label="${text('Your name', 'Adın')}"><button type="submit" class="primary dialog-primary">${text('Let’s go!', 'Haydi başlayalım!')}</button><button type="button" class="text-button" data-name-skip>${text('Skip', 'Atla')}</button></form>`);
+  const dialog = document.querySelector('dialog[open]');
+  dialog?.classList.add('name-dialog');
+  const input = dialog?.querySelector('[data-explorer-name]');
+  const go = () => { closeDialog(); next(); };
+  dialog?.querySelector('.name-form').addEventListener('submit', event => { event.preventDefault(); saveCertificateName(input.value); go(); });
+  dialog?.querySelector('[data-name-skip]').addEventListener('click', go);
+  setTimeout(() => input?.focus(), 60);
+  return true;
+}
 /** The Explorer certificate for finishing mission 15 (the rocket launch). */
 function showCertificate() {
   const missions = chapterMissionCount(0), stars = progress.stars.slice(0, missions);
-  const won = stars.filter(n => n > 0).length;
-  showDialog(`<button class="dialog-close icon-button" data-dialog="close" aria-label="${text('Close', 'Kapat')}">${icon('close')}</button>${certificateMarkup({ name: readCertificateName(), stars: stars.reduce((sum, n) => sum + n, 0), maxStars: missions * 3, crystals: won, missions, lang })}<button class="certificate-done" data-dialog="menu">${text('Back to the map', 'Haritaya dön')}</button>`);
+  const data = { name: readCertificateName(), stars: stars.reduce((sum, n) => sum + n, 0), maxStars: missions * 3, crystals: stars.filter(n => n > 0).length, missions, lang };
+  showDialog(`<button class="dialog-close icon-button" data-dialog="close" aria-label="${text('Close', 'Kapat')}">${icon('close')}</button>${certificateMarkup(data)}<div class="certificate-actions"><button class="certificate-pdf" data-certificate-pdf>⬇ ${text('Save as PDF', 'PDF olarak kaydet')}</button><button class="certificate-done" data-dialog="menu">${text('Back to the map', 'Haritaya dön')}</button></div>`);
   const dialog = document.querySelector('dialog[open]');
   dialog?.classList.add('certificate-dialog');
   const input = dialog?.querySelector('[data-certificate-name]');
   input?.addEventListener('input', () => saveCertificateName(input.value));
   input?.addEventListener('change', () => { input.value = saveCertificateName(input.value); });
+  dialog?.querySelector('[data-certificate-pdf]')?.addEventListener('click', event => saveCertificatePdf(event.currentTarget, () => ({ ...data, name: saveCertificateName(input?.value || '') })));
   mountVictoryCelebration(dialog, { reducedMotion: reducedRobotMotion });
   audio.play('complete');
+}
+/** Makes the certificate PDF and downloads it (website) or opens the share menu (tablet). */
+async function saveCertificatePdf(button, read) {
+  const label = button.innerHTML;
+  const show = message => { button.textContent = message; };
+  button.disabled = true; show(text('Making the PDF…', 'PDF hazırlanıyor…'));
+  try {
+    const [{ certificatePdf, certificateFileName }, { saveFile }] = await Promise.all([import('./certificate-pdf.js'), import('./save-file.js')]);
+    const data = read();
+    const bytes = await certificatePdf(data);
+    const { result } = await saveFile(bytes, certificateFileName(data.name, lang), { title: text('KAŞİF certificate', 'KAŞİF sertifikası') });
+    show(result === 'needs-new-app' ? text('Install the newest app (v1.0.3) to save PDFs', 'PDF kaydetmek için en yeni uygulamayı (v1.0.3) yükle')
+      : result === 'downloaded' ? text('Saved! Check your downloads', 'Kaydedildi! İndirilenlere bak')
+      : text('Saved!', 'Kaydedildi!'));
+  } catch (error) {
+    show(text('Could not save the PDF', 'PDF kaydedilemedi'));
+    console.error('Certificate PDF failed', error);
+  } finally {
+    setTimeout(() => { button.disabled = false; button.innerHTML = label; }, 4000);
+  }
 }
 function playStoryVideo() {
   const box = document.querySelector('[data-story-video]');
@@ -496,7 +534,7 @@ function runDemo() {
   else demoPending = true;
 }
 function closeDialog() { clearVictory(); const dialog = document.querySelector('dialog'); if (dialog) { dialog.close(); dialog.remove(); queueMicrotask(updateCoach); } if (dialogReturnFocus?.isConnected) dialogReturnFocus.focus({ preventScroll: true }); dialogReturnFocus = null; }
-function showDialog(content) { closeDialog(); dialogReturnFocus = document.activeElement; const dialog = document.createElement('dialog'); dialog.className = 'game-dialog'; dialog.innerHTML = content; const heading = dialog.querySelector('h2'); if (heading) { heading.id = 'dialog-title'; dialog.setAttribute('aria-labelledby', 'dialog-title'); } document.body.append(dialog); dialog.addEventListener('click', e => { if (e.target === dialog) afterStory(closeDialog); const action = e.target.closest('[data-dialog]')?.dataset.dialog; if (action === 'play-story-video') { playStoryVideo(); return; } if (action === 'certificate') { showCertificate(); return; } if (action === 'reset-progress') { progress = normalizeProgress(null); resetSeen(); resetPositions(); save('kesfet-code-progress-v2', progress); closeDialog(); render(); } const scene = e.target.closest('[data-story-scene]')?.dataset.storyScene; if (scene) { closeDialog(); playStory(scene); return; } if (action === 'close') afterStory(closeDialog); if (action === 'next') afterStory(() => openLevel(levelIndex + 1)); if (action === 'menu') afterStory(openMenu); if (action === 'home') openHome(); if (action === 'again') afterStory(() => { closeDialog(); assisted = false; resetRobot({ preserveProgram: true }); }); }); dialog.addEventListener('cancel', e => { e.preventDefault(); afterStory(closeDialog); }); dialog.showModal(); updateCoach(); }
+function showDialog(content) { closeDialog(); dialogReturnFocus = document.activeElement; const dialog = document.createElement('dialog'); dialog.className = 'game-dialog'; dialog.innerHTML = content; const heading = dialog.querySelector('h2'); if (heading) { heading.id = 'dialog-title'; dialog.setAttribute('aria-labelledby', 'dialog-title'); } document.body.append(dialog); dialog.addEventListener('click', e => { if (e.target === dialog) afterStory(closeDialog); const action = e.target.closest('[data-dialog]')?.dataset.dialog; if (action === 'play-story-video') { playStoryVideo(); return; } if (action === 'certificate') { showCertificate(); return; } if (action === 'reset-progress') { progress = normalizeProgress(null); resetSeen(); resetPositions(); saveCertificateName(''); nameAsked = false; save('kesfet-code-progress-v2', progress); closeDialog(); render(); } const scene = e.target.closest('[data-story-scene]')?.dataset.storyScene; if (scene) { closeDialog(); playStory(scene); return; } if (action === 'close') afterStory(closeDialog); if (action === 'next') afterStory(() => openLevel(levelIndex + 1)); if (action === 'menu') afterStory(openMenu); if (action === 'home') openHome(); if (action === 'again') afterStory(() => { closeDialog(); assisted = false; resetRobot({ preserveProgram: true }); }); }); dialog.addEventListener('cancel', e => { e.preventDefault(); afterStory(closeDialog); }); dialog.showModal(); updateCoach(); }
 function showSuccess(score, previous = 0) {
   const final = levelIndex === chapterMissionCount(activeChapter) - 1;
   // Stars already earned on this mission stay marked as collected; only new ones are won again.
@@ -550,7 +588,7 @@ if(target.hasAttribute('data-remove') && !running) {
   syncPuzzle(removePuzzleBlock(puzzleWorkspace, key.length === 1 ? CONNECTED_STACK : key[0], Number(key.at(-1))));
   editProgram(); return;
 }
-switch (target.dataset.action) { case 'guide': showFirstMissionGuide(); break; case 'dismiss-guide': guideDismissed = true; render(); break;  case 'robot-motion': reducedRobotMotion = !reducedRobotMotion; render(); break; case 'home': openHome(); break; case 'chapters': cancelRun(); view = 'menu'; menuPage = 'chapters'; render(); window.scrollTo({top:0,behavior:'instant'}); break; case 'story': showStory(); break; case 'certificate': showCertificate(); break; case 'reset-progress': showResetProgress(); break; case 'menu': e.preventDefault(); openMenu(); break; case 'help': showHelp(); break; case 'sound': sound = !sound; audio.setEnabled(sound); music.setEnabled(sound); save('kesfet-code-sound', sound); if (!sound) companion.stop(); render(); audio.play('on'); break; case 'run': runProgram(); break; case 'stop': cancelRun(); feedback = 'stopped'; render(); break; case 'reset': resetRobot(); break; case 'clear': if (!running) { resetPuzzle(); repeatCount = 1; assisted = false; editProgram(true); } break; case 'hint': hintOpen = !hintOpen; render(); break; case 'demo': runDemo(); break; case 'menu-demo': activeChapter = 0; openLevel(0, 0); runDemo(); break; case 'camera': factory.camera.zoom = 1; factory.resetCamera(); factory.resize(); break; case 'top-view': factory.resetCamera(true); break; case 'zoom-in': factory.zoom(.15); break; case 'zoom-out': factory.zoom(-.15); break; case 'retry-3d': factory.retry(); break; } });
+switch (target.dataset.action) { case 'guide': showFirstMissionGuide(); break; case 'dismiss-guide': guideDismissed = true; render(); break;  case 'robot-motion': reducedRobotMotion = !reducedRobotMotion; render(); break; case 'home': openHome(); break; case 'chapters': cancelRun(); if (target.classList.contains('start-adventure') && askNameFirst(openChapters)) break; openChapters(); break; case 'story': showStory(); break; case 'certificate': showCertificate(); break; case 'reset-progress': showResetProgress(); break; case 'menu': e.preventDefault(); openMenu(); break; case 'help': showHelp(); break; case 'sound': sound = !sound; audio.setEnabled(sound); music.setEnabled(sound); save('kesfet-code-sound', sound); if (!sound) companion.stop(); render(); audio.play('on'); break; case 'run': runProgram(); break; case 'stop': cancelRun(); feedback = 'stopped'; render(); break; case 'reset': resetRobot(); break; case 'clear': if (!running) { resetPuzzle(); repeatCount = 1; assisted = false; editProgram(true); } break; case 'hint': hintOpen = !hintOpen; render(); break; case 'demo': runDemo(); break; case 'menu-demo': activeChapter = 0; openLevel(0, 0); runDemo(); break; case 'camera': factory.camera.zoom = 1; factory.resetCamera(); factory.resize(); break; case 'top-view': factory.resetCamera(true); break; case 'zoom-in': factory.zoom(.15); break; case 'zoom-out': factory.zoom(-.15); break; case 'retry-3d': factory.retry(); break; } });
 app.addEventListener('keydown', e => { if (view !== 'menu' || !['Enter', ' '].includes(e.key)) return; const chapter = e.target.closest('[data-action="chapter-select"]'); if (!chapter) return; e.preventDefault(); selectedChapter = Number(chapter.dataset.chapter); render(); });
 document.addEventListener('keydown', e => { if (view !== 'game' || running || document.querySelector('dialog[open]') || e.ctrlKey || e.altKey || e.metaKey || e.target.closest('select,input,textarea,button,a')) return; const direction = { ArrowUp: 'up', ArrowRight: 'right', ArrowDown: 'down', ArrowLeft: 'left' }[e.key]; if (direction) { e.preventDefault(); addBlock(direction); } if (e.code === 'Space') { e.preventDefault(); runProgram(); } });
 window.addEventListener('storage', e => { if (e.key === 'kesfet-code-progress-v2') { progress = normalizeProgress(read(e.key, null)); if (view === 'menu') render(); } });

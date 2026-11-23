@@ -147,6 +147,27 @@ function paintBirds(c, width, height, time) {
     c.restore();
   }
 }
+// KAŞİF on the home screen blinks every few seconds (sometimes twice). The
+// painted eyes are covered with the screen's dark glass and drawn closed.
+const HOME_EYES = [{ x: 175, y: 613, w: 46 }, { x: 256, y: 605, w: 44 }];
+const HOME_FACE = [140, 575, 139, 62]; // x, y, w, h: the eyes' area, clear of the waving arm
+export function homeBlinking(time) {
+  const period = 5.3, t = time % period, cycle = Math.floor(time / period);
+  return t < 0.13 || (cycle % 3 === 1 && t > 0.3 && t < 0.42);
+}
+function paintClosedEyes(c) {
+  for (const eye of HOME_EYES) {
+    const glass = c.createRadialGradient(eye.x, eye.y - 6, 4, eye.x, eye.y - 6, eye.w * .78);
+    glass.addColorStop(0, 'rgba(20,12,18,1)'); glass.addColorStop(.72, 'rgba(20,12,18,.97)'); glass.addColorStop(1, 'rgba(20,12,18,0)');
+    c.fillStyle = glass;
+    c.beginPath(); c.ellipse(eye.x, eye.y - 6, eye.w * .78, 26, 0, 0, Math.PI * 2); c.fill();
+    c.save();
+    c.strokeStyle = '#ffd27a'; c.lineWidth = 5; c.lineCap = 'round'; c.shadowColor = '#ff9a2a'; c.shadowBlur = 12;
+    c.beginPath(); c.moveTo(eye.x - eye.w / 2, eye.y); c.quadraticCurveTo(eye.x, eye.y + 7, eye.x + eye.w / 2, eye.y); c.stroke();
+    c.restore();
+  }
+}
+
 export function mountIllustrations(root) {
   let stopped = false, frame = 0, last = 0, time = 0;
   const entries = [];
@@ -214,6 +235,13 @@ export function mountIllustrations(root) {
           canvas.dataset.armAngle = angle.toFixed(3);
         }
         c.restore();
+        const blinking = canvas.dataset.blinkTest === 'on' || (enabled && homeBlinking(time));
+        if (blinking || e.blinking) {
+          c.save(); c.beginPath(); c.rect(...HOME_FACE); c.clip(); c.drawImage(img, 0, 0);
+          if (blinking) paintClosedEyes(c);
+          c.restore();
+        }
+        e.blinking = blinking; canvas.dataset.blinking = String(blinking);
       } else if (e.chapter > 0) {
         // Only the satellite dish moves; the rest of the card keeps its first paint.
         if (!e.drawn) c.drawImage(img, 0, 0);

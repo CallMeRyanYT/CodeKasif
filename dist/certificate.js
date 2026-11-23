@@ -24,28 +24,44 @@ export function certificateDate(date = new Date(), lang = 'en') {
   catch { return date.toISOString().slice(0, 10); }
 }
 
+/** The certificate's words in one language, shared by the screen and the PDF. */
+export function certificateText({ lang = 'en', missions = 15 } = {}) {
+  const t = (en, tr) => lang === 'tr' ? tr : en;
+  return {
+    eyebrow: t('CERTIFICATE OF ACHIEVEMENT', 'BAŞARI SERTİFİKASI'),
+    title: t('Explorer Coder', 'Kâşif Kodlayıcı'),
+    givenTo: t('This certificate is proudly given to', 'Bu sertifika gururla verilir:'),
+    reason: t(`for finishing all ${missions} Explorer missions, collecting the energy crystals and launching KAŞİF’s rocket to Mars!`, `${missions} Kâşif görevinin hepsini bitirdiği, enerji kristallerini topladığı ve KAŞİF’in roketini Mars’a fırlattığı için!`),
+    dateLabel: t('Date', 'Tarih'),
+    signLabel: t('Your robot friend', 'Robot arkadaşın'),
+    namePlaceholder: t('Write your name', 'Adını yaz'),
+    nameLabel: t('Your name', 'Adın'),
+    savePdf: t('Save as PDF', 'PDF olarak kaydet')
+  };
+}
+
 /** The certificate's markup, for a dialog. */
 export function certificateMarkup({ name = '', stars = 0, maxStars = 45, crystals = 15, missions = 15, date = new Date(), lang = 'en' } = {}) {
-  const t = (en, tr) => lang === 'tr' ? tr : en;
+  const words = certificateText({ lang, missions });
   return `<div class="certificate" data-certificate>
   <div class="certificate-frame">
     <div class="certificate-head">
       <img class="certificate-logo" src="/assets/kesfet-lab.webp" alt="Keşfet Lab">
       <div class="certificate-seal" aria-hidden="true"><img src="/assets/icons/star.svg" alt=""><span>${missions}</span></div>
     </div>
-    <span class="certificate-eyebrow">${t('CERTIFICATE OF ACHIEVEMENT', 'BAŞARI SERTİFİKASI')}</span>
-    <h2 class="certificate-title">${t('Explorer Coder', 'Kâşif Kodlayıcı')}</h2>
-    <p class="certificate-line">${t('This certificate is proudly given to', 'Bu sertifika gururla verilir:')}</p>
-    <label class="certificate-name"><span class="sr-only">${t('Your name', 'Adın')}</span><input type="text" maxlength="40" autocomplete="off" spellcheck="false" data-certificate-name value="${escape(name)}" placeholder="${t('Write your name', 'Adını yaz')}"></label>
-    <p class="certificate-line">${t(`for finishing all ${missions} Explorer missions, collecting the energy crystals and launching KAŞİF’s rocket to Mars!`, `${missions} Kâşif görevinin hepsini bitirdiği, enerji kristallerini topladığı ve KAŞİF’in roketini Mars’a fırlattığı için!`)}</p>
+    <span class="certificate-eyebrow">${words.eyebrow}</span>
+    <h2 class="certificate-title">${words.title}</h2>
+    <p class="certificate-line">${words.givenTo}</p>
+    <label class="certificate-name"><span class="sr-only">${words.nameLabel}</span><input type="text" maxlength="40" autocomplete="off" spellcheck="false" data-certificate-name value="${escape(name)}" placeholder="${words.namePlaceholder}"></label>
+    <p class="certificate-line">${words.reason}</p>
     <div class="certificate-stats">
       <span><img src="/assets/icons/star.svg" alt=""><b>${stars}</b><small>/${maxStars}</small></span>
       <span><img src="/assets/icons/crystal.svg" alt=""><b>${crystals}</b><small>/${missions}</small></span>
     </div>
     <div class="certificate-foot">
-      <div><b>${escape(certificateDate(date, lang))}</b><small>${t('Date', 'Tarih')}</small></div>
+      <div><b>${escape(certificateDate(date, lang))}</b><small>${words.dateLabel}</small></div>
       <img class="certificate-robot" src="/assets/level-one-robot.webp" alt="">
-      <div><b class="certificate-signature">KAŞİF</b><small>${t('Your robot friend', 'Robot arkadaşın')}</small></div>
+      <div><b class="certificate-signature">KAŞİF</b><small>${words.signLabel}</small></div>
     </div>
   </div>
 </div>`;

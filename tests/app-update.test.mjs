@@ -142,3 +142,39 @@ test('Playing on: an update found mid-mission installs at the next start', () =>
   assert.deepEqual(calls.set, []);
   assert.equal(calls.overlay, undefined, 'no update screen in the middle of a mission');
 }));
+
+// --- Certificate PDF ---------------------------------------------------------
+import { jpegPdf, certificateFileName } from '../dist/certificate-pdf.js';
+import { certificateText, certificateMarkup } from '../dist/certificate.js';
+import { readFileSync as readBytes } from 'node:fs';
+
+test('The certificate PDF is one A4 landscape page whose index points at every object', () => {
+  const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4, 0xff, 0xd9]);
+  const pdf = jpegPdf(jpeg, 2000, 1414, 'KASIF certificate Ayşe');
+  const text = new TextDecoder('latin1').decode(pdf);
+  assert.ok(text.startsWith('%PDF-1.4'));
+  assert.ok(text.endsWith('%%EOF\n'));
+  assert.match(text, /\/MediaBox \[0 0 842 595\]/, 'A4 landscape');
+  assert.match(text, /\/Width 2000 \/Height 1414 .*\/Filter \/DCTDecode \/Length 10 >>/);
+  // Every entry of the cross-reference table points exactly at "N 0 obj".
+  const startxref = Number(text.match(/startxref\n(\d+)/)[1]);
+  assert.equal(text.slice(startxref, startxref + 4), 'xref');
+  const offsets = [...text.slice(startxref).matchAll(/^(\d{10}) 00000 n $/gm)].map(m => Number(m[1]));
+  assert.equal(offsets.length, 6);
+  offsets.forEach((offset, i) => assert.equal(text.slice(offset, offset + `${i + 1} 0 obj`.length), `${i + 1} 0 obj`));
+  // The image bytes sit inside the stream unchanged.
+  const at = text.indexOf('stream\n', text.indexOf('/DCTDecode')) + 7;
+  assert.deepEqual([...pdf.slice(at, at + jpeg.length)], [...jpeg]);
+  assert.match(text, /\/Title \(KASIF certificate Ay\?e\)/, 'plain-text title');
+});
+
+test('Certificate file names are plain and the wording matches on screen and in the PDF', () => {
+  assert.equal(certificateFileName('Ayşe Yılmaz', 'tr'), 'KASIF-Sertifika-Ayse-Yilmaz.pdf');
+  assert.equal(certificateFileName('Çağrı Öztürk', 'en'), 'KASIF-Certificate-Cagri-Ozturk.pdf');
+  assert.equal(certificateFileName('', 'en'), 'KASIF-Certificate.pdf');
+  for (const lang of ['en', 'tr']) {
+    const words = certificateText({ lang }), html = certificateMarkup({ lang });
+    for (const key of ['eyebrow', 'title', 'givenTo', 'reason', 'dateLabel', 'signLabel']) assert.ok(html.includes(words[key]), `${lang} ${key}`);
+  }
+  for (const icon of ['star', 'star-empty', 'crystal']) assert.match(readBytes(`dist/assets/icons/${icon}.svg`, 'utf8'), /width="64" height="64"/, `${icon}.svg has a size, so it draws on a canvas`);
+});
