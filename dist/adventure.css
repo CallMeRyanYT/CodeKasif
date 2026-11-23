@@ -264,3 +264,34 @@ html[data-scenery-motion=off] .map-traveler img{animation:none}
 .adventure-tools>button:active,.adventure-top .space-back:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #ffffff33,0 1px 0 #071c38!important}
 .map-hud+.adventure-tools{margin-left:0!important}
 @media(orientation:portrait){.map-layout-fitted .all-missions.chapter-map-0{aspect-ratio:3/4;width:min(100%,calc(var(--map-fit-height) * 3 / 4))}}
+
+/* Explorer map fills the whole screen; the top buttons and counters float on it. */
+.adventure-map:has(.map-layout-fitted){overflow:hidden}
+.adventure-map .map-layout-fitted .all-missions.chapter-map-0{position:fixed;inset:0;width:100vw!important;height:100svh!important;max-width:none;aspect-ratio:auto!important;border-radius:0;margin:0;z-index:0;border:0;box-shadow:none}
+.adventure-map:has(.map-layout-fitted) .adventure-top{position:fixed;top:12px;left:16px;right:16px;z-index:6}
+.adventure-map:has(.map-layout-fitted) .map-heading{position:fixed!important;top:12px;left:50%;transform:translateX(-50%);z-index:6;margin:0!important;gap:12px;width:auto;max-width:calc(100vw - 600px);padding:4px 14px 4px 4px;border-radius:999px;background:#071a33cc;box-shadow:0 4px 14px #0008}
+.adventure-map:has(.map-layout-fitted) .map-heading .space-eyebrow{display:none}
+.adventure-map:has(.map-layout-fitted) .map-heading h1{font-size:clamp(16px,2vw,24px);margin:0;white-space:nowrap}
+.adventure-map:has(.map-layout-fitted) .map-caption{display:none}
+@media(max-width:900px),(orientation:portrait){
+  .adventure-map:has(.map-layout-fitted) .map-heading{top:68px;max-width:calc(100vw - 32px)}
+}
+
+/* Map stars: small, close together and fully inside a gentle arc over the button. */
+.all-missions.chapter-map-0 .node-stars{gap:0;transform:translate(-50%,-78%)}
+.all-missions.chapter-map-0 .node-stars i{font-size:clamp(13px,2.2vw,22px)!important;margin:0 -1px}
+.all-missions.chapter-map-0 .node-stars i:nth-child(1){transform:translateY(22%) rotate(-14deg)}
+.all-missions.chapter-map-0 .node-stars i:nth-child(2){transform:translateY(-4%)}
+.all-missions.chapter-map-0 .node-stars i:nth-child(3){transform:translateY(22%) rotate(14deg)}
+/* The icons sit in a strip above the map; the map fills the rest of the screen. */
+.adventure-map:has(.map-layout-fitted){--map-bar:64px}
+.adventure-map .map-layout-fitted .all-missions.chapter-map-0{top:var(--map-bar);height:calc(100svh - var(--map-bar))!important}
+.adventure-map:has(.map-layout-fitted) .adventure-top{top:0;left:0;right:0;height:var(--map-bar);padding:0 16px;background:linear-gradient(#0a1c38,#061226);box-shadow:0 4px 14px #0009}
+.adventure-map:has(.map-layout-fitted) .map-heading{top:8px;background:transparent;box-shadow:none}
+@media(max-width:900px),(orientation:portrait){
+  .adventure-map:has(.map-layout-fitted){--map-bar:112px}
+  .adventure-map:has(.map-layout-fitted) .adventure-top{align-items:flex-start;padding-top:10px}
+  .adventure-map:has(.map-layout-fitted) .map-heading{top:60px}
+}
+.all-missions.chapter-map-0 .node-stars{transform:translate(-50%,-104%);z-index:3}
+.all-missions.chapter-map-0 .node-stars i{font-size:clamp(14px,1.9vw,22px)!important}
