@@ -310,3 +310,30 @@ html[data-scenery-motion=off] .map-traveler img{animation:none}
 .adventure-map .all-missions.chapter-map-0 .map-traveler{width:clamp(52px,8cqw,110px);transform:translate(-50%,-150%)}
 .adventure-map .all-missions.chapter-map-0 .map-traveler{transform:translate(-128%,-78%)}
 .adventure-map .all-missions.chapter-map-0 .map-traveler{transform:translate(-160%,-62%)}
+
+/* New wide Explorer map (3:2). It covers the whole screen under the icon strip
+   without stretching: the picture keeps its shape and the sky edges are trimmed.
+   Mission positions are % of the picture, so they stay on the road. */
+.adventure-map:has(.map-layout-fitted){overflow:hidden;height:100svh}
+.adventure-map .map-layout-fitted{padding-top:0}
+.adventure-map .map-layout-fitted .all-missions.chapter-map-0{position:fixed!important;left:50%;top:calc(var(--map-bar) + (100svh - var(--map-bar)) / 2);transform:translate(-50%,-50%);right:auto;bottom:auto;aspect-ratio:3/2!important;width:max(100vw,(100svh - var(--map-bar)) * 1.5)!important;height:auto!important;max-width:none}
+.adventure-map .map-layout-fitted .all-missions.chapter-map-0 .map-scenery>img{object-fit:fill}
+.adventure-map .map-layout-fitted .all-missions.chapter-map-0 .map-scenery:after{background:linear-gradient(#02122a40,#02122a10 30%,#02122a10 70%,#02122a55)}
+/* In portrait the whole island shows, with space above and below. */
+@media(orientation:portrait){
+  .adventure-map .map-layout-fitted .all-missions.chapter-map-0{width:100vw!important}
+}
+/* Buttons and stars sized to the picture, not too big. */
+.adventure-map .all-missions.chapter-map-0 .mission-node{width:clamp(48px,6.4cqw,96px)}
+.adventure-map .all-missions.chapter-map-0 .node-orb{width:clamp(34px,3.9cqw,58px);height:clamp(34px,3.9cqw,58px);font-size:clamp(17px,2cqw,28px)}
+.adventure-map .all-missions.chapter-map-0 .node-stars i{font-size:clamp(17px,1.9cqw,28px)!important}
+.adventure-map .all-missions.chapter-map-0 .map-traveler{width:clamp(44px,5cqw,80px)}
+.adventure-map .all-missions.chapter-map-0 .mission-node{width:clamp(44px,5.4cqw,84px)}
+.adventure-map .all-missions.chapter-map-0 .node-orb{width:clamp(30px,3.4cqw,52px);height:clamp(30px,3.4cqw,52px);font-size:clamp(15px,1.8cqw,26px)}
+.adventure-map .all-missions.chapter-map-0 .node-stars i{font-size:clamp(15px,1.7cqw,26px)!important}
+.adventure-map .all-missions.chapter-map-0 .map-traveler{transform:translate(-50%,15%);z-index:4}
+/* Portrait: the island fills the height and scrolls sideways, following KAŞİF. */
+@media(orientation:portrait){
+  .adventure-map .map-layout-fitted{position:fixed;left:0;right:0;bottom:0;top:var(--map-bar);overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .adventure-map .map-layout-fitted .all-missions.chapter-map-0{position:relative!important;left:0;top:0;transform:none;justify-self:start;margin:0!important;height:100%!important;width:auto!important;aspect-ratio:3/2!important}
+}

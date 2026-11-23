@@ -37,7 +37,7 @@ export function mountMapTravel(root, { chapter = 0, target, reducedMotion = fals
     robot.style.top = nodes[index].style.getPropertyValue('--y');
   };
   // The map scrolls, so keep KAŞİF in the middle of the screen as he walks.
-  const follow = (index, smooth) => nodes[index]?.scrollIntoView?.({ block: 'center', inline: 'nearest', behavior: smooth && !reducedMotion ? 'smooth' : 'auto' });
+  const follow = (index, smooth) => nodes[index]?.scrollIntoView?.({ block: 'center', inline: 'center', behavior: smooth && !reducedMotion ? 'smooth' : 'auto' });
   let stopped = false, timer = 0, at = from;
   const finish = () => {
     passing.forEach(node => node.classList.add('earned'));

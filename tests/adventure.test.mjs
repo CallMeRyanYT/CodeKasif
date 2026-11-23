@@ -27,20 +27,21 @@ test('Chapter one totals exclude saved stars beyond mission fifteen', () => {
   assert.match(adventureMenu({...options, chapter: 1, progress}), /★ 5 \/ 90/);
 });
 
-test('Explorer fits the whole painted road and ends at the rocket launch pad', () => {
+test('Explorer uses the wide island map and ends at the rocket launch pad', () => {
   assert.equal(EXPLORER_ROUTE.length, 15);
   const html = adventureMenu(options);
   EXPLORER_ROUTE.forEach(([x, y]) => assert.match(html, new RegExp(`--x:${x}%;--y:${y}%`)));
-  // Mission fifteen sits beside the painted KEŞFET-1 rocket in the top-right corner.
+  // Mission fifteen sits on the launch pad beside the painted rocket, top right.
   const [x, y] = EXPLORER_ROUTE.at(-1);
-  assert.ok(x > 80 && y < 15);
+  assert.ok(x > 78 && y < 25);
+  // Every mission stays on the island's road, never out in the sky.
+  EXPLORER_ROUTE.forEach(([px, py]) => assert.ok(px > 10 && px < 90 && py > 15 && py < 70));
+  assert.match(html, /src="\/assets\/journey-map\.webp"/);
   assert.match(html, /mission-node [^"]*node-finale"[^>]*data-level="14"/);
-  assert.match(html, /class="map-stairway"/);
   assert.match(html, /map-layout map-layout-fitted/);
   // The map is the main thing: no world cards, and stars and crystals sit top right.
   assert.doesNotMatch(html, /world-legend|map-sidepanel|star-progress/);
   assert.match(html, /class="map-hud"[\s\S]*star\.svg[\s\S]*crystal\.svg[\s\S]*class="adventure-tools"/);
-  assert.match(html, /data-mask="\/assets\/journey-water-mask.png"/);
   assert.match(html, /data-illustration="birds"/);
   assert.doesNotMatch(adventureMenu({...options, chapter: 1}), /map-layout-fitted|map-stairway|node-finale/);
 });
@@ -52,13 +53,12 @@ test('Level cards show just the translated chapter names', () => {
   assert.doesNotMatch(en, /Ages 4–7|Preview · shared training missions|15 missions · 3 worlds/);
 });
 
-test('Home animates the original illustration and map water has no dotted overlay',()=>{
+test('Home animates the original illustration and the map has no extra water overlay',()=>{
   const home=adventureMenu({...options,page:'home'});
   assert.match(home,/data-illustration="robot"/);
   assert.doesNotMatch(home,/menu-robot scene-host/);
   const map=adventureMenu(options);
-  assert.match(map,/data-illustration="water"/);
-  assert.match(map,/data-src="\/assets\/journey-terrain.webp"/);
+  assert.doesNotMatch(map,/data-illustration="water"/);
   assert.doesNotMatch(map,/river-current|waterfall-mist/);
 });
 
