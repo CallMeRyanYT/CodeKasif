@@ -295,3 +295,4 @@ html[data-scenery-motion=off] .map-traveler img{animation:none}
 }
 .all-missions.chapter-map-0 .node-stars{transform:translate(-50%,-104%);z-index:3}
 .all-missions.chapter-map-0 .node-stars i{font-size:clamp(14px,1.9vw,22px)!important}
+.all-missions.chapter-map-0 .node-stars i{font-size:clamp(19px,2.7vw,30px)!important}
