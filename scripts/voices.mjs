@@ -31,7 +31,11 @@ import { chapterMissionCount } from '../dist/chapter-config.js';
 import { missionTip } from '../dist/mission-companion.js';
 import { hashText } from '../dist/companion-voice.js';
 
-const OUT = 'dist/assets/voice';
+// --sample --voice <id>: try a voice on a few lines (with --ids); the files go to
+// voice-samples/<voice>/ and the game's voices are left alone.
+const SAMPLE = process.argv.includes('--sample');
+const SAMPLE_VOICE = (() => { const i = process.argv.indexOf('--voice'); return i >= 0 ? process.argv[i + 1] : ''; })();
+const OUT = SAMPLE ? join('voice-samples', SAMPLE_VOICE || 'default') : 'dist/assets/voice';
 const MANIFEST = join(OUT, 'voices.json');
 const CACHE = '.voice-cache';
 const args = process.argv.slice(2);
@@ -69,14 +73,14 @@ const VOICES = { kasif: '', nova: '' };
 const ELEVEN = {
   model: 'eleven_v4',
   kasif: {
-    voice: process.env.ELEVENLABS_VOICE_KASIF || VOICES.kasif,
+    voice: SAMPLE_VOICE || process.env.ELEVENLABS_VOICE_KASIF || VOICES.kasif,
     settings: { stability: 0.4, similarityBoost: 0.8 },
     // A touch of robot: a very short metallic echo and a clean top end.
     filter: 'highpass=f=90,aecho=0.8:0.25:7:0.1',
     speed: 1.05
   },
   nova: {
-    voice: process.env.ELEVENLABS_VOICE_NOVA || VOICES.nova,
+    voice: SAMPLE_VOICE || process.env.ELEVENLABS_VOICE_NOVA || VOICES.nova,
     settings: { stability: 0.6, similarityBoost: 0.8 },
     // Mission control over the lab's speakers: a soft room echo.
     filter: 'highpass=f=100,aecho=0.8:0.5:45|90:0.14|0.07',
@@ -109,7 +113,7 @@ if (flag('--list-voices')) {
 }
 
 const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : { lines: {}, recorded: [] };
-const force = flag('--force'), dryRun = flag('--dry-run'), only = option('--only');
+const force = flag('--force') || SAMPLE, dryRun = flag('--dry-run'), only = option('--only');
 // --ids intro-1,react-win-1: only these lines (for trying voices on a few samples).
 const ids = option('--ids')?.split(',');
 
@@ -124,7 +128,7 @@ for (const base of LEVELS.slice(0, chapterMissionCount(0))) {
   lines[`tip-${hashText(tr)}`] = { ...(lines[`tip-${hashText(tr)}`] || { who: 'kasif' }), tr };
   tips.add(`en/tip-${hashText(en)}`); tips.add(`tr/tip-${hashText(tr)}`);
 }
-if (!dryRun) for (const lang of ['en', 'tr']) {
+if (!dryRun && !SAMPLE) for (const lang of ['en', 'tr']) {
   if (!existsSync(join(OUT, lang))) continue;
   for (const file of readdirSync(join(OUT, lang))) {
     const key = `${lang}/${file.replace(/\.mp3$/, '')}`;
@@ -208,6 +212,6 @@ for (const job of jobs) {
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', job.source, '-af', `${TRIM},${filter}${speed},loudnorm=I=-16:TP=-1.5:LRA=11,apad=pad_dur=0.15`, '-ac', '1', '-ar', '44100', '-b:a', '64k', job.out]);
   manifest.lines[job.key] = job.signature;
 }
-writeFileSync(MANIFEST, JSON.stringify({ ...manifest, lines: Object.fromEntries(Object.entries(manifest.lines).sort()) }, null, 2));
+if (!SAMPLE) writeFileSync(MANIFEST, JSON.stringify({ ...manifest, lines: Object.fromEntries(Object.entries(manifest.lines).sort()) }, null, 2));
 rmSync(work, { recursive: true, force: true });
 console.log(`Wrote ${jobs.length} voice files to ${OUT}.`);

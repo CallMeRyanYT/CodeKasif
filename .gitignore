@@ -10,3 +10,4 @@ dist/app-update/
 dist/app-update.json
 android-signing/
 .voice-cache/
+voice-samples/
