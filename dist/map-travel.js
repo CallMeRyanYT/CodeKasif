@@ -36,14 +36,17 @@ export function mountMapTravel(root, { chapter = 0, target, reducedMotion = fals
     robot.style.left = nodes[index].style.getPropertyValue('--x');
     robot.style.top = nodes[index].style.getPropertyValue('--y');
   };
+  // The map scrolls, so keep KAŞİF in the middle of the screen as he walks.
+  const follow = (index, smooth) => nodes[index]?.scrollIntoView?.({ block: 'center', inline: 'nearest', behavior: smooth && !reducedMotion ? 'smooth' : 'auto' });
   let stopped = false, timer = 0, at = from;
   const finish = () => {
     passing.forEach(node => node.classList.add('earned'));
-    place(to); savePosition(chapter, to); robot.classList.remove('is-walking');
+    place(to); follow(to, true); savePosition(chapter, to); robot.classList.remove('is-walking');
     onDone();
   };
   robot.classList.add('is-instant');
   place(from);
+  follow(from, false);
   void robot.offsetWidth;
   robot.classList.remove('is-instant');
   robot.hidden = false;
@@ -53,6 +56,7 @@ export function mountMapTravel(root, { chapter = 0, target, reducedMotion = fals
     if (stopped) return;
     at += 1;
     place(at);
+    follow(at, true);
     timer = setTimeout(() => {
       const left = nodes[at - 1];
       if (passing.has(left)) { left.classList.add('earned', 'just-earned'); passing.delete(left); }

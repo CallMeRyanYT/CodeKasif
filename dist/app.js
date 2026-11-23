@@ -351,7 +351,8 @@ function openAdventureMap(chapter = activeChapter, world = Math.floor(levelIndex
   // Wait for the new layout, then show the beginning of the road. On small
   // screens the information below the map must not scroll mission 1 out of view.
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    if (!firstMission?.isConnected) return;
+    // The Explorer map scrolls to KAŞİF himself (map-travel.js).
+    if (!firstMission?.isConnected || chapter === 0) return;
     const firstTop = firstMission.getBoundingClientRect().top + window.scrollY;
     const bottom = document.documentElement.scrollHeight - window.innerHeight;
     window.scrollTo({ top: Math.max(0, Math.min(bottom, firstTop - window.innerHeight * .55)), behavior: 'instant' });
