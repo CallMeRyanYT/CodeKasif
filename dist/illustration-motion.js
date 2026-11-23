@@ -56,6 +56,20 @@ export const MAP_WATER = [
   {r:[770,950,840,1060],flow:[1,.3],speed:16},
   {r:[840,950,1024,1400],flow:[.25,1],speed:45,fall:true}
 ];
+// The wide floating-island map (journey-map.webp, 1536×1024): its rivers, the
+// distant river, and three waterfalls (top, middle, right).
+export const MAP_WATER_WIDE = [
+  {r:[600,180,700,300],flow:[0,1],speed:80,fall:true},
+  {r:[700,140,1120,250],flow:[1,.2],speed:10},
+  {r:[700,250,1180,300],flow:[1,.3],speed:18},
+  {r:[560,300,1180,440],flow:[1,.35],speed:18},
+  {r:[960,440,1080,540],flow:[.5,1],speed:20},
+  {r:[1080,440,1290,520],flow:[.6,1],speed:22},
+  {r:[640,540,960,660],flow:[.7,1],speed:20},
+  {r:[640,660,830,720],flow:[.7,1],speed:20},
+  {r:[830,660,980,900],flow:[0,1],speed:90,fall:true},
+  {r:[1180,520,1370,840],flow:[0,1],speed:90,fall:true}
+];
 export const CARD_WATER = [
   {r:[240,410,420,480],flow:[.15,1],speed:24},
   {r:[240,480,385,810],flow:[0,1],speed:70,fall:true},
@@ -151,6 +165,28 @@ function paintBirds(c, width, height, time) {
 // painted eyes are covered with the screen's dark glass and drawn closed.
 const HOME_EYES = [{ x: 175, y: 613, w: 46 }, { x: 256, y: 605, w: 44 }];
 const HOME_FACE = [140, 575, 139, 62]; // x, y, w, h: the eyes' area, clear of the waving arm
+// Painted stars in the home screen's sky (image pixels), found by brightness.
+export const HOME_STARS = [[963,89],[397,182],[577,300],[303,389],[1012,103],[988,24],[245,487],[687,123],[629,88],[1234,26],[556,133],[1217,457],[1135,352],[1182,415],[868,17],[300,240],[1132,179],[1097,255],[265,315],[1210,216],[449,130],[249,92],[1272,496],[382,22],[1074,29],[1238,348],[746,21],[381,325],[579,28],[1252,162]];
+/** How brightly a star shines (0–1): each has its own rhythm, mostly calm with short flashes. */
+export function starShine(index, time) {
+  const speed = .7 + ((index * 37) % 10) / 10, phase = (index * 2.39) % (Math.PI * 2);
+  return Math.max(0, Math.sin(time * speed + phase)) ** 3;
+}
+function paintStar(c, x, y, shine, size) {
+  if (shine < .02) return;
+  const glow = c.createRadialGradient(x, y, 0, x, y, size * 1.4);
+  glow.addColorStop(0, `rgba(255,255,255,${(.85 * shine).toFixed(3)})`);
+  glow.addColorStop(.35, `rgba(190,225,255,${(.4 * shine).toFixed(3)})`);
+  glow.addColorStop(1, 'rgba(160,210,255,0)');
+  c.fillStyle = glow; c.beginPath(); c.arc(x, y, size * 1.4, 0, Math.PI * 2); c.fill();
+  // A four-point sparkle that grows with the shine.
+  const len = size * (.8 + shine * 1.2);
+  for (const [dx, dy] of [[1, 0], [0, 1]]) {
+    const ray = c.createLinearGradient(x - dx * len, y - dy * len, x + dx * len, y + dy * len);
+    ray.addColorStop(0, 'rgba(255,255,255,0)'); ray.addColorStop(.5, `rgba(255,255,255,${(.95 * shine).toFixed(3)})`); ray.addColorStop(1, 'rgba(255,255,255,0)');
+    c.strokeStyle = ray; c.lineWidth = 1.6; c.beginPath(); c.moveTo(x - dx * len, y - dy * len); c.lineTo(x + dx * len, y + dy * len); c.stroke();
+  }
+}
 export function homeBlinking(time) {
   const period = 5.3, t = time % period, cycle = Math.floor(time / period);
   return t < 0.13 || (cycle % 3 === 1 && t > 0.3 && t < 0.42);
@@ -196,7 +232,7 @@ export function mountIllustrations(root) {
       if (home) Object.assign(entry, wavingArm(img, plate));
       else if (chapter > 0) entry.dish = satelliteLayer(img, chapter);
       else if (chapter === 0) entry.regions = waterRegions(plate, CARD_WATER);
-      else if (plate) entry.regions = waterRegions(plate, MAP_WATER);
+      else if (plate) entry.regions = waterRegions(plate, canvas.dataset.water === 'wide' ? MAP_WATER_WIDE : MAP_WATER);
       else { canvas.hidden = true; return; }
       canvas.width = img.width; canvas.height = img.height;
       add(entry);
@@ -242,6 +278,15 @@ export function mountIllustrations(root) {
           c.restore();
         }
         e.blinking = blinking; canvas.dataset.blinking = String(blinking);
+        // The stars twinkle: redraw a small patch of sky around each, then its shine.
+        if (enabled) {
+          HOME_STARS.forEach(([x, y], i) => {
+            c.save(); c.beginPath(); c.rect(x - 16, y - 16, 32, 32); c.clip(); c.drawImage(img, 0, 0);
+            paintStar(c, x, y, starShine(i, time), 9 + (i % 3) * 2);
+            c.restore();
+          });
+          canvas.dataset.starTime = time.toFixed(2);
+        }
       } else if (e.chapter > 0) {
         // Only the satellite dish moves; the rest of the card keeps its first paint.
         if (!e.drawn) c.drawImage(img, 0, 0);

@@ -178,3 +178,23 @@ test('Certificate file names are plain and the wording matches on screen and in 
   }
   for (const icon of ['star', 'star-empty', 'crystal']) assert.match(readBytes(`dist/assets/icons/${icon}.svg`, 'utf8'), /width="64" height="64"/, `${icon}.svg has a size, so it draws on a canvas`);
 });
+
+// --- Home screen motion ------------------------------------------------------
+import { MAP_WATER_WIDE, HOME_STARS, starShine, homeBlinking } from '../dist/illustration-motion.js';
+import { existsSync as fileExists } from 'node:fs';
+
+test('The island map has flowing water inside the picture, and home stars twinkle at their own pace', () => {
+  assert.ok(fileExists('dist/assets/journey-map-water-mask.png'));
+  for (const { r: [x0, y0, x1, y1] } of MAP_WATER_WIDE) assert.ok(x0 >= 0 && y0 >= 0 && x1 <= 1536 && y1 <= 1024 && x0 < x1 && y0 < y1);
+  // Water areas never overlap, so no strip is painted twice.
+  MAP_WATER_WIDE.forEach((a, i) => MAP_WATER_WIDE.slice(i + 1).forEach(b => {
+    const overlap = a.r[0] < b.r[2] && b.r[0] < a.r[2] && a.r[1] < b.r[3] && b.r[1] < a.r[3];
+    assert.ok(!overlap, `${a.r} and ${b.r}`);
+  }));
+  assert.ok(HOME_STARS.length >= 20);
+  for (const [x, y] of HOME_STARS) assert.ok(y < 530, 'stars are in the sky, not on the floor or the robot');
+  const shines = HOME_STARS.map((_, i) => starShine(i, 3.7));
+  assert.ok(shines.every(s => s >= 0 && s <= 1));
+  assert.ok(new Set(shines.map(s => s.toFixed(2))).size > 5, 'not all stars shine together');
+  assert.equal(homeBlinking(0.05), true); assert.equal(homeBlinking(2), false);
+});

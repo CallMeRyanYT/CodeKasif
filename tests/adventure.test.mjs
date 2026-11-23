@@ -53,13 +53,16 @@ test('Level cards show just the translated chapter names', () => {
   assert.doesNotMatch(en, /Ages 4–7|Preview · shared training missions|15 missions · 3 worlds/);
 });
 
-test('Home animates the original illustration and the map has no extra water overlay',()=>{
+test('Home animates the original illustration and the island map’s water flows',()=>{
   const home=adventureMenu({...options,page:'home'});
   assert.match(home,/data-illustration="robot"/);
   assert.doesNotMatch(home,/menu-robot scene-host/);
   const map=adventureMenu(options);
-  assert.doesNotMatch(map,/data-illustration="water"/);
+  assert.match(map,/class="water-texture" data-illustration="water" data-water="wide" data-src="\/assets\/journey-map\.webp" data-mask="\/assets\/journey-map-water-mask\.png"/);
+  assert.match(map,/data-illustration="birds"/);
   assert.doesNotMatch(map,/river-current|waterfall-mist/);
+  // Names are HTML text, never URL-encoded ("Wake%20Up").
+  assert.doesNotMatch(map,/%20|%u[0-9A-F]{4}/);
 });
 
 test('Ice map uses snowfall without distorting frozen cliffs as flowing water',()=>{

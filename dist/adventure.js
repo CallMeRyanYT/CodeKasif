@@ -3,6 +3,10 @@ import { brandMarkup } from './brand.js';
 import { chapterMissionCount } from './chapter-config.js';
 import { hasCertificate } from './certificate.js';
 
+// HTML-safe text. (Without this, the browser's old URL-encoding escape() was used
+// by mistake and names showed up as "Wake%20Up%2C...".)
+const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
 // Explorer's fifteen missions follow the road on the wide floating-island map
 // (journey-map.webp, 3:2): from the meadow (left), over both bridges, to the
 // KEŞFET-1 launch pad beside the rocket (top right). x and y are % of the picture.
@@ -21,8 +25,8 @@ function livingScenery(chapter=0, card=false) {
   // Chapter 2 is Mars: no terrestrial wildlife or flowing-water effects.
   if (chapter === 1) return "";
   if (chapter === 2) return `<div class="snowfall" aria-hidden="true">${Array.from({length:22},(_,i)=>`<i style="--x:${(i*47)%100}%;--delay:-${i*.9}s;--duration:${12+i%7}s"></i>`).join('')}</div>`;
-  // The wide Explorer map has its own painted waterfalls; only the birds fly over it.
-  return `<canvas class="bird-layer" data-illustration="birds" aria-hidden="true"></canvas>`;
+  // The wide Explorer map: its rivers and waterfalls flow, and birds fly over it.
+  return `<canvas class="water-texture" data-illustration="water" data-water="wide" data-src="/assets/journey-map.webp" data-mask="/assets/journey-map-water-mask.png" aria-hidden="true"></canvas><canvas class="bird-layer" data-illustration="birds" aria-hidden="true"></canvas>`;
 }
 
 export function adventureMenu({ page, chapter, world, lang, progress, sound, theme, unlockAll, motion = true }) {

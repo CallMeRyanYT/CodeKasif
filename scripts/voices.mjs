@@ -76,8 +76,9 @@ const ELEVEN = {
   kasif: {
     voice: SAMPLE_VOICE || process.env.ELEVENLABS_VOICE_KASIF || VOICES.kasif,
     settings: { stability: 0.4, similarityBoost: 0.8 },
-    // A touch of robot: a very short metallic echo and a clean top end.
-    filter: 'highpass=f=90,aecho=0.8:0.25:7:0.1',
+    // A friendly robot: a little higher, a metallic echo, a soft electronic buzz
+    // and a slight whoosh. Clear enough for young children to follow.
+    filter: 'asetrate=46746,aresample=44100,atempo=0.943,highpass=f=130,aecho=0.8:0.7:5|9|14:0.35|0.22|0.12,tremolo=f=36:d=0.25,flanger=delay=1.2:depth=1.4:regen=25:speed=0.35:width=60',
     speed: 1.05
   },
   nova: {
