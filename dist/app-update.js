@@ -57,7 +57,10 @@ export function staleBundles(bundles = [], currentId = '') {
  * Call `alive()` on every progress event. A stalled download never keeps the
  * update screen up forever; the next start clears it and tries again.
  */
-export function stallGuard(promise, stallMs = 60000, timers = { set: setTimeout, clear: clearTimeout }) {
+/** Timers called as plain functions: `obj.set = setTimeout; obj.set()` throws "Illegal invocation" in Android's WebView. */
+export const browserTimers = { set: (fn, ms) => setTimeout(fn, ms), clear: id => clearTimeout(id) };
+
+export function stallGuard(promise, stallMs = 60000, timers = browserTimers) {
   let timer = 0, fail = () => {};
   const stalled = new Promise((_, reject) => { fail = reject; });
   const alive = () => { timers.clear(timer); timer = timers.set(() => fail(new Error('the download stopped (no progress for a minute)')), stallMs); };
@@ -111,6 +114,67 @@ function banner(kind, message, action, lang) {
   document.body.append(el);
 }
 
+/**
+ * One update check: compare with the site, then reuse, download or install.
+ * Everything it touches comes in `deps`, so the tests run it with a fake
+ * updater exactly as a tablet would. Never throws; returns the new status.
+ */
+export async function runUpdateCheck(deps, { launch = false, manual = false } = {}) {
+  const { Updater, fetchManifest: getManifest, writeStatus: write, readStatus, running, canInterrupt = () => true, lang = () => 'en', manifestUrl = UPDATE_MANIFEST, online = () => true, state = {}, timers = browserTimers } = deps;
+  let screen = null, listener = null;
+  try {
+    const current = await Updater.current().catch(() => ({}));
+    state.native = current?.native || state.native || '';
+    write({ running, native: state.native, result: 'checking', error: '' });
+    const manifest = await getManifest(manifestUrl);
+    const plan = updatePlan(manifest, { running, native: state.native });
+    if (plan.action === 'native') {
+      deps.banner?.('native', t(lang, 'A new version of the app is ready. Please install it (ask your teacher).', 'Uygulamanın yeni sürümü hazır. Lütfen yükle (öğretmenine sor).'), { url: plan.url, label: t(lang, 'Download', 'İndir') });
+      return write({ latest: manifest.version, result: 'needs-new-app' });
+    }
+    if (plan.action !== 'bundle') return write({ latest: manifest.version, result: 'up-to-date' });
+
+    const bundles = (await Updater.list().catch(() => ({ bundles: [] }))).bundles || [];
+    // Reuse a copy that finished downloading earlier (even if never installed).
+    const existing = readyBundle(bundles, plan.version);
+    // Clear downloads a restart or lost Wi-Fi left unfinished; they would block this one.
+    for (const stale of staleBundles(bundles, current?.bundle?.id)) await Updater.delete({ id: stale.id }).catch(() => {});
+    let applyNow = launch || manual || canInterrupt();
+    let guard = null;
+    if (applyNow && !existing && deps.overlay) {
+      // "Play now": keep downloading quietly and install at the next start.
+      screen = deps.overlay(() => { applyNow = false; screen = null; });
+    }
+    listener = await Updater.addListener('download', event => { guard?.alive(); screen?.progress(event.percent); }).catch(() => null);
+    write({ latest: manifest.version, result: 'downloading' });
+    let bundle = existing;
+    if (!bundle) {
+      try {
+        guard = stallGuard(Updater.download(downloadOptions(manifest, manifestUrl)), STALL_MS, timers);
+        bundle = await guard.promise;
+      } catch (error) {
+        // Cancel the stuck job now so the next try starts clean.
+        const left = (await Updater.list().catch(() => ({ bundles: [] }))).bundles || [];
+        for (const stale of left.filter(b => b.version === plan.version && b.status === 'downloading')) await Updater.delete({ id: stale.id }).catch(() => {});
+        throw error;
+      }
+    }
+    screen?.remove(); screen = null;
+    write({ result: applyNow ? 'installing' : 'ready-next-start' });
+    if (applyNow) await Updater.set({ id: bundle.id });
+    else await Updater.next({ id: bundle.id });
+    return readStatus();
+  } catch (error) {
+    screen?.remove();
+    const message = String(error?.message || error || 'unknown error');
+    // Never fail silently: the teacher sees why, and the next launch tries again.
+    if (launch || manual) deps.banner?.('error', t(lang, `Update failed: ${message}`, `Güncelleme başarısız: ${message}`));
+    return write({ result: online() ? 'error' : 'offline', error: message });
+  } finally {
+    listener?.remove?.();
+  }
+}
+
 let controls = null;
 /** The running updater, for the version panel: its status and a manual check. */
 export const appUpdater = () => controls;
@@ -124,66 +188,17 @@ export function startAppUpdates({ lang = () => 'en', canInterrupt = () => true, 
   const Updater = registerPlugin('CapacitorUpdater');
   // Confirms this game version started correctly; otherwise the plugin rolls back.
   Updater.notifyAppReady().catch(error => writeStatus({ result: 'error', error: `notifyAppReady: ${error?.message || error}` }));
-  let busy = false, native = '';
-
-  const check = async ({ launch = false, manual = false } = {}) => {
+  const state = { native: '' };
+  let busy = false;
+  const deps = { Updater, fetchManifest, overlay: onSkip => overlay(lang, onSkip), banner: (kind, message, action) => banner(kind, message, action, lang), writeStatus, readStatus: readUpdateStatus, running: BUILD.version, canInterrupt, lang, manifestUrl, online: () => navigator.onLine, state };
+  const check = async (options = {}) => {
     if (busy) return readUpdateStatus();
     busy = true;
-    let screen = null, listener = null;
-    try {
-      const current = await Updater.current().catch(() => ({}));
-      native = current?.native || native;
-      writeStatus({ running: BUILD.version, native, result: 'checking', error: '' });
-      const manifest = await fetchManifest(manifestUrl);
-      const plan = updatePlan(manifest, { running: BUILD.version, native });
-      if (plan.action === 'native') {
-        banner('native', t(lang, 'A new version of the app is ready. Please install it (ask your teacher).', 'Uygulamanın yeni sürümü hazır. Lütfen yükle (öğretmenine sor).'), { url: plan.url, label: t(lang, 'Download', 'İndir') }, lang);
-        return writeStatus({ latest: manifest.version, result: 'needs-new-app' });
-      }
-      if (plan.action !== 'bundle') return writeStatus({ latest: manifest.version, result: 'up-to-date' });
-
-      const bundles = (await Updater.list().catch(() => ({ bundles: [] }))).bundles || [];
-      // Reuse a copy that finished downloading earlier (even if never installed).
-      const existing = readyBundle(bundles, plan.version);
-      // Clear downloads a restart or lost Wi-Fi left unfinished; they would block this one.
-      for (const stale of staleBundles(bundles, current?.bundle?.id)) await Updater.delete({ id: stale.id }).catch(() => {});
-      let applyNow = launch || manual || canInterrupt();
-      let guard = null;
-      if (applyNow && !existing) {
-        // "Play now": keep downloading quietly and install at the next start.
-        screen = overlay(lang, () => { applyNow = false; screen = null; });
-      }
-      listener = await Updater.addListener('download', event => { guard?.alive(); screen?.progress(event.percent); }).catch(() => null);
-      writeStatus({ latest: manifest.version, result: 'downloading' });
-      let bundle = existing;
-      if (!bundle) {
-        guard = stallGuard(Updater.download(downloadOptions(manifest, manifestUrl)), STALL_MS);
-        try { bundle = await guard.promise; }
-        catch (error) {
-          // Cancel the stuck job now so the next try starts clean.
-          const left = (await Updater.list().catch(() => ({ bundles: [] }))).bundles || [];
-          for (const stale of left.filter(b => b.version === plan.version && b.status === 'downloading')) await Updater.delete({ id: stale.id }).catch(() => {});
-          throw error;
-        }
-      }
-      screen?.remove(); screen = null;
-      writeStatus({ result: applyNow ? 'installing' : 'ready-next-start' });
-      if (applyNow) await Updater.set({ id: bundle.id });
-      else await Updater.next({ id: bundle.id });
-      return readUpdateStatus();
-    } catch (error) {
-      screen?.remove();
-      const message = String(error?.message || error || 'unknown error');
-      // Never fail silently: the teacher sees why, and the next launch tries again.
-      if (launch || manual) banner('error', t(lang, `Update failed: ${message}`, `Güncelleme başarısız: ${message}`), null, lang);
-      return writeStatus({ result: navigator.onLine ? 'error' : 'offline', error: message });
-    } finally {
-      listener?.remove?.();
-      busy = false;
-    }
+    try { return await runUpdateCheck(deps, options); } finally { busy = false; }
   };
+  const native = () => state.native;
 
-  controls = { check: () => check({ manual: true }), status: readUpdateStatus, native: () => native, running: BUILD.version };
+  controls = { check: () => check({ manual: true }), status: readUpdateStatus, native, running: BUILD.version };
   check({ launch: true });
   const resume = () => { if (document.visibilityState === 'visible') check(); };
   document.addEventListener('visibilitychange', resume);

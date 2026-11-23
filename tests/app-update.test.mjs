@@ -57,3 +57,88 @@ test('A stalled download gives up instead of showing the update screen forever',
   const ok = stallGuard(Promise.resolve({ id: 'b' }), 60000, timers);
   assert.deepEqual(await ok.promise, { id: 'b' });
 });
+
+// --- The whole update check, run like a tablet runs it --------------------
+import { runUpdateCheck, browserTimers } from '../dist/app-update.js';
+
+/** Android's WebView: setTimeout called as a method of another object throws. */
+function withWebViewTimers(fn) {
+  const realSet = globalThis.setTimeout, realClear = globalThis.clearTimeout;
+  globalThis.setTimeout = function (callback, ms) { if (this !== undefined && this !== globalThis) throw new TypeError('Illegal invocation'); return realSet(callback, ms); };
+  globalThis.clearTimeout = function (id) { if (this !== undefined && this !== globalThis) throw new TypeError('Illegal invocation'); return realClear(id); };
+  return Promise.resolve().then(fn).finally(() => { globalThis.setTimeout = realSet; globalThis.clearTimeout = realClear; });
+}
+
+function fakeTablet({ bundles = [], download, running = 'game-old', manifestVersion = 'game-new' } = {}) {
+  const calls = { delete: [], set: [], next: [], download: 0, banners: [] }, listeners = [];
+  const Updater = {
+    current: async () => ({ native: '1.0.1', bundle: { id: 'now' } }),
+    list: async () => ({ bundles }),
+    delete: async ({ id }) => { calls.delete.push(id); },
+    addListener: async (name, fn) => { listeners.push(fn); return { remove() {} }; },
+    download: options => { calls.download++; calls.options = options; return download ? download(listeners) : Promise.resolve({ id: 'fresh', version: options.version }); },
+    set: async ({ id }) => { calls.set.push(id); },
+    next: async ({ id }) => { calls.next.push(id); }
+  };
+  const status = {};
+  const deps = {
+    Updater, running, state: {},
+    fetchManifest: async () => ({ version: manifestVersion, url: '/app-update/x.zip', sha256: 'f'.repeat(64), minNativeVersion: '1.0.1', files: [{ file_name: 'a.js', file_hash: 'a'.repeat(64), download_url: '/app-update/files/' + 'a'.repeat(64) }] }),
+    writeStatus: patch => Object.assign(status, patch), readStatus: () => ({ ...status }),
+    banner: (kind, message) => calls.banners.push([kind, message]),
+    overlay: () => { calls.overlay = (calls.overlay || 0) + 1; return { progress() {}, remove() { calls.overlayRemoved = true; } }; }
+  };
+  return { deps, calls, status };
+}
+
+test('A tablet downloads only changed files and installs them, with WebView-strict timers', () => withWebViewTimers(async () => {
+  assert.doesNotThrow(() => stallGuard(new Promise(() => {})).promise.catch(() => {}), 'the default timers never cause "Illegal invocation"');
+  const { deps, calls, status } = fakeTablet({ download: listeners => new Promise(resolve => { listeners.forEach(fn => fn({ percent: 50 })); resolve({ id: 'fresh', version: 'game-new' }); }) });
+  await runUpdateCheck(deps, { launch: true });
+  assert.equal(calls.download, 1);
+  assert.equal(calls.options.manifest.length, 1, 'file-by-file download');
+  assert.deepEqual(calls.set, ['fresh']);
+  assert.equal(status.result, 'installing');
+  assert.ok(calls.overlay && calls.overlayRemoved);
+  assert.deepEqual(calls.banners, []);
+}));
+
+test('A copy downloaded before a restart is installed without downloading again', () => withWebViewTimers(async () => {
+  const { deps, calls } = fakeTablet({ bundles: [{ id: 'done', version: 'game-new', status: 'pending' }] });
+  await runUpdateCheck(deps, { launch: true });
+  assert.equal(calls.download, 0);
+  assert.deepEqual(calls.set, ['done']);
+}));
+
+test('A download a restart cut off is cleared before downloading again', () => withWebViewTimers(async () => {
+  const { deps, calls } = fakeTablet({ bundles: [{ id: 'cut-off', version: 'game-new', status: 'downloading' }, { id: 'now', version: 'game-old', status: 'success' }] });
+  await runUpdateCheck(deps, { launch: true });
+  assert.deepEqual(calls.delete, ['cut-off']);
+  assert.equal(calls.download, 1);
+  assert.deepEqual(calls.set, ['fresh']);
+}));
+
+test('An up-to-date tablet does nothing; a failed download is reported and cleaned up', () => withWebViewTimers(async () => {
+  const same = fakeTablet({ running: 'game-new' });
+  await runUpdateCheck(same.deps, { launch: true });
+  assert.equal(same.status.result, 'up-to-date');
+  assert.equal(same.calls.download, 0);
+
+  const failing = fakeTablet({ download: () => Promise.reject(new Error('network gone')) });
+  failing.deps.Updater.list = async () => ({ bundles: failing.calls.download ? [{ id: 'half', version: 'game-new', status: 'downloading' }] : [] });
+  const result = await runUpdateCheck(failing.deps, { launch: true });
+  assert.equal(result.result, 'error');
+  assert.match(result.error, /network gone/);
+  assert.deepEqual(failing.calls.delete, ['half']);
+  assert.equal(failing.calls.banners[0][0], 'error');
+  assert.ok(failing.calls.overlayRemoved, 'the update screen never stays up after a failure');
+}));
+
+test('Playing on: an update found mid-mission installs at the next start', () => withWebViewTimers(async () => {
+  const { deps, calls } = fakeTablet();
+  deps.canInterrupt = () => false;
+  await runUpdateCheck(deps, {});
+  assert.deepEqual(calls.next, ['fresh']);
+  assert.deepEqual(calls.set, []);
+  assert.equal(calls.overlay, undefined, 'no update screen in the middle of a mission');
+}));
