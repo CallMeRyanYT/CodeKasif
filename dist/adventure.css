@@ -339,3 +339,11 @@ html[data-scenery-motion=off] .map-traveler img{animation:none}
 }
 /* Show the top of the island (the rocket); any extra is trimmed from the bottom. */
 @media(orientation:landscape){.adventure-map .map-layout-fitted .all-missions.chapter-map-0{top:var(--map-bar);transform:translate(-50%,0)}}
+.map-certificate{cursor:pointer;font-size:clamp(14px,1.6vw,18px)!important;background:linear-gradient(#ffd75e,#f0a312)!important;color:#4a2400!important;border-color:#ffe9a3!important}
+/* World choice: the cards sit in the middle of the screen. */
+.adventure-chapters{display:flex;flex-direction:column;min-height:100svh;box-sizing:border-box}
+.adventure-chapters .planet-cards{margin-top:auto;width:100%}
+.adventure-chapters .adventure-motto{margin-bottom:auto}
+/* Map top strip: Back sits beside Main menu; the title is for screen readers only. */
+.adventure-map:has(.map-layout-fitted) .map-heading h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(orientation:landscape){.adventure-map:has(.map-layout-fitted) .map-heading{left:calc(16px + 150px);transform:none;padding:0;max-width:none}}

@@ -175,3 +175,5 @@ html[data-theme=light] .play-page.puzzle-mode .puzzle-canvas{background-color:#f
 .puzzle-trash-active .trash-can .trash-lid{transform:rotate(-28deg) translate(-4px,-6px)}
 .puzzle-trash-active .trash-can .trash-body{fill:#ff6b55}
 html[data-theme=dark] .puzzle-dragging-stack .puzzle-toolbox{background:#3a2226;border-color:#c86a5d}
+/* KAŞİF stands on the bottom edge of the screen with his wheels showing. */
+@media(orientation:landscape){.puzzle-mode .mission-companion{bottom:0}}

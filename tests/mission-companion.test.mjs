@@ -6,31 +6,23 @@ import { missionTip, missionCompanionMarkup } from '../dist/mission-companion.js
 
 const mission = (id, chapter = 0) => chapterMission(LEVELS[id - 1], chapter);
 
-test('The four Explorer introductions teach the actual screen directions and crystal arrival', () => {
-  const expected = [
-    ['two Right blocks', 'iki Sağ bloğu'],
-    ['two Down blocks', 'iki Aşağı bloğu'],
-    ['two Up blocks', 'Yukarı bloğu'],
-    ['Right blocks', 'Sağ bloğu']
-  ];
-  for (const [index, [english, turkish]] of expected.entries()) {
-    const level = mission(index + 1);
-    assert.ok(missionTip(level, 0, 'en').includes(english));
-    assert.ok(missionTip(level, 0, 'tr').includes(turkish));
+test('The four Explorer introductions point at the crystal without naming the answer', () => {
+  for (let id = 1; id <= 4; id++) {
     for (const language of ['en', 'tr']) {
-      const tip = missionTip(level, 0, language);
+      const tip = missionTip(mission(id), 0, language);
       assert.match(tip, /crystal|kristal/i);
       assert.doesNotMatch(tip, /Collect crystal|Kristali topla|Forward|İleri|turn/i);
     }
   }
 });
 
-test('Explorer always uses separate direction cards, one per step', () => {
+test('KAŞİF never says the answer: no direction blocks, no directions, no counts', () => {
   for (const [id, direction, count] of [[1, 'right', 2], [2, 'down', 2], [4, 'right', 3]]) {
-    const level = mission(id);
-    assert.equal(level.solution.filter(action => action.type === direction).length, count);
-    assert.match(missionTip(level, 0, 'en'), /two (?:Right|Down) blocks|Right blocks/);
-    assert.match(missionTip(level, 0, 'tr'), /iki (?:Sağ|Aşağı) bloğu|Sağ bloğu/);
+    assert.equal(mission(id).solution.filter(action => action.type === direction).length, count);
+  }
+  for (let id = 1; id <= 15; id++) {
+    assert.doesNotMatch(missionTip(mission(id), 0, 'en'), /\b(right|left|up|down|above|below me|one|two|three|four|five|[0-9])\b/i, `mission ${id}`);
+    assert.doesNotMatch(missionTip(mission(id), 0, 'tr'), /\b(sağ|sol|yukarı|aşağı|üst|alt[ıi]m|bir kare|iki|üç|dört|beş|[0-9])/i, `mission ${id}`);
   }
   for (let id = 1; id <= 15; id++) {
     for (const language of ['en', 'tr']) {
@@ -100,7 +92,7 @@ test('Companion markup is localized live text with a decorative, non-draggable r
   assert.match(html, /<aside class="mission-companion" aria-label="KAŞİF’in görev ipucu">/);
   assert.match(html, /class="companion-bubble"/);
   assert.match(html, /class="companion-name">KAŞİF/);
-  assert.match(html, /<p class="companion-tip">Kristal iki kare sağımda!/);
+  assert.match(html, /<p class="companion-tip">Parlak kristale ulaşmama yardım et!/);
   assert.match(html, /class="companion-robot"><span class="talking-robot [^"]*" data-mood="happy" data-talking-robot aria-hidden="true">/);
   assert.match(html, /<img class="talking-robot-img" src="\/assets\/kasif-talking.webp" alt="" draggable="false">/);
   assert.doesNotMatch(html, /<button|tabindex|aria-live/);

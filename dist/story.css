@@ -240,3 +240,52 @@ html[data-scenery-motion=on] .story-video-play{animation:story-play-pulse 1.8s e
 /* Always dark: the tap hint label too. */
 .coach-label{background:#0d2547;color:#fff;border-color:#ff8a1f}
 .coach-label::after{background:#0d2547}
+
+/* The Explorer certificate: navy and gold, like a real award. */
+dialog.game-dialog.certificate-dialog{width:min(820px,calc(100vw - 24px));max-width:none;padding:16px;background:#071a33;border:0}
+.certificate{position:relative;border-radius:18px;padding:10px;background:linear-gradient(135deg,#f7d774,#c8901e 30%,#ffe9a3 50%,#b77d12 75%,#f2cc61);box-shadow:0 18px 40px #000a}
+.certificate-frame{position:relative;border-radius:12px;padding:clamp(16px,3vw,30px) clamp(16px,4vw,44px) clamp(14px,2.4vw,24px);text-align:center;color:#f4e7c3;background:radial-gradient(circle at 50% 0%,#1d4a85,#0b2548 55%,#071a33);border:2px solid #f0c75e;outline:1px solid #f0c75e66;outline-offset:-10px}
+.certificate-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:-6px}
+.certificate-logo{width:clamp(46px,7vw,70px);height:auto;filter:drop-shadow(0 3px 4px #0008)}
+.certificate-seal{position:relative;width:clamp(58px,9vw,86px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe9a3,#e0a52a 60%,#9c6508);box-shadow:0 0 0 4px #f0c75e55,0 6px 14px #0009}
+.certificate-seal img{width:72%;filter:drop-shadow(0 2px 2px #0006)}
+.certificate-seal span{position:absolute;font:900 clamp(13px,1.8vw,18px)/1 Outfit,system-ui,sans-serif;color:#5c2700}
+.certificate-seal::before,.certificate-seal::after{content:'';position:absolute;bottom:-18px;width:18px;height:28px;background:#c0392b;z-index:-1;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.certificate-seal::before{left:18%;transform:rotate(14deg)}
+.certificate-seal::after{right:18%;transform:rotate(-14deg)}
+.certificate-eyebrow{display:block;letter-spacing:.28em;font:800 clamp(11px,1.5vw,14px)/1.2 Outfit,system-ui,sans-serif;color:#f0c75e}
+.certificate-title{margin:6px 0 8px;font:900 clamp(28px,5.4vw,52px)/1.05 Outfit,system-ui,sans-serif;background:linear-gradient(#fff4c9,#f0c75e 55%,#c8901e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #00000055)}
+.certificate-line{margin:4px auto;max-width:560px;font-size:clamp(13px,1.8vw,17px);line-height:1.45;color:#e8dcb8}
+.certificate-name{display:block;margin:6px auto 8px;max-width:520px}
+.certificate-name input{width:100%;box-sizing:border-box;border:0;border-bottom:3px solid #f0c75e;background:transparent;color:#fff;text-align:center;font:800 clamp(24px,4.4vw,42px)/1.2 Outfit,system-ui,sans-serif;padding:4px 8px;outline:none}
+.certificate-name input::placeholder{color:#f0c75e88;font-weight:700}
+.certificate-name input:focus{border-bottom-color:#fff;background:#ffffff0d;border-radius:8px 8px 0 0}
+.certificate-stats{display:flex;justify-content:center;gap:12px;margin:10px 0 4px}
+.certificate-stats span{display:flex;align-items:center;gap:6px;padding:5px 14px 5px 8px;border-radius:999px;background:#ffffff12;border:1px solid #f0c75e55;font:900 clamp(17px,2.4vw,24px)/1 Outfit,system-ui,sans-serif;color:#fff}
+.certificate-stats img{width:1.4em;height:1.4em}
+.certificate-stats small{font-size:.62em;opacity:.7}
+.certificate-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px;margin-top:10px}
+.certificate-foot>div{display:flex;flex-direction:column;gap:3px;padding-top:6px;border-top:2px solid #f0c75e88}
+.certificate-foot b{font:800 clamp(13px,1.8vw,17px)/1.2 Outfit,system-ui,sans-serif;color:#fff}
+.certificate-foot small{font-size:12px;color:#f0c75ecc;letter-spacing:.06em}
+.certificate-signature{font-style:italic;font-size:clamp(18px,2.6vw,26px)!important;transform:rotate(-4deg);color:#ffe9a3!important}
+.certificate-robot{width:clamp(56px,9vw,90px);height:auto;filter:drop-shadow(0 4px 6px #0009)}
+.certificate-done{display:block;margin:14px auto 2px;padding:12px 26px;border:0;border-radius:14px;background:linear-gradient(#2fd06b,#139a48);color:#fff;font:800 18px/1 Outfit,system-ui,sans-serif;box-shadow:0 4px 0 #0a6a30;cursor:pointer}
+.certificate-dialog .dialog-close{position:absolute;top:22px;right:22px;z-index:2;color:#f4e7c3}
+html[data-scenery-motion=on] .certificate-seal{animation:certificate-seal-in .9s cubic-bezier(.3,1.6,.5,1) .2s both}
+@keyframes certificate-seal-in{from{transform:scale(0) rotate(-40deg)}}
+
+/* The win popup's certificate button (mission 15). */
+.success-certificate{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 12px;padding:12px 22px;border:0;border-radius:16px;background:linear-gradient(#ffd75e,#f0a312);color:#4a2400;font:900 19px/1 Outfit,system-ui,sans-serif;box-shadow:0 5px 0 #a8650a,0 0 20px #ffd75e66;cursor:pointer}
+.success-certificate img{width:28px;height:28px}
+html[data-scenery-motion=on] .success-certificate{animation:story-play-pulse 1.8s ease-in-out infinite}
+
+/* Win popup: the chapter's stars and crystals, big, in the middle. */
+.success-totals{position:static;flex-direction:row;justify-content:center;align-items:stretch;gap:14px;margin:4px auto 10px}
+.success-totals span,html[data-theme=dark] .success-totals span{flex-direction:column;justify-content:center;gap:4px;min-width:108px;padding:12px 16px 10px;border-radius:20px;border-width:2px}
+html[data-theme=dark] .success-totals .success-total-stars{background:linear-gradient(#4a3610,#2d2008);color:#ffd77a;border-color:#ffd77a99}
+html[data-theme=dark] .success-totals .success-total-crystals{background:linear-gradient(#124256,#0b2b3a);color:#8fe6f5;border-color:#8fe6f599}
+.success-totals .glossy-icon{width:58px;height:58px;margin:0;vertical-align:0;filter:drop-shadow(0 4px 4px #0008)}
+.success-totals b{font:900 30px/1 Outfit,system-ui,sans-serif;color:#fff}
+.success-totals b small{font-size:17px;font-weight:800;opacity:.75;margin-left:2px}
+html[data-scenery-motion=on] .success-totals .glossy-icon{animation:certificate-seal-in .7s cubic-bezier(.3,1.6,.5,1) .15s both}

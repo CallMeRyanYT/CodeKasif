@@ -121,67 +121,68 @@ const tips = {
   ]
 };
 
-// Explorer missions 1–12 follow the Code.org maze puzzles (see opening-missions.js).
+// Explorer missions 1–15 (see opening-missions.js). KAŞİF points at the goal and
+// how to think about it, but never says which blocks to use: the child works it out.
 const openingTips = {
   1: [
-    'The crystal is two tiles to my right! Place two Right blocks below Start, then press Start.',
-    'Kristal iki kare sağımda! Başla bloğunun altına iki Sağ bloğu yerleştir, sonra Başla’ya bas.'
+    'Help me reach the shiny crystal! Look where it is, add blocks under Start, then press Start.',
+    'Parlak kristale ulaşmama yardım et! Nerede olduğuna bak, Başla’nın altına bloklar ekle, sonra Başla’ya bas.'
   ],
   2: [
-    'Now the crystal is two tiles below me! Place two Down blocks below Start, then press Start.',
-    'Şimdi kristal iki kare altımda! Başla bloğunun altına iki Aşağı bloğu yerleştir, sonra Başla’ya bas.'
+    'Where is the crystal now? Look carefully, then build a path to it.',
+    'Kristal şimdi nerede? Dikkatlice bak, sonra ona giden yolu kodla.'
   ],
   3: [
-    'This time the crystal is two tiles above me! Use two Up blocks, then press Start.',
-    'Bu sefer kristal iki kare üstümde! İki Yukarı bloğu kullan, sonra Başla’ya bas.'
+    'The crystal moved again! Which way do I need to go?',
+    'Kristal yine yer değiştirdi! Hangi yöne gitmeliyim?'
   ],
   4: [
-    'A longer path! Count the grass tiles to the crystal on my right, then add that many Right blocks.',
-    'Daha uzun bir yol! Sağımdaki kristale kadar çim karelerini say, sonra o kadar Sağ bloğu ekle.'
+    'A longer path! Count the grass tiles between me and the crystal.',
+    'Daha uzun bir yol! Benimle kristal arasındaki çim karelerini say.'
   ],
   5: [
-    'The path turns a corner! Go one tile left, then down to the goal.',
-    'Yol köşe dönüyor! Önce bir kare sola, sonra aşağı inerek hedefe git.'
+    'The path turns a corner! Follow the grass with your finger first.',
+    'Yol köşe dönüyor! Önce çimleri parmağınla takip et.'
   ],
   6: [
-    'The path turns again! Go right first, then up to the goal.',
-    'Yol yine dönüyor! Önce sağa, sonra yukarı git.'
+    'Another corner! Where does the grass change direction?',
+    'Bir köşe daha! Çimler nerede yön değiştiriyor?'
   ],
   7: [
-    'The path zigzags! Follow the grass one turn at a time to reach the goal.',
-    'Yol zikzak yapıyor! Çimleri her dönüşte izleyerek hedefe ulaş.'
+    'The path zigzags! Plan it piece by piece.',
+    'Yol zikzak yapıyor! Her parçasını tek tek planla.'
   ],
   8: [
     'Another zigzag! Watch where the grass changes direction.',
     'Bir zikzak daha! Çimlerin nerede yön değiştirdiğine dikkat et.'
   ],
   9: [
-    'Something blocks the short way! Find the path that goes around it over the top.',
-    'Kısa yolu bir engel kapatıyor! Üstünden dolaşan yolu bul.'
+    'Something blocks the short way! Can you find a way around it?',
+    'Kısa yolu bir engel kapatıyor! Etrafından dolaşan bir yol bulabilir misin?'
   ],
   10: [
-    'A long winding path! Count the grass tiles in each direction before you build.',
-    'Uzun ve kıvrımlı bir yol! Kodlamadan önce her yöndeki çim karelerini say.'
+    'A long winding path! Count the grass tiles in each part before you build.',
+    'Uzun ve kıvrımlı bir yol! Kodlamadan önce her parçadaki çim karelerini say.'
   ],
   11: [
     'Look for the way around the obstacle to reach the goal.',
     'Hedefe ulaşmak için engelin etrafından dolaşan yolu ara.'
   ],
   12: [
-    'Something is in the way again! This time the path goes around it underneath.',
-    'Yine bir engel var! Bu sefer yol onun altından dolaşıyor.'
+    'Something is in the way again! Which side is open?',
+    'Yine bir engel var! Hangi taraf açık?'
   ],
   13: [
-    'Wow, this path is long! Count the grass tiles and add one Right block for each one.',
-    'Vay, bu yol çok uzun! Çim karelerini say ve her biri için bir Sağ bloğu ekle.'
+    'Wow, this path is long! Count carefully: every tile needs a block.',
+    'Vay, bu yol çok uzun! Dikkatlice say: her kare bir blok ister.'
   ],
   14: [
-    'Count the tiles in each direction, one block per step. Watch out for the extra tile at the corner!',
-    'Her yöndeki kareleri say, her adım için bir blok. Köşedeki fazla kareye dikkat et!'
+    'Count the tiles in each part of the path. Watch out for the extra tile at the corner!',
+    'Yolun her parçasındaki kareleri say. Köşedeki fazla kareye dikkat et!'
   ],
   15: [
-    'The rocket is waiting! Count the steps in each direction, and do not go up too far.',
-    'Roket bizi bekliyor! Her yöndeki adımları say ve fazla yukarı çıkma.'
+    'The rocket is waiting! Count the steps in each part, and do not go too far.',
+    'Roket bizi bekliyor! Her parçadaki adımları say ve fazla ileri gitme.'
   ]
 };
 
