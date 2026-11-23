@@ -86,3 +86,5 @@ html[data-theme=dark] .app-version-panel{background:#163a52;color:#e3f3ff}
 /* Version, bottom left on menu screens (missions keep KAŞİF in that corner). */
 .app-version-label{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));z-index:800;padding:3px 9px;border-radius:8px;background:#02102a99;color:#d8ecff;font:600 12px/1.3 Outfit,system-ui,sans-serif;letter-spacing:.3px;pointer-events:none;-webkit-user-select:none;user-select:none}
 html[data-view=game] .app-version-label{display:none}
+.app-updating-skip{margin-top:18px;padding:12px 22px;border:0;border-radius:14px;background:linear-gradient(#2fd06b,#139a48);color:#fff;font:800 17px/1 Outfit,system-ui,sans-serif;box-shadow:0 4px 0 #0a6a30}
+.app-updating-skip[hidden]{display:none}

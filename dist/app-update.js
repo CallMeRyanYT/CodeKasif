@@ -25,10 +25,47 @@ export function updatePlan(manifest, { running = BUILD.version, native = '0' } =
   return { action: 'bundle', version: manifest.version };
 }
 
-/** The options the updater plugin needs; it refuses a download without the zip's SHA-256. */
+/**
+ * The options the updater plugin needs. With the site's per-file list the
+ * tablet keeps every file it already has and downloads only the changed ones,
+ * many at once (fast). Without it, the whole zip (checked by its SHA-256).
+ */
 export function downloadOptions(manifest, manifestUrl = UPDATE_MANIFEST) {
-  return { url: new URL(manifest.url, manifestUrl).href, version: manifest.version, checksum: manifest.sha256 };
+  const options = { url: new URL(manifest.url, manifestUrl).href, version: manifest.version, checksum: manifest.sha256 };
+  if (Array.isArray(manifest.files) && manifest.files.length) {
+    options.manifest = manifest.files.map(file => ({ ...file, download_url: new URL(file.download_url, manifestUrl).href }));
+  }
+  return options;
 }
+
+/** A downloaded copy of `version` that can be installed straight away. */
+export function readyBundle(bundles = [], version) {
+  return bundles.find(bundle => bundle?.version === version && ['pending', 'success'].includes(bundle.status)) || null;
+}
+
+/**
+ * Unfinished or failed downloads to clear before downloading. A download cut
+ * off by a restart leaves a job behind that blocks the same update forever;
+ * deleting its bundle cancels that job.
+ */
+export function staleBundles(bundles = [], currentId = '') {
+  return bundles.filter(bundle => bundle?.id && bundle.id !== 'builtin' && bundle.id !== currentId && ['downloading', 'error'].includes(bundle.status));
+}
+
+/**
+ * Waits for `promise`, but gives up when no progress arrives for `stallMs`.
+ * Call `alive()` on every progress event. A stalled download never keeps the
+ * update screen up forever; the next start clears it and tries again.
+ */
+export function stallGuard(promise, stallMs = 60000, timers = { set: setTimeout, clear: clearTimeout }) {
+  let timer = 0, fail = () => {};
+  const stalled = new Promise((_, reject) => { fail = reject; });
+  const alive = () => { timers.clear(timer); timer = timers.set(() => fail(new Error('the download stopped (no progress for a minute)')), stallMs); };
+  alive();
+  promise.catch(() => {});
+  return { promise: Promise.race([promise, stalled]).finally(() => timers.clear(timer)), alive };
+}
+export const STALL_MS = 60000;
 
 export function readUpdateStatus(storage = globalThis.localStorage) {
   try { return JSON.parse(storage?.getItem(STATUS_KEY) || 'null') || {}; } catch { return {}; }
@@ -51,13 +88,17 @@ async function fetchManifest(url, timeout = 8000) {
 
 const t = (lang, en, tr) => lang() === 'tr' ? tr : en;
 
-function overlay(lang) {
+function overlay(lang, onSkip = () => {}) {
   const el = document.createElement('div');
   el.className = 'app-updating';
   el.setAttribute('role', 'status');
-  el.innerHTML = `<div class="app-updating-card"><img src="/assets/mission-guide-robot.webp" alt=""><strong>${t(lang, 'Updating KAŞİF…', 'KAŞİF güncelleniyor…')}</strong><span>${t(lang, 'Loading new adventures. Please wait.', 'Yeni maceralar yükleniyor. Lütfen bekle.')}</span><div class="app-updating-bar"><i></i></div></div>`;
+  el.innerHTML = `<div class="app-updating-card"><img src="/assets/mission-guide-robot.webp" alt=""><strong>${t(lang, 'Updating KAŞİF…', 'KAŞİF güncelleniyor…')}</strong><span>${t(lang, 'Loading new adventures. Please wait.', 'Yeni maceralar yükleniyor. Lütfen bekle.')}</span><div class="app-updating-bar"><i></i></div><button type="button" class="app-updating-skip" hidden>${t(lang, 'Play now, update later', 'Şimdi oyna, sonra güncelle')}</button></div>`;
   document.body.append(el);
-  return { progress: percent => el.querySelector('i').style.width = `${Math.max(4, Math.min(100, percent))}%`, remove: () => el.remove() };
+  // Never trap a class on this screen: after a short wait the game can be played.
+  const skip = el.querySelector('.app-updating-skip');
+  const reveal = setTimeout(() => { skip.hidden = false; }, 12000);
+  skip.addEventListener('click', () => { el.remove(); onSkip(); });
+  return { progress: percent => el.querySelector('i').style.width = `${Math.max(4, Math.min(100, percent))}%`, remove: () => { clearTimeout(reveal); el.remove(); } };
 }
 
 function banner(kind, message, action, lang) {
@@ -101,15 +142,31 @@ export function startAppUpdates({ lang = () => 'en', canInterrupt = () => true, 
       }
       if (plan.action !== 'bundle') return writeStatus({ latest: manifest.version, result: 'up-to-date' });
 
-      // Reuse a bundle that finished downloading earlier.
-      const existing = (await Updater.list().catch(() => ({ bundles: [] }))).bundles?.find(b => b.version === plan.version && b.status === 'success');
-      const applyNow = launch || manual || canInterrupt();
+      const bundles = (await Updater.list().catch(() => ({ bundles: [] }))).bundles || [];
+      // Reuse a copy that finished downloading earlier (even if never installed).
+      const existing = readyBundle(bundles, plan.version);
+      // Clear downloads a restart or lost Wi-Fi left unfinished; they would block this one.
+      for (const stale of staleBundles(bundles, current?.bundle?.id)) await Updater.delete({ id: stale.id }).catch(() => {});
+      let applyNow = launch || manual || canInterrupt();
+      let guard = null;
       if (applyNow && !existing) {
-        screen = overlay(lang);
-        listener = await Updater.addListener('download', event => screen.progress(event.percent)).catch(() => null);
+        // "Play now": keep downloading quietly and install at the next start.
+        screen = overlay(lang, () => { applyNow = false; screen = null; });
       }
+      listener = await Updater.addListener('download', event => { guard?.alive(); screen?.progress(event.percent); }).catch(() => null);
       writeStatus({ latest: manifest.version, result: 'downloading' });
-      const bundle = existing || await Updater.download(downloadOptions(manifest, manifestUrl));
+      let bundle = existing;
+      if (!bundle) {
+        guard = stallGuard(Updater.download(downloadOptions(manifest, manifestUrl)), STALL_MS);
+        try { bundle = await guard.promise; }
+        catch (error) {
+          // Cancel the stuck job now so the next try starts clean.
+          const left = (await Updater.list().catch(() => ({ bundles: [] }))).bundles || [];
+          for (const stale of left.filter(b => b.version === plan.version && b.status === 'downloading')) await Updater.delete({ id: stale.id }).catch(() => {});
+          throw error;
+        }
+      }
+      screen?.remove(); screen = null;
       writeStatus({ result: applyNow ? 'installing' : 'ready-next-start' });
       if (applyNow) await Updater.set({ id: bundle.id });
       else await Updater.next({ id: bundle.id });

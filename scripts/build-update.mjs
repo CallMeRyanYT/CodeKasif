@@ -1,7 +1,8 @@
 // Prepares the web game for over-the-air updates.
 //
-//   node scripts/build-update.mjs           (Vercel) stamp the version, zip the game,
-//                                           and publish /app-update.json beside it
+//   node scripts/build-update.mjs           (Vercel) stamp the version, publish every
+//                                           file by its hash, zip the game, and write
+//                                           /app-update.json
 //   node scripts/build-update.mjs --no-zip  (Android CI) only stamp the version
 //
 // The version is a hash of the game's files, so a commit that changes nothing
@@ -19,6 +20,20 @@ const UPDATE_DIR = 'app-update';
 // 1.0.1: 1.0.0's updater sent no checksum, so it can never install an update.
 export const MIN_NATIVE_VERSION = '1.0.1';
 const GENERATED = new Set(['build-info.js', 'app-update.json']);
+/** SHA-256 of a file's bytes, hex: the name the tablets ask for and check. */
+export const fileHash = data => createHash('sha256').update(data).digest('hex');
+
+/**
+ * The per-file list for fast updates. Tablets copy every file they already have
+ * (from the installed app or an earlier update) and download only the rest,
+ * many at once, from /app-update/files/<hash>.
+ */
+export function fileManifest(entries) {
+  return entries.map(({ name, data }) => {
+    const hash = fileHash(data);
+    return { file_name: name, file_hash: hash, download_url: `/${UPDATE_DIR}/files/${hash}` };
+  });
+}
 const skip = path => path.startsWith(`${UPDATE_DIR}/`) || GENERATED.has(path) || path.endsWith('.prompt.txt');
 
 async function files(dir = ROOT) {
@@ -92,6 +107,16 @@ async function main() {
   await mkdir(join(ROOT, UPDATE_DIR), { recursive: true });
   const entries = [];
   for (const name of [...list, 'build-info.js'].sort()) entries.push({ name, data: await readFile(join(ROOT, name)) });
+  // Every file under its hash: unchanged files keep their name, so they stay cached.
+  const fileList = fileManifest(entries);
+  await mkdir(join(ROOT, UPDATE_DIR, 'files'), { recursive: true });
+  const written = new Set();
+  for (let i = 0; i < entries.length; i++) {
+    if (written.has(fileList[i].file_hash)) continue;
+    written.add(fileList[i].file_hash);
+    await writeFile(join(ROOT, UPDATE_DIR, 'files', fileList[i].file_hash), entries[i].data);
+  }
+  // The whole game as one zip, still used by app code from before file updates.
   const bundle = `${UPDATE_DIR}/kesfet-code-${version}.zip`;
   const archive = zip(entries);
   await writeFile(join(ROOT, bundle), archive);
@@ -101,10 +126,11 @@ async function main() {
     size: archive.length,
     sha256: createHash('sha256').update(archive).digest('hex'),
     minNativeVersion: MIN_NATIVE_VERSION,
+    files: fileList,
     apkUrl: 'https://github.com/CallMeRyanYT/KesfetCode/releases/latest/download/KesfetCode.apk'
   };
   await writeFile(join(ROOT, 'app-update.json'), JSON.stringify(manifest, null, 2));
-  console.log(`Update bundle ${bundle}: ${(archive.length / 1e6).toFixed(1)} MB.`);
+  console.log(`Update bundle ${bundle}: ${(archive.length / 1e6).toFixed(1)} MB; ${fileList.length} files for fast updates.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
