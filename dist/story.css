@@ -301,3 +301,16 @@ dialog.game-dialog.name-dialog{width:min(460px,calc(100vw - 32px))}
 .certificate-actions .certificate-done{margin:0}
 .certificate-pdf{padding:12px 22px;border:0;border-radius:14px;background:linear-gradient(#ffd75e,#f0a312);color:#4a2400;font:800 18px/1 Outfit,system-ui,sans-serif;box-shadow:0 4px 0 #a8650a;cursor:pointer}
 .certificate-pdf:disabled{opacity:.85;cursor:default}
+
+/* World 2 (Mars): the Inventor certificate in red and copper. */
+.certificate-world-1{background:linear-gradient(135deg,#f0b27a,#b5562b 30%,#ffd9b0 50%,#8e3a18 75%,#e39563)}
+.certificate-world-1 .certificate-frame{background:radial-gradient(circle at 50% 0%,#8a2c16,#4a140b 55%,#2a0905);border-color:#ffb27a;outline-color:#ffb27a66;color:#ffe9d6}
+.certificate-world-1 .certificate-eyebrow{color:#ffb27a}
+.certificate-world-1 .certificate-title{background:linear-gradient(#fff1e2,#ffb27a 55%,#d9733f);-webkit-background-clip:text;background-clip:text}
+.certificate-world-1 .certificate-name input{border-bottom-color:#ffb27a}
+.certificate-world-1 .certificate-name input::placeholder{color:#ffb27a99}
+.certificate-world-1 .certificate-stats span{border-color:#ffb27a66}
+.certificate-world-1 .certificate-foot>div{border-top-color:#ffb27a99}
+.certificate-world-1 .certificate-foot small{color:#ffb27acc}
+.certificate-world-1 .certificate-seal{background:radial-gradient(circle at 35% 30%,#ffd9b0,#e07a3f 60%,#8e3a18)}
+.certificate-pdf{display:inline-flex;align-items:center;gap:8px}.certificate-pdf-icon{width:20px;height:20px}

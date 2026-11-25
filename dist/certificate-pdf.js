@@ -33,11 +33,11 @@ export function jpegPdf(jpeg, width, height, title = 'Certificate') {
 }
 
 /** A safe file name: "Ayşe Yılmaz" → "KASIF-Certificate-Ayse-Yilmaz.pdf". */
-export function certificateFileName(name = '', lang = 'en') {
+export function certificateFileName(name = '', lang = 'en', world = 0) {
   const plain = String(name).replace(/[şŞ]/g, c => c === 'ş' ? 's' : 'S').replace(/[ıİ]/g, c => c === 'ı' ? 'i' : 'I').replace(/[ğĞ]/g, c => c === 'ğ' ? 'g' : 'G')
     .replace(/[üÜ]/g, c => c === 'ü' ? 'u' : 'U').replace(/[öÖ]/g, c => c === 'ö' ? 'o' : 'O').replace(/[çÇ]/g, c => c === 'ç' ? 'c' : 'C')
     .normalize('NFKD').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
-  return `KASIF-${lang === 'tr' ? 'Sertifika' : 'Certificate'}${plain ? `-${plain}` : ''}.pdf`;
+  return `KASIF-${world === 1 ? 'Mars-' : ''}${lang === 'tr' ? 'Sertifika' : 'Certificate'}${plain ? `-${plain}` : ''}.pdf`;
 }
 
 const load = src => new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = src; });
@@ -56,24 +56,31 @@ function wrap(c, text, maxWidth) {
 }
 
 /** Draws the certificate on a 2000×1414 canvas (A4 proportions). */
-export async function drawCertificate({ name = '', stars = 0, maxStars = 45, crystals = 15, missions = 15, date = new Date(), lang = 'en' } = {}, doc = document) {
+// Colours of each world's certificate: the Explorer's navy and gold, Mars's red and copper.
+const PALETTES = {
+  0: { frame: ['#f7d774', '#c8901e', '#ffe9a3', '#b77d12', '#f2cc61'], panel: ['#1d4a85', '#0b2548', '#071a33'], accent: '#f0c75e' },
+  1: { frame: ['#f0b27a', '#b5562b', '#ffd9b0', '#8e3a18', '#e39563'], panel: ['#8a2c16', '#4a140b', '#2a0905'], accent: '#ffb27a' }
+};
+
+export async function drawCertificate({ name = '', stars = 0, maxStars = 45, crystals = 15, missions = 15, date = new Date(), lang = 'en', world = 0 } = {}, doc = document) {
+  const palette = PALETTES[world] || PALETTES[0];
   const W = 2000, H = 1414;
   const canvas = doc.createElement('canvas');
   canvas.width = W; canvas.height = H;
   const c = canvas.getContext('2d');
-  const text = certificateText({ lang, missions });
+  const text = certificateText({ lang, missions, world });
   const font = (weight, size, style = '') => `${style} ${weight} ${size}px Outfit, "DM Sans", system-ui, sans-serif`.trim();
   try { await Promise.all([doc.fonts?.load(font(900, 100)), doc.fonts?.load(font(800, 40)), doc.fonts?.load(font(700, 40))]); } catch {}
   const [logo, star, crystal, robot] = await Promise.all(['/assets/kesfet-lab.webp', '/assets/icons/star.svg', '/assets/icons/crystal.svg', '/assets/level-one-robot.webp'].map(src => load(src).catch(() => null)));
 
   // Gold frame and navy panel.
   const gold = c.createLinearGradient(0, 0, W, H);
-  [[0, '#f7d774'], [.3, '#c8901e'], [.5, '#ffe9a3'], [.75, '#b77d12'], [1, '#f2cc61']].forEach(([o, col]) => gold.addColorStop(o, col));
+  [0, .3, .5, .75, 1].forEach((o, i) => gold.addColorStop(o, palette.frame[i]));
   c.fillStyle = gold; c.fillRect(0, 0, W, H);
   const navy = c.createRadialGradient(W / 2, 0, 50, W / 2, 0, H * 1.1);
-  navy.addColorStop(0, '#1d4a85'); navy.addColorStop(.55, '#0b2548'); navy.addColorStop(1, '#071a33');
+  navy.addColorStop(0, palette.panel[0]); navy.addColorStop(.55, palette.panel[1]); navy.addColorStop(1, palette.panel[2]);
   roundRect(c, 40, 40, W - 80, H - 80, 30); c.fillStyle = navy; c.fill();
-  roundRect(c, 62, 62, W - 124, H - 124, 22); c.strokeStyle = '#f0c75e'; c.lineWidth = 5; c.stroke();
+  roundRect(c, 62, 62, W - 124, H - 124, 22); c.strokeStyle = palette.accent; c.lineWidth = 5; c.stroke();
   roundRect(c, 84, 84, W - 168, H - 168, 16); c.strokeStyle = 'rgba(240,199,94,.4)'; c.lineWidth = 2; c.stroke();
 
   // Logo (top left) and seal with ribbons (top right).
@@ -94,7 +101,7 @@ export async function drawCertificate({ name = '', stars = 0, maxStars = 45, cry
 
   // Headline.
   c.textBaseline = 'alphabetic';
-  c.fillStyle = '#f0c75e'; c.font = font(800, 40);
+  c.fillStyle = palette.accent; c.font = font(800, 40);
   if ('letterSpacing' in c) c.letterSpacing = '12px';
   c.fillText(text.eyebrow, W / 2, 320);
   if ('letterSpacing' in c) c.letterSpacing = '0px';
@@ -107,7 +114,7 @@ export async function drawCertificate({ name = '', stars = 0, maxStars = 45, cry
   // The explorer's name on a gold line.
   c.fillStyle = '#ffffff'; c.font = font(900, 112);
   if (name) c.fillText(name, W / 2, 705, 1200);
-  c.strokeStyle = '#f0c75e'; c.lineWidth = 6; c.beginPath(); c.moveTo(500, 745); c.lineTo(1500, 745); c.stroke();
+  c.strokeStyle = palette.accent; c.lineWidth = 6; c.beginPath(); c.moveTo(500, 745); c.lineTo(1500, 745); c.stroke();
 
   // What they did.
   c.fillStyle = '#e8dcb8'; c.font = font(600, 40);

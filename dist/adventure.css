@@ -347,3 +347,11 @@ html[data-scenery-motion=off] .map-traveler img{animation:none}
 /* Map top strip: Back sits beside Main menu; the title is for screen readers only. */
 .adventure-map:has(.map-layout-fitted) .map-heading h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(orientation:landscape){.adventure-map:has(.map-layout-fitted) .map-heading{left:calc(16px + 150px);transform:none;padding:0;max-width:none}}
+
+/* World 2 map: it shares the Explorer's wide-map layout (class chapter-map-0),
+   with a rover trail across the desert. */
+.mars-trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mars-trail path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.mars-trail-edge{stroke:#8a3a1c99;stroke-width:34px}
+.mars-trail-road{stroke:#f6d3a1;stroke-width:26px}
+.mars-trail-tracks{stroke:#c9824f;stroke-width:3px;stroke-dasharray:2 9}

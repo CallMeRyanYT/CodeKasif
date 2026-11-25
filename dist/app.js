@@ -1,4 +1,4 @@
-import { chapterMissionCount } from './chapter-config.js';
+import { chapterMissionCount, isBoardChapter } from './chapter-config.js';
 import { chapterMission, isOpeningMission } from './opening-missions.js';
 import { isFirstMission, guideStep, guideMarkup, mountFirstMissionGuide } from './first-mission-guide.js';
 import { brandMarkup } from './brand.js';
@@ -50,7 +50,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)music.stop(
 // Temporary QA switch: keep this true while the campaign is being tested.
 // Set it to false for the release build so chapter and mission locks follow progress.
 const DEBUG_UNLOCK_ALL = true;
-const canOpenLevel = index => DEBUG_UNLOCK_ALL || isUnlocked(progress, index);
+const canOpenLevel = (index, chapter = activeChapter) => DEBUG_UNLOCK_ALL || isUnlocked(progressOf(chapter), index);
 let demoPending = false;
 const factory = new Factory3D(status => queueMicrotask(() => {
   if (status === 'ready' && demoPending && view === 'game' && !running) {
@@ -61,6 +61,14 @@ const factory = new Factory3D(status => queueMicrotask(() => {
   updateRunAvailability();
 }));
 let progress = normalizeProgress(read('kesfet-code-progress-v2', read('kesfet-code-progress', null)));
+// World 2 (Mars) keeps its own stars, so the two worlds never mix.
+const MARS_PROGRESS_KEY = 'kesfet-code-progress-mars-v1';
+let marsProgress = normalizeProgress(read(MARS_PROGRESS_KEY, null));
+const progressOf = chapter => chapter === 1 ? marsProgress : progress;
+function saveProgressOf(chapter, value) {
+  if (chapter === 1) { marsProgress = value; save(MARS_PROGRESS_KEY, value); }
+  else { progress = value; save('kesfet-code-progress-v2', value); }
+}
 let view = 'menu', levelIndex = 0, selectedChapter = 0, activeChapter = 0, program = [], state = initialState(LEVELS[0]);
 let repeatCount = 1, activeIteration = 0;
 let puzzleWorkspace = createPuzzleWorkspace(), disposePuzzle = () => {};
@@ -116,6 +124,16 @@ function paintFootprints() {
     if (sim.won) break;
   }
 }
+// Mars mission 1 teaches + : once a block is placed, the hand points at + until
+// it repeats enough, then at Start. (The tip never says which block to use.)
+function marsRepeatLesson() {
+  if (view !== 'game' || activeChapter !== 1 || level().id !== 1 || running || state.won) return null;
+  const needed = level().solution.length;
+  if (program.length !== 1 || !isDirectionBlock(program[0].type)) return null;
+  const count = directionBlockCount(program[0]);
+  if (count < needed) return ['[data-direction-count="0:1"]', text(`Tap + to repeat (${count})`, `Tekrarlamak için +’ya dokun (${count})`), `mars-plus-${count}`];
+  return null;
+}
 function updateCoach() {
   const dialog = document.querySelector('dialog[open]');
   if (storyPlaying || mapTraveling || document.querySelector('.story-stage')) { coach.hide(); return; }
@@ -131,23 +149,29 @@ function updateCoach() {
     else coach.hide();
     return;
   }
-  if (view !== 'menu') { coach.hide(); return; }
+  if (view !== 'menu') {
+    const lesson = marsRepeatLesson();
+    if (lesson) return coach.show(app.querySelector(lesson[0]), lesson[1], lesson[2]);
+    coach.hide(); return;
+  }
   const fresh = completedCount(0) === 0;
   if (menuPage === 'home' && fresh) return coach.show(app.querySelector('.start-adventure'), text('Tap PLAY!', 'OYUNA BAŞLA’ya dokun!'), 'home');
   if (menuPage === 'chapters' && fresh) return coach.show(app.querySelector('[data-action="choose-path"][data-path="0"]'), text('Start here!', 'Buradan başla!'), 'chapters');
-  if (menuPage === 'map' && selectedChapter === 0 && completedCount(0) < chapterMissionCount(0)) {
-    const next = resumeLevel(0);
+  if (menuPage === 'map' && isBoardChapter(selectedChapter) && completedCount(selectedChapter) < chapterMissionCount(selectedChapter)) {
+    const next = resumeLevel(selectedChapter);
     return coach.show(app.querySelector(`.mission-node[data-level="${next}"]`), text(`Tap mission ${next + 1}`, `${next + 1}. göreve dokun`), `map-${next}`);
   }
   coach.hide();
 }
-const completedCount = chapter => progress.stars.slice(0, chapterMissionCount(chapter)).filter(stars => stars > 0).length;
+const completedCount = chapter => progressOf(chapter).stars.slice(0, chapterMissionCount(chapter)).filter(stars => stars > 0).length;
 const pick = list => list[Math.floor(Math.random() * list.length)];
 const spoken = id => { const line = LINES[id]; return line && { text: lang === 'tr' ? line.tr : line.en, src: voicePath(id, lang), mood: line.mood, act: line.act }; };
-const react = kind => { if (view === 'game' && activeChapter === 0) companion.react(spoken(pick(REACTIONS[kind])), { urgent: kind === 'bump' }); };
+const react = kind => { if (view === 'game' && isBoardChapter(activeChapter)) companion.react(spoken(pick(REACTIONS[kind])), { urgent: kind === 'bump' }); };
 function speakMissionOpening() {
-  if (view !== 'game' || activeChapter !== 0) return;
+  if (view !== 'game' || !isBoardChapter(activeChapter)) return;
   const entries = [];
+  // Arriving on Mars: KAŞİF says hello before the first tip.
+  if (activeChapter === 1 && level().id === 1) entries.push(spoken('mars-hello'));
   if (pendingLine) {
     const id = storyScene(pendingLine)?.steps.find(step => step.line)?.line;
     if (id) entries.push(spoken(id));
@@ -177,7 +201,7 @@ const level = () => chapterMission(LEVELS[levelIndex], activeChapter);
 const firstMission = () => isFirstMission(activeChapter, level().id);
 const openingMission = () => isOpeningMission(activeChapter, level().id);
 const classroom = new Classroom2D();
-const twoDimensional = () => view === 'game' && activeChapter === 0;
+const twoDimensional = () => view === 'game' && isBoardChapter(activeChapter);
 const activeBoard = () => twoDimensional() ? classroom : factory;
 // Mission 1's direction comes from its route (Code.org puzzle 2 goes right).
 const firstDirection = () => level().solution.find(action => ['up', 'right', 'down', 'left'].includes(action.type))?.type || 'up';
@@ -186,10 +210,10 @@ const currentGuideStep = () => guideStep({ chapter: activeChapter, missionId: le
 const labels = { up: ['Forward', 'İleri'], right: ['Robot’s right', 'Robotun sağı'], down: ['Backward', 'Geri'], left: ['Robot’s left', 'Robotun solu'], forward: ['Forward', 'İleri'], turnRight: ['Turn right', 'Sağa dön'], turnLeft: ['Turn left', 'Sola dön'], collect: ['Collect crystal', 'Kristali topla'], press: ['Press button', 'Düğmeye bas'], launch: ['Launch', 'Fırlat'] };
 const disabled = () => running ? 'disabled' : '';
 const compassLabels = { up: ['Up', 'Yukarı'], down: ['Down', 'Aşağı'], left: ['Left', 'Sol'], right: ['Right', 'Sağ'] };
-const actionLabel = action => localized((activeChapter === 0 ? compassLabels[action] : null) || labels[action] || [action, action]);
+const actionLabel = action => localized((isBoardChapter(activeChapter) ? compassLabels[action] : null) || labels[action] || [action, action]);
 const resumeLevel = (chapter = activeChapter) => {
   const count = chapterMissionCount(chapter);
-  const next = progress.stars.slice(0, count).findIndex(stars => !stars);
+  const next = progressOf(chapter).stars.slice(0, count).findIndex(stars => !stars);
   return next < 0 ? count - 1 : next;
 };
 const announce = message => { const live = document.querySelector('#live-status'); if (live) live.textContent = message; };
@@ -202,7 +226,7 @@ function sceneHTML(menu = false) { if (twoDimensional()) return `<div class="sce
 function cameraTools() { if (twoDimensional()) return ''; return `<div class="camera-tools" role="group" aria-label="${text('Camera controls', 'Kamera kontrolleri')}"><button class="icon-button" data-action="camera" aria-label="${text('Reset camera', 'Kamerayı sıfırla')}" title="${text('Reset camera', 'Kamerayı sıfırla')}">${icon('box')}</button><button class="icon-button" data-action="top-view" aria-label="${text('View from above', 'Üstten görünüm')}" title="${text('View from above', 'Üstten görünüm')}">${icon('grid')}</button><span></span><button class="icon-button zoom-control" data-action="zoom-in" aria-label="${text('Zoom in', 'Yakınlaştır')}">+</button><button class="icon-button zoom-control" data-action="zoom-out" aria-label="${text('Zoom out', 'Uzaklaştır')}">−</button></div>`; }
 
 function renderMenu() {
-  return adventureMenu({ page: menuPage, chapter: selectedChapter, world: mapWorld, lang, progress, sound, theme, unlockAll: DEBUG_UNLOCK_ALL, motion: !reducedRobotMotion });
+  return adventureMenu({ page: menuPage, chapter: selectedChapter, world: mapWorld, lang, progress: progressOf(selectedChapter), sound, theme, unlockAll: DEBUG_UNLOCK_ALL, motion: !reducedRobotMotion });
 }
 // The whole story as one video. Until the video file exists, the screen shows
 // a placeholder with a play button and the story told in a few sentences.
@@ -235,10 +259,10 @@ function askNameFirst(next) {
   return true;
 }
 /** The Explorer certificate for finishing mission 15 (the rocket launch). */
-function showCertificate() {
-  const missions = chapterMissionCount(0), stars = progress.stars.slice(0, missions);
-  const data = { name: readCertificateName(), stars: stars.reduce((sum, n) => sum + n, 0), maxStars: missions * 3, crystals: stars.filter(n => n > 0).length, missions, lang };
-  showDialog(`<button class="dialog-close icon-button" data-dialog="close" aria-label="${text('Close', 'Kapat')}">${icon('close')}</button>${certificateMarkup(data)}<div class="certificate-actions"><button class="certificate-pdf" data-certificate-pdf>⬇ ${text('Save as PDF', 'PDF olarak kaydet')}</button><button class="certificate-done" data-dialog="menu">${text('Back to the map', 'Haritaya dön')}</button></div>`);
+function showCertificate(chapter = 0) {
+  const missions = chapterMissionCount(chapter), stars = progressOf(chapter).stars.slice(0, missions);
+  const data = { name: readCertificateName(), stars: stars.reduce((sum, n) => sum + n, 0), maxStars: missions * 3, crystals: stars.filter(n => n > 0).length, missions, lang, world: chapter };
+  showDialog(`<button class="dialog-close icon-button" data-dialog="close" aria-label="${text('Close', 'Kapat')}">${icon('close')}</button>${certificateMarkup(data)}<div class="certificate-actions"><button class="certificate-pdf" data-certificate-pdf><svg class="certificate-pdf-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${text('Save as PDF', 'PDF olarak kaydet')}</button><button class="certificate-done" data-dialog="menu">${text('Back to the map', 'Haritaya dön')}</button></div>`);
   const dialog = document.querySelector('dialog[open]');
   dialog?.classList.add('certificate-dialog');
   const input = dialog?.querySelector('[data-certificate-name]');
@@ -257,7 +281,7 @@ async function saveCertificatePdf(button, read) {
     const [{ certificatePdf, certificateFileName }, { saveFile }] = await Promise.all([import('./certificate-pdf.js'), import('./save-file.js')]);
     const data = read();
     const bytes = await certificatePdf(data);
-    const { result } = await saveFile(bytes, certificateFileName(data.name, lang), { title: text('KAŞİF certificate', 'KAŞİF sertifikası') });
+    const { result } = await saveFile(bytes, certificateFileName(data.name, lang, data.world), { title: text('KAŞİF certificate', 'KAŞİF sertifikası') });
     show(result === 'needs-new-app' ? text('Install the newest app (v1.0.3) to save PDFs', 'PDF kaydetmek için en yeni uygulamayı (v1.0.3) yükle')
       : result === 'downloaded' ? text('Saved! Check your downloads', 'Kaydedildi! İndirilenlere bak')
       : text('Saved!', 'Kaydedildi!'));
@@ -336,7 +360,7 @@ function missionObjective(mission) {
 
 function renderGame() {
   const mission = level();
-  return `<main class="play-page puzzle-mode play-chapter-${activeChapter} play-world-${mission.world}${twoDimensional() ? ' two-d-mission' : ''}${firstMission() ? ' first-mission' : ''}${openingMission() ? ' opening-mission' : ''}"><header class="play-header"><div class="play-brand">${brandMarkup()}</div>${missionRoadMarkup({ currentMission: mission.id, stars: progress.stars, lang, total: chapterMissionCount(activeChapter), chapter: activeChapter })}<div class="play-tools"><button class="level-home" data-action="menu" aria-label="${text('Home: mission board', 'Ana sayfa: görev haritası')}" title="${text('Back to mission board', 'Görev haritasına dön')}">${icon('home')}<span>${text('Home', 'Ana sayfa')}</span></button><button data-action="${firstMission() ? 'guide' : 'hint'}" aria-expanded="${firstMission() ? !!currentGuideStep() : hintOpen}">${icon('help')}<span>${text('Hint', 'İpucu')}</span></button><button data-action="sound" aria-label="${text(sound ? 'Turn sound off' : 'Turn sound on', sound ? 'Sesi kapat' : 'Sesi aç')}" aria-pressed="${sound}">${soundIcon()}</button><button data-lang="${lang === 'en' ? 'tr' : 'en'}" aria-label="${text('Switch to Turkish', 'İngilizceye geç')}">${lang === 'en' ? 'TR' : 'EN'}</button></div></header><div class="play-layout">${workspace()}<section class="play-stage" aria-label="${text('Adventure board', 'Macera tahtası')}">${boardHTML()}<p id="robot-feedback" class="mission-feedback puzzle-feedback" role="status" hidden></p></section>${missionCompanionMarkup(mission, activeChapter, lang)}</div>${hintOpen ? `<aside class="puzzle-hint"><button class="puzzle-hint-close" data-action="hint" aria-label="${text('Close hint', 'İpucunu kapat')}">×</button><h2>${text('A route to try', 'Deneyebileceğin bir rota')}</h2><p>${esc(targetRouteLabel())}</p><button class="secondary" data-action="demo" ${disabled()}>${icon('play')}${text('Show me', 'Bana göster')}</button></aside>` : ''}</main>`;
+  return `<main class="play-page puzzle-mode play-chapter-${activeChapter} play-world-${mission.world}${twoDimensional() ? ' two-d-mission' : ''}${firstMission() ? ' first-mission' : ''}${openingMission() ? ' opening-mission' : ''}"><header class="play-header"><div class="play-brand">${brandMarkup()}</div>${missionRoadMarkup({ currentMission: mission.id, stars: progressOf(activeChapter).stars, lang, total: chapterMissionCount(activeChapter), chapter: activeChapter })}<div class="play-tools"><button class="level-home" data-action="menu" aria-label="${text('Home: mission board', 'Ana sayfa: görev haritası')}" title="${text('Back to mission board', 'Görev haritasına dön')}">${icon('home')}<span>${text('Home', 'Ana sayfa')}</span></button><button data-action="${firstMission() ? 'guide' : 'hint'}" aria-expanded="${firstMission() ? !!currentGuideStep() : hintOpen}">${icon('help')}<span>${text('Hint', 'İpucu')}</span></button><button data-action="sound" aria-label="${text(sound ? 'Turn sound off' : 'Turn sound on', sound ? 'Sesi kapat' : 'Sesi aç')}" aria-pressed="${sound}">${soundIcon()}</button><button data-lang="${lang === 'en' ? 'tr' : 'en'}" aria-label="${text('Switch to Turkish', 'İngilizceye geç')}">${lang === 'en' ? 'TR' : 'EN'}</button></div></header><div class="play-layout">${workspace()}<section class="play-stage" aria-label="${text('Adventure board', 'Macera tahtası')}">${boardHTML()}<p id="robot-feedback" class="mission-feedback puzzle-feedback" role="status" hidden></p></section>${missionCompanionMarkup(mission, activeChapter, lang)}</div>${hintOpen ? `<aside class="puzzle-hint"><button class="puzzle-hint-close" data-action="hint" aria-label="${text('Close hint', 'İpucunu kapat')}">×</button><h2>${text('A route to try', 'Deneyebileceğin bir rota')}</h2><p>${esc(targetRouteLabel())}</p><button class="secondary" data-action="demo" ${disabled()}>${icon('play')}${text('Show me', 'Bana göster')}</button></aside>` : ''}</main>`;
 }
 function render({ preserveCanvas = true } = {}) {
   const oldCanvas = app.querySelector('.puzzle-canvas');
@@ -361,10 +385,10 @@ function render({ preserveCanvas = true } = {}) {
   if (canvasScroll) app.querySelector('.puzzle-canvas')?.scrollTo(canvasScroll);
   disposeGuide = mountFirstMissionGuide(app, firstDirection());
   disposeTravel(); disposeTravel = () => {}; mapTraveling = false;
-  if (view === 'menu' && menuPage === 'map' && selectedChapter === 0) {
+  if (view === 'menu' && menuPage === 'map' && isBoardChapter(selectedChapter)) {
     // KAŞİF walks to the next mission, greening finished ones; the tap hint waits for him.
     mapTraveling = true;
-    disposeTravel = mountMapTravel(app, { chapter: 0, target: resumeLevel(0), reducedMotion: reducedRobotMotion, onDone: () => { mapTraveling = false; updateCoach(); } });
+    disposeTravel = mountMapTravel(app, { chapter: selectedChapter, target: resumeLevel(selectedChapter), reducedMotion: reducedRobotMotion, onDone: () => { mapTraveling = false; updateCoach(); } });
   }
   queueMicrotask(updateCoach);
   queueMicrotask(paintFootprints);
@@ -398,7 +422,7 @@ function updateBoard(animate = false, direction) {
   if (hud && view === 'game') hud.querySelector('.mission-hud')?.replaceWith(document.createRange().createContextualFragment(objectiveHud()));
 }
 function cancelRun() { clearVictory(); runId++; running = false; demoPending = false; activeBlock = -1; stepCursor = 0; audio.cancel(); activeBoard().cancelAnimation?.(state); }
-function openLevel(index, chapter = activeChapter) { if (!Number.isInteger(index) || index < 0 || index >= chapterMissionCount(chapter) || !canOpenLevel(index)) return; cancelRun(); closeDialog(); view = 'game'; levelIndex = index; activeChapter = chapter; guideDismissed = false; resetPuzzle(); repeatCount = 1; state = initialState(level()); hintOpen = false; assisted = false; feedback = 'ready'; render({ preserveCanvas: false }); window.scrollTo({ top: 0, behavior: 'instant' }); setTimeout(speakMissionOpening, 500); }
+function openLevel(index, chapter = activeChapter) { if (!Number.isInteger(index) || index < 0 || index >= chapterMissionCount(chapter) || !canOpenLevel(index, chapter)) return; cancelRun(); closeDialog(); view = 'game'; levelIndex = index; activeChapter = chapter; guideDismissed = false; resetPuzzle(); repeatCount = 1; state = initialState(level()); hintOpen = false; assisted = false; feedback = 'ready'; render({ preserveCanvas: false }); window.scrollTo({ top: 0, behavior: 'instant' }); setTimeout(speakMissionOpening, 500); }
 function openAdventureMap(chapter = activeChapter, world = Math.floor(levelIndex / 5)) {
   companion.stop(); cancelRun(); closeDialog(); selectedChapter = activeChapter = chapter; mapWorld = world;
   menuPage = 'map'; view = 'menu'; render();
@@ -494,10 +518,9 @@ async function runProgram(demo = false) {
   if (state.won && !demo) {
     feedback = 'success';
     const score = scoreRun(level(), state, programBlockCount(program));
-    const before = completedCount(activeChapter), previousStars = progress.stars[levelIndex] || 0;
+    const before = completedCount(activeChapter), previousStars = progressOf(activeChapter).stars[levelIndex] || 0;
     // While every mission is open for testing, a mission played out of order still counts.
-    progress = completeLevel(progress, levelIndex, score, state.crystals?.length || 0, { force: DEBUG_UNLOCK_ALL });
-    save('kesfet-code-progress-v2', progress);
+    saveProgressOf(activeChapter, completeLevel(progressOf(activeChapter), levelIndex, score, state.crystals?.length || 0, { force: DEBUG_UNLOCK_ALL }));
     const beat = activeChapter === 0 ? pendingBeat({ before, after: completedCount(activeChapter), total: chapterMissionCount(activeChapter), seen: readSeen() }) : null;
     // No cutscenes: the story is one video on the home screen. A mission beat is told in the next mission.
     if (beat?.startsWith('mission-')) pendingLine = beat; else if (beat) markSeen(beat);
@@ -534,7 +557,7 @@ function runDemo() {
   else demoPending = true;
 }
 function closeDialog() { clearVictory(); const dialog = document.querySelector('dialog'); if (dialog) { dialog.close(); dialog.remove(); queueMicrotask(updateCoach); } if (dialogReturnFocus?.isConnected) dialogReturnFocus.focus({ preventScroll: true }); dialogReturnFocus = null; }
-function showDialog(content) { closeDialog(); dialogReturnFocus = document.activeElement; const dialog = document.createElement('dialog'); dialog.className = 'game-dialog'; dialog.innerHTML = content; const heading = dialog.querySelector('h2'); if (heading) { heading.id = 'dialog-title'; dialog.setAttribute('aria-labelledby', 'dialog-title'); } document.body.append(dialog); dialog.addEventListener('click', e => { if (e.target === dialog) afterStory(closeDialog); const action = e.target.closest('[data-dialog]')?.dataset.dialog; if (action === 'play-story-video') { playStoryVideo(); return; } if (action === 'certificate') { showCertificate(); return; } if (action === 'reset-progress') { progress = normalizeProgress(null); resetSeen(); resetPositions(); saveCertificateName(''); nameAsked = false; save('kesfet-code-progress-v2', progress); closeDialog(); render(); } const scene = e.target.closest('[data-story-scene]')?.dataset.storyScene; if (scene) { closeDialog(); playStory(scene); return; } if (action === 'close') afterStory(closeDialog); if (action === 'next') afterStory(() => openLevel(levelIndex + 1)); if (action === 'menu') afterStory(openMenu); if (action === 'home') openHome(); if (action === 'again') afterStory(() => { closeDialog(); assisted = false; resetRobot({ preserveProgram: true }); }); }); dialog.addEventListener('cancel', e => { e.preventDefault(); afterStory(closeDialog); }); dialog.showModal(); updateCoach(); }
+function showDialog(content) { closeDialog(); dialogReturnFocus = document.activeElement; const dialog = document.createElement('dialog'); dialog.className = 'game-dialog'; dialog.innerHTML = content; const heading = dialog.querySelector('h2'); if (heading) { heading.id = 'dialog-title'; dialog.setAttribute('aria-labelledby', 'dialog-title'); } document.body.append(dialog); dialog.addEventListener('click', e => { if (e.target === dialog) afterStory(closeDialog); const action = e.target.closest('[data-dialog]')?.dataset.dialog; if (action === 'play-story-video') { playStoryVideo(); return; } if (action === 'certificate') { showCertificate(activeChapter); return; } if (action === 'reset-progress') { progress = normalizeProgress(null); marsProgress = normalizeProgress(null); save(MARS_PROGRESS_KEY, marsProgress); resetSeen(); resetPositions(); saveCertificateName(''); nameAsked = false; save('kesfet-code-progress-v2', progress); closeDialog(); render(); } const scene = e.target.closest('[data-story-scene]')?.dataset.storyScene; if (scene) { closeDialog(); playStory(scene); return; } if (action === 'close') afterStory(closeDialog); if (action === 'next') afterStory(() => openLevel(levelIndex + 1)); if (action === 'menu') afterStory(openMenu); if (action === 'home') openHome(); if (action === 'again') afterStory(() => { closeDialog(); assisted = false; resetRobot({ preserveProgram: true }); }); }); dialog.addEventListener('cancel', e => { e.preventDefault(); afterStory(closeDialog); }); dialog.showModal(); updateCoach(); }
 function showSuccess(score, previous = 0) {
   const final = levelIndex === chapterMissionCount(activeChapter) - 1;
   // Stars already earned on this mission stay marked as collected; only new ones are won again.
@@ -543,10 +566,10 @@ function showSuccess(score, previous = 0) {
   const starNote = previous && !fresh ? text('You already collected these stars', 'Bu yıldızları zaten topladın')
     : previous ? text(`+${fresh} new star${fresh === 1 ? '' : 's'}!`, `+${fresh} yeni yıldız!`) : '';
   // Totals for the chapter: every finished mission's goal is one energy crystal.
-  const missionCount = chapterMissionCount(activeChapter), totalStars = progress.stars.slice(0, missionCount).reduce((sum, n) => sum + n, 0);
+  const missionCount = chapterMissionCount(activeChapter), totalStars = progressOf(activeChapter).stars.slice(0, missionCount).reduce((sum, n) => sum + n, 0);
   const gem = '<img class="glossy-icon" src="/assets/icons/crystal.svg" alt="">';
   const totals = `<div class="success-totals" aria-label="${text(`${totalStars} of ${missionCount * 3} stars, ${completedCount(activeChapter)} of ${missionCount} crystals`, `${missionCount * 3} yıldızdan ${totalStars}, ${missionCount} kristalden ${completedCount(activeChapter)}`)}"><span class="success-total-stars"><img class="glossy-icon" src="/assets/icons/star.svg" alt=""><b>${totalStars}<small>/${missionCount * 3}</small></b></span><span class="success-total-crystals">${gem}<b>${completedCount(activeChapter)}<small>/${missionCount}</small></b></span></div>`;
-  showDialog(`<button class="success-home" data-dialog="menu" aria-label="${text('Back to mission map','Görev haritasına dön')}" title="${text('Back to mission map','Görev haritasına dön')}">${icon('home')}</button>${totals}<div class="success-stars" aria-label="${text(`${Math.max(score, previous)} of 3 stars`, `3 yıldızdan ${Math.max(score, previous)}`)}">${starRow}</div>${starNote ? `<p class="success-star-note${fresh ? ' is-new' : ''}">${starNote}</p>` : ''}<span class="eyebrow">${text('MISSION COMPLETE','GÖREV TAMAMLANDI')}</span><h2>${final && activeChapter !== 0 ? text('KEŞFET-1 is ready for space!','KEŞFET-1 uzaya hazır!') : final ? text('Chapter complete, explorer!','Bölüm tamamlandı, kâşif!') : text('Brilliant work, explorer','Harika iş, kâşif')}</h2>${final && activeChapter === 0 ? `<button class="success-certificate" data-dialog="certificate"><img src="/assets/icons/star.svg" alt="">${text('Get your certificate!', 'Sertifikanı al!')}</button>` : ''}<div class="success-controls"><button class="success-replay" data-dialog="again" aria-label="${text('Try again','Yeniden dene')}" title="${text('Try again','Yeniden dene')}">${icon('reset')}</button><button class="success-next" data-dialog="${final?'menu':'next'}" aria-label="${final?text('Back to mission map','Görev haritasına dön'):text('Next mission','Sonraki görev')}" title="${final?text('Back to mission map','Görev haritasına dön'):text('Next mission','Sonraki görev')}">${icon('arrow')}</button></div>`);
+  showDialog(`<button class="success-home" data-dialog="menu" aria-label="${text('Back to mission map','Görev haritasına dön')}" title="${text('Back to mission map','Görev haritasına dön')}">${icon('home')}</button>${totals}<div class="success-stars" aria-label="${text(`${Math.max(score, previous)} of 3 stars`, `3 yıldızdan ${Math.max(score, previous)}`)}">${starRow}</div>${starNote ? `<p class="success-star-note${fresh ? ' is-new' : ''}">${starNote}</p>` : ''}<span class="eyebrow">${text('MISSION COMPLETE','GÖREV TAMAMLANDI')}</span><h2>${final && activeChapter !== 0 ? text('KEŞFET-1 is ready for space!','KEŞFET-1 uzaya hazır!') : final ? text('Chapter complete, explorer!','Bölüm tamamlandı, kâşif!') : text('Brilliant work, explorer','Harika iş, kâşif')}</h2>${final && isBoardChapter(activeChapter) ? `<button class="success-certificate" data-dialog="certificate"><img src="/assets/icons/star.svg" alt="">${text('Get your certificate!', 'Sertifikanı al!')}</button>` : ''}<div class="success-controls"><button class="success-replay" data-dialog="again" aria-label="${text('Try again','Yeniden dene')}" title="${text('Try again','Yeniden dene')}">${icon('reset')}</button><button class="success-next" data-dialog="${final?'menu':'next'}" aria-label="${final?text('Back to mission map','Görev haritasına dön'):text('Next mission','Sonraki görev')}" title="${final?text('Back to mission map','Görev haritasına dön'):text('Next mission','Sonraki görev')}">${icon('arrow')}</button></div>`);
   const stopConfetti = mountVictoryCelebration(document.querySelector('dialog[open]'), {
     reducedMotion: reducedRobotMotion
   });
@@ -588,10 +611,10 @@ if(target.hasAttribute('data-remove') && !running) {
   syncPuzzle(removePuzzleBlock(puzzleWorkspace, key.length === 1 ? CONNECTED_STACK : key[0], Number(key.at(-1))));
   editProgram(); return;
 }
-switch (target.dataset.action) { case 'guide': showFirstMissionGuide(); break; case 'dismiss-guide': guideDismissed = true; render(); break;  case 'robot-motion': reducedRobotMotion = !reducedRobotMotion; render(); break; case 'home': openHome(); break; case 'chapters': cancelRun(); if (target.classList.contains('start-adventure') && askNameFirst(openChapters)) break; openChapters(); break; case 'story': showStory(); break; case 'certificate': showCertificate(); break; case 'reset-progress': showResetProgress(); break; case 'menu': e.preventDefault(); openMenu(); break; case 'help': showHelp(); break; case 'sound': sound = !sound; audio.setEnabled(sound); music.setEnabled(sound); save('kesfet-code-sound', sound); if (!sound) companion.stop(); render(); audio.play('on'); break; case 'run': runProgram(); break; case 'stop': cancelRun(); feedback = 'stopped'; render(); break; case 'reset': resetRobot(); break; case 'clear': if (!running) { resetPuzzle(); repeatCount = 1; assisted = false; editProgram(true); } break; case 'hint': hintOpen = !hintOpen; render(); break; case 'demo': runDemo(); break; case 'menu-demo': activeChapter = 0; openLevel(0, 0); runDemo(); break; case 'camera': factory.camera.zoom = 1; factory.resetCamera(); factory.resize(); break; case 'top-view': factory.resetCamera(true); break; case 'zoom-in': factory.zoom(.15); break; case 'zoom-out': factory.zoom(-.15); break; case 'retry-3d': factory.retry(); break; } });
+switch (target.dataset.action) { case 'guide': showFirstMissionGuide(); break; case 'dismiss-guide': guideDismissed = true; render(); break;  case 'robot-motion': reducedRobotMotion = !reducedRobotMotion; render(); break; case 'home': openHome(); break; case 'chapters': cancelRun(); if (target.classList.contains('start-adventure') && askNameFirst(openChapters)) break; openChapters(); break; case 'story': showStory(); break; case 'certificate': showCertificate(Number(target.dataset.chapter ?? selectedChapter)); break; case 'reset-progress': showResetProgress(); break; case 'menu': e.preventDefault(); openMenu(); break; case 'help': showHelp(); break; case 'sound': sound = !sound; audio.setEnabled(sound); music.setEnabled(sound); save('kesfet-code-sound', sound); if (!sound) companion.stop(); render(); audio.play('on'); break; case 'run': runProgram(); break; case 'stop': cancelRun(); feedback = 'stopped'; render(); break; case 'reset': resetRobot(); break; case 'clear': if (!running) { resetPuzzle(); repeatCount = 1; assisted = false; editProgram(true); } break; case 'hint': hintOpen = !hintOpen; render(); break; case 'demo': runDemo(); break; case 'menu-demo': activeChapter = 0; openLevel(0, 0); runDemo(); break; case 'camera': factory.camera.zoom = 1; factory.resetCamera(); factory.resize(); break; case 'top-view': factory.resetCamera(true); break; case 'zoom-in': factory.zoom(.15); break; case 'zoom-out': factory.zoom(-.15); break; case 'retry-3d': factory.retry(); break; } });
 app.addEventListener('keydown', e => { if (view !== 'menu' || !['Enter', ' '].includes(e.key)) return; const chapter = e.target.closest('[data-action="chapter-select"]'); if (!chapter) return; e.preventDefault(); selectedChapter = Number(chapter.dataset.chapter); render(); });
 document.addEventListener('keydown', e => { if (view !== 'game' || running || document.querySelector('dialog[open]') || e.ctrlKey || e.altKey || e.metaKey || e.target.closest('select,input,textarea,button,a')) return; const direction = { ArrowUp: 'up', ArrowRight: 'right', ArrowDown: 'down', ArrowLeft: 'left' }[e.key]; if (direction) { e.preventDefault(); addBlock(direction); } if (e.code === 'Space') { e.preventDefault(); runProgram(); } });
-window.addEventListener('storage', e => { if (e.key === 'kesfet-code-progress-v2') { progress = normalizeProgress(read(e.key, null)); if (view === 'menu') render(); } });
+window.addEventListener('storage', e => { if (e.key === 'kesfet-code-progress-v2') { progress = normalizeProgress(read(e.key, null)); if (view === 'menu') render(); } if (e.key === MARS_PROGRESS_KEY) { marsProgress = normalizeProgress(read(e.key, null)); if (view === 'menu') render(); } });
 render();
 mountTabletSupport({ lang: () => document.documentElement.lang === 'tr' ? 'tr' : 'en' });
 startBlinking();

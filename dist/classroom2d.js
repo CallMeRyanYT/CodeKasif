@@ -77,6 +77,7 @@ const terrainProps = {
   cable: '<path d="M13 26h36q17 0 17 17v22q0 12 16 12" stroke="#557978" stroke-width="12" stroke-linecap="round"/><path d="M13 26h36q17 0 17 17v22q0 12 16 12" stroke="#91B0A6" stroke-width="5" stroke-linecap="round"/><rect x="7" y="17" width="15" height="18" rx="4" fill="#D7C682"/><rect x="78" y="68" width="15" height="18" rx="4" fill="#D7C682"/>',
   console: '<rect x="21" y="12" width="58" height="70" rx="10" fill="#9AB8BB" stroke="#60858A" stroke-width="4"/><rect x="29" y="21" width="42" height="30" rx="4" fill="#4C7280"/><path d="M36 34h11m-11 8h25" stroke="#A8E6D6" stroke-width="3" stroke-linecap="round"/><circle cx="37" cy="65" r="5" fill="#E1CB80"/><circle cx="62" cy="65" r="5" fill="#93CDA4"/><path d="M27 85h46" stroke="#527C83" stroke-width="4" stroke-linecap="round"/>',
   crate: '<rect x="18" y="18" width="64" height="64" rx="8" fill="#B6BAA4" stroke="#7F8871" stroke-width="4"/><path d="M18 34h64M18 66h64M34 18v64m32-64v64" stroke="#D9DAC1" stroke-width="5"/><path d="m39 40 23 23m0-23L39 63" stroke="#868F78" stroke-width="3"/>',
+  crater: '<ellipse cx="50" cy="62" rx="40" ry="21" fill="#B5552F"/><ellipse cx="50" cy="60" rx="32" ry="15" fill="#6F2B18"/><ellipse cx="52" cy="63" rx="25" ry="10" fill="#8F3920"/><path d="M16 58q34-24 68 0" stroke="#F2A06C" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="76" r="3" fill="#C9653A"/><circle cx="74" cy="74" r="2.5" fill="#C9653A"/>',
   dish: '<path d="M39 72 26 91m35-19 13 19M27 90h47" stroke="#6F828A" stroke-width="5" stroke-linecap="round"/><path d="M22 24q4 48 57 44L22 24Z" fill="#D6DBD0" stroke="#859A9E" stroke-width="3"/><path d="m51 46 20-27" stroke="#758F94" stroke-width="4" stroke-linecap="round"/><circle cx="73" cy="16" r="6" fill="#ABC9C3"/>'
 };
 
@@ -89,8 +90,11 @@ const worldTerrain = {
   6: ['rock', 'dish', 'console', 'crate']
 };
 
-/** Every Explorer mission uses mission one's painted toy-board style. */
-export const usesReferenceArt = level => level?.curriculum === 0;
+/** Explorer and Mars missions use mission one's painted toy-board style. */
+export const usesReferenceArt = level => level?.curriculum === 0 || level?.curriculum === 1;
+export const isMarsBoard = level => level?.theme === 'mars';
+// Mars: red rocks and supply crates (painted), craters, dishes and solar panels (drawn).
+const MARS_PROPS = ['rock', 'crater', 'crate', 'dish', 'rock', 'solar', 'crater'];
 // Painted props exist for tree, bush, rock and crate; other world props map onto them.
 const REFERENCE_PROP = { planter: 'crate', post: 'tree', tree: 'tree', bush: 'bush', rock: 'rock', crate: 'crate' };
 
@@ -191,7 +195,7 @@ export class Classroom2D {
   buildBoard() {
     this.root?.remove();
     this.root = document.createElement('div');
-    this.root.className = `classroom-board${this.layout.fullGrid ? ' classroom-full-grid' : ''}${usesReferenceArt(this.level) ? ' classroom-reference-board' : ''}`;
+    this.root.className = `classroom-board${this.layout.fullGrid ? ' classroom-full-grid' : ''}${usesReferenceArt(this.level) ? ' classroom-reference-board' : ''}${isMarsBoard(this.level) ? ' classroom-mars-board' : ''}`;
     this.root.dataset.world = String(this.level.world || 1);
     this.root.dataset.motion = this.reducedMotion ? 'off' : 'on';
     this.root.setAttribute('aria-hidden', 'true');
@@ -209,9 +213,11 @@ export class Classroom2D {
       const originalTerrain = classroomTerrain(this.level.world || 1, cell);
       // Like the Code.org mazes, every wall cell carries an obstacle, so only the path looks open.
       const filler = cell.blocked ? ['bush', 'rock', 'crate', 'tree'][(cell.row * 3 + cell.col * 5) % 4] : null;
-      const terrain = reference ? REFERENCE_PROP[originalTerrain] || originalTerrain || filler : originalTerrain;
+      const mars = isMarsBoard(this.level);
+      const terrain = mars ? (cell.blocked ? MARS_PROPS[(cell.row * 5 + cell.col * 3) % MARS_PROPS.length] : null)
+        : reference ? REFERENCE_PROP[originalTerrain] || originalTerrain || filler : originalTerrain;
       element.style.setProperty('--classroom-breeze-delay', `${-(cell.row * .37 + cell.col * .61).toFixed(2)}s`);
-      const art = reference && ['tree', 'bush', 'rock', 'crate'].includes(terrain) ? `<img class="reference-prop" src="/assets/level-one-${terrain}.webp" alt="">` : terrainIcon(terrain);
+      const art = reference && ['tree', 'bush', 'rock', 'crate'].includes(terrain) && !(mars && terrain === 'tree') ? `<img class="reference-prop" src="/assets/level-one-${terrain}.webp" alt="">` : terrainIcon(terrain);
       element.innerHTML = `<span class="classroom-turf" aria-hidden="true"></span>${cell.blocked ? (terrain ? `<span class="classroom-terrain-prop prop-${terrain}">${art}</span>` : '') : `<span class="classroom-flower flower-one">${flowerIcon}</span><span class="classroom-flower flower-two">${flowerIcon}</span>`}`;
       this.plane.append(element);
       if (!['.', 'S', '#'].includes(cell.tile)) {

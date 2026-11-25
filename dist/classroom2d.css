@@ -131,3 +131,20 @@ html[data-theme=dark] .classroom-full-grid .classroom-goal{border-color:#31BFA8;
 @keyframes dizzy-orbit{from{transform:translate(-50%,-50%) rotate(0) translateX(calc(var(--classroom-tile)*.32)) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg) translateX(calc(var(--classroom-tile)*.32)) rotate(-360deg)}}
 @keyframes dizzy-fade{0%,80%{opacity:1}100%{opacity:0}}
 .classroom-board[data-motion=off] .classroom-robot.is-dizzy .classroom-robot-body,.classroom-board[data-motion=off] .dizzy-stars i{animation:none!important}
+
+/* World 2: the Mars board. Rocky red tiles, a pale sandy road, a dark red frame.
+   (Prefixed with html to outrank the dark theme's grass colours.) */
+html .classroom-mars-board.classroom-full-grid[data-world]{--classroom-path:#e9a665;--classroom-path-light:#f8cf96;--classroom-path-border:#9c4425;--classroom-terrain:#b44c26;--classroom-terrain-light:#d46a3a;--classroom-terrain-border:#7a2f1a}
+html .classroom-mars-board.classroom-full-grid .classroom-plane{outline:5px solid #5b2316;box-shadow:0 0 0 8px #b8552c,0 7px 0 9px #4a1c12,0 12px 18px 8px #2a0d0855}
+html .classroom-mars-board.classroom-full-grid .classroom-tile{border:1px solid #9c4425;background:linear-gradient(145deg,#f6c38a,#e79a5c 64%,#d27c43);box-shadow:inset 2px 2px 3px #ffe2b799,inset -2px -4px 3px #a44f2766,0 2px 2px #5b231655}
+html .classroom-mars-board.classroom-full-grid .classroom-terrain{border-color:#7a2f1a;background:linear-gradient(135deg,#d46a3a,#b44c26 68%,#923a1e);box-shadow:inset 2px 2px 3px #f39a6b88,inset -2px -4px 3px #5e1f1266,0 2px 2px #3e140c55}
+html .classroom-mars-board.classroom-full-grid .classroom-start{background:linear-gradient(145deg,#f8cf96,#e9a665);box-shadow:inset 0 0 0 2px #ffdd58,inset 2px 2px 3px #fff0cf}
+html .classroom-mars-board.classroom-full-grid .classroom-goal{background:linear-gradient(145deg,#f8cf96,#e9a665);box-shadow:inset 0 0 0 2px #86faff,inset 2px 2px 3px #fff0cf}
+html .classroom-mars-board .classroom-turf{background:radial-gradient(circle at 23% 22%,#ffd8a8 0 1px,transparent 1.7px),radial-gradient(circle at 68% 74%,#8b351c99 0 1.2px,transparent 2px),radial-gradient(ellipse at 38% 66%,#a5432255 0 1px,transparent 2px)}
+html .classroom-mars-board .classroom-flower{display:none}
+/* Mars rocks are the painted rock, warmed to red sandstone. */
+html .classroom-mars-board .prop-rock .reference-prop{filter:sepia(.9) saturate(2.6) hue-rotate(-22deg) brightness(.82) drop-shadow(0 3px 2px #3e140c88)}
+html .classroom-mars-board .prop-crate .reference-prop{filter:drop-shadow(0 3px 2px #3e140c88)}
+html .classroom-mars-board .prop-crater,.classroom-mars-board .prop-dish,.classroom-mars-board .prop-solar{left:10%;top:8%;width:80%;height:84%;filter:drop-shadow(0 3px 2px #3e140c77)}
+html .classroom-mars-board .prop-crater svg,.classroom-mars-board .prop-dish svg,.classroom-mars-board .prop-solar svg{width:100%;height:100%}
+html .classroom-mars-board.classroom-full-grid .classroom-route:not(.classroom-start):not(.classroom-goal){background:linear-gradient(145deg,#fbe0b4,#f2bf83 60%,#e3a465);border-color:#b8693b;box-shadow:inset 0 0 0 2px #fff0d488,inset 2px 2px 3px #fff4e0aa,0 2px 2px #5b231655}

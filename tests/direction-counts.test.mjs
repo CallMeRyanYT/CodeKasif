@@ -25,7 +25,7 @@ test('Chapter one never uses direction counts while older chapters keep them', (
     assert.equal(expandProgram(level, [{type:'up', count:1}]).length, 1);
     assert.equal(simulate(level, level.solution).won, true);
   }
-  for (const chapter of [1, 2]) {
+  for (const chapter of [2]) {
     const older = chapterMission(LEVELS[1], chapter);
     assert.equal(directionCountsAvailable(older), true);
     assert.equal(expandProgram(older, [{type:'up', count:2}]).length, 2);

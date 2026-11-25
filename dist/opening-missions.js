@@ -1,6 +1,7 @@
 // Opening puzzles belong to the youngest chapter; older chapters retain their
 // authored routes and add the turning controls appropriate to their age path.
 import { chapterOneBoard } from './chapter-one-boards.js';
+import { marsMission } from './mars-missions.js';
 
 export const isOpeningMission = (chapterIndex, missionId) => chapterIndex === 0 && [1, 2, 3, 4].includes(missionId);
 
@@ -46,6 +47,8 @@ export function videoMazeGrid(maze) {
 export const routeSteps = route => route.split(' ').flatMap(part => Array.from({ length: Number(part.slice(1)) }, () => ({ type: NAMES[part[0]] })));
 
 export function chapterMission(baseLevel, chapterIndex) {
+  // World 2 (Inventor) has its own Mars missions.
+  if (chapterIndex === 1) { const mars = marsMission(baseLevel); if (mars) return mars; }
   const mission = { ...baseLevel, robotRelative: chapterIndex !== 0, allowTurns: chapterIndex > 0, curriculum: chapterIndex };
   const maze = chapterIndex === 0 ? EXPLORER_MAZES[baseLevel.id] : null;
   if (!maze) return chapterIndex === 0 ? chapterOneBoard(mission) : mission;

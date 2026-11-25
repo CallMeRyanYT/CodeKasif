@@ -1,14 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { adventureMenu, EXPLORER_ROUTE } from '../dist/adventure.js';
+import { adventureMenu, EXPLORER_ROUTE, MARS_ROUTE } from '../dist/adventure.js';
 import { normalizeProgress } from '../dist/engine.js';
 
 const options = { page: 'map', chapter: 0, world: 0, lang: 'en', progress: normalizeProgress(null), sound: true, theme: 'dark', unlockAll: true };
-test('Chapter one shows fifteen missions and later chapters retain thirty', () => {
+test('The Explorer and Mars show fifteen missions each; the last chapter keeps thirty', () => {
   const indices = [adventureMenu(options)]
     .flatMap(html => [...html.matchAll(/data-level="(\d+)"/g)].map(m => Number(m[1])));
   assert.deepEqual(indices, Array.from({length:15},(_,i)=>i));
-  assert.equal([...adventureMenu({...options, chapter: 1}).matchAll(/data-level="(\d+)"/g)].length, 30);
+  assert.equal([...adventureMenu({...options, chapter: 1}).matchAll(/data-level="(\d+)"/g)].length, 15);
+  assert.equal([...adventureMenu({...options, chapter: 2}).matchAll(/data-level="(\d+)"/g)].length, 30);
   for (let world = 0; world < 3; world++) assert.doesNotMatch(adventureMenu({...options,world}), / disabled/);
 });
 test('Map can enforce progression when debug access ends and shows earned stars', () => {
@@ -24,7 +25,7 @@ test('Chapter one totals exclude saved stars beyond mission fifteen', () => {
   assert.match(first, /★ 2 \/ 45/);
   assert.match(first, /15 MISSIONS · 3 WORLDS/);
   assert.doesNotMatch(first, /16–20/);
-  assert.match(adventureMenu({...options, chapter: 1, progress}), /★ 5 \/ 90/);
+  assert.match(adventureMenu({...options, chapter: 2, progress}), /★ 5 \/ 90/);
 });
 
 test('Explorer uses the wide island map and ends at the rocket launch pad', () => {
@@ -43,7 +44,7 @@ test('Explorer uses the wide island map and ends at the rocket launch pad', () =
   assert.doesNotMatch(html, /world-legend|map-sidepanel|star-progress/);
   assert.match(html, /class="map-hud"[\s\S]*star\.svg[\s\S]*crystal\.svg[\s\S]*class="adventure-tools"/);
   assert.match(html, /data-illustration="birds"/);
-  assert.doesNotMatch(adventureMenu({...options, chapter: 1}), /map-layout-fitted|map-stairway|node-finale/);
+  assert.doesNotMatch(adventureMenu({...options, chapter: 2}), /map-layout-fitted|map-stairway|node-finale/);
 });
 test('Level cards show just the translated chapter names', () => {
   const en = adventureMenu({...options,page:'chapters'});
@@ -71,9 +72,16 @@ test('Ice map uses snowfall without distorting frozen cliffs as flowing water',(
   assert.doesNotMatch(ice,/data-illustration="water"|flying-bird/);
 });
 
-test('Mars uses dry artwork and excludes water and birds from map and chapter card',()=>{
+test('Mars uses the wide Mars map with a rover trail and its own names, and no water or birds',()=>{
   const mars=adventureMenu({...options,chapter:1});
-  assert.match(mars,/\/assets\/mars-dry-terrain.webp/);
+  assert.match(mars,/\/assets\/mars-map\.webp/);
+  assert.match(mars,/map-layout map-layout-fitted/);
+  assert.match(mars,/class="mars-trail"/);
+  assert.match(mars,/mission-node [^"]*node-finale"[^>]*data-level="14"/);
+  assert.match(mars,/Mission 1: The Long Highway/);
+  assert.match(mars,/class="map-traveler"/);
+  assert.equal(MARS_ROUTE.length, 15);
+  MARS_ROUTE.forEach(([x, y]) => assert.ok(x > 10 && x < 95 && y > 12 && y < 72, 'on the desert, inside the picture'));
   assert.doesNotMatch(mars,/\/assets\/mars-terrain.webp|data-illustration="water"|flying-bird/);
   const chapters=adventureMenu({...options,page:'chapters'});
   const inventor=chapters.match(/<article[^>]*planet-1[\s\S]*?<\/article>/)?.[0];

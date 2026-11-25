@@ -187,12 +187,14 @@ const openingTips = {
 };
 
 import { talkingRobotMarkup } from './talking-robot.js';
+import { marsTip } from './mars-missions.js';
 
 const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 
 // These are goal prompts, not a replacement for the interactive first-level guide.
 // Only the first four Explorer puzzles reveal their short teaching sequence.
 export function missionTip(mission, chapterIndex, lang = 'en') {
+  if (chapterIndex === 1 && marsTip(mission.id, lang)) return marsTip(mission.id, lang);
   const pair = (chapterIndex === 0 ? openingTips[mission.id] : null) || tips[mission.id];
   const languageIndex = lang === 'tr' ? 1 : 0;
   return pair?.[languageIndex] || mission.objective?.[languageIndex] || (languageIndex === 1

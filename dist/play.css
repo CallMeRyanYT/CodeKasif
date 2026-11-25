@@ -159,3 +159,6 @@ html[data-theme=light] .play-page.play-chapter-0 .scene-tag{background:#fff8eceb
 .play-page.play-chapter-0{background:linear-gradient(#050d1cb3,#050d1cb3),var(--chapter-scene) center/cover fixed}
 .play-page .play-brand{background:linear-gradient(#123a66,#0a2142)!important;border:2px solid #6cc9ff44!important;box-shadow:inset 0 2px 0 #ffffff22,0 6px 14px #0008!important}
 .play-page .play-brand .lab-product{color:#eaf7ff}
+
+/* World 2 (Mars) game screen: the Mars painting, dimmed like the classroom. */
+.play-page.play-chapter-1{background:linear-gradient(#0a0510b8,#0a0510b8),url('/assets/mars-map.webp') center/cover fixed}

@@ -100,7 +100,9 @@ async function elevenClient() {
   // The client reads ELEVENLABS_API_KEY from the environment.
   return (client = new ElevenLabsClient());
 }
-const explain = error => error?.statusCode === 401 ? 'ElevenLabs refused the API key (401). Run `npx @elevenlabs/cli onboard check`.'
+const quotaExceeded = error => /quota_exceeded/.test(JSON.stringify(error?.body || '')) || /quota/i.test(String(error?.message || ''));
+const explain = error => quotaExceeded(error) ? 'the ElevenLabs characters for this month are used up (they reset each month, or upgrade the plan)'
+  : error?.statusCode === 401 ? 'ElevenLabs refused the API key (401). Run `npx @elevenlabs/cli onboard check`.'
   : error?.statusCode === 402 ? 'This voice needs a paid ElevenLabs plan (402). Pick a pre-made voice from --list-voices, or upgrade.'
   : String(error?.message || error);
 
@@ -123,9 +125,10 @@ const ids = option('--ids')?.split(',');
 // text, so editing a level's tip makes a new file and the old one is removed.
 const lines = { ...LINES };
 const tips = new Set();
-for (const base of LEVELS.slice(0, chapterMissionCount(0))) {
-  const mission = chapterMission(base, 0);
-  const en = missionTip(mission, 0, 'en'), tr = missionTip(mission, 0, 'tr');
+// Tips of both board worlds: the Explorer (0) and Mars (1).
+for (const [chapter, base] of [0, 1].flatMap(chapter => LEVELS.slice(0, chapterMissionCount(chapter)).map(base => [chapter, base]))) {
+  const mission = chapterMission(base, chapter);
+  const en = missionTip(mission, chapter, 'en'), tr = missionTip(mission, chapter, 'tr');
   lines[`tip-${hashText(en)}`] = { ...(lines[`tip-${hashText(en)}`] || { who: 'kasif' }), en };
   lines[`tip-${hashText(tr)}`] = { ...(lines[`tip-${hashText(tr)}`] || { who: 'kasif' }), tr };
   tips.add(`en/tip-${hashText(en)}`); tips.add(`tr/tip-${hashText(tr)}`);
@@ -182,6 +185,7 @@ mkdirSync(work, { recursive: true });
 if (PROVIDER === 'elevenlabs') {
   mkdirSync(CACHE, { recursive: true });
   let done = 0;
+  const failed = [];
   // Two at a time: quick, and well inside every plan's concurrency limit.
   const queue = [...uncached];
   await Promise.all([0, 1].map(async () => {
@@ -192,12 +196,24 @@ if (PROVIDER === 'elevenlabs') {
           text: job.text, modelId: ELEVEN.model, languageCode: job.lang,
           voiceSettings: job.setup.settings, outputFormat: 'mp3_44100_128'
         });
-      } catch (error) { throw new Error(`${job.key}: ${explain(error)}`); }
+      } catch (error) {
+        // Keep going with what was made; a used-up month stops further requests.
+        failed.push(job); console.error(`  ${job.key}: ${explain(error)}`);
+        if (quotaExceeded(error) || error?.statusCode === 401) queue.length = 0;
+        continue;
+      }
       writeFileSync(rawPath(job), Buffer.from(await new Response(audio).arrayBuffer()));
       console.log(`  ${++done}/${uncached.length} ${job.key}`);
     }
   }));
   for (const job of jobs) job.source = rawPath(job);
+  const missing = jobs.filter(job => !existsSync(job.source));
+  if (missing.length) {
+    console.warn(`${missing.length} lines could not be made yet; they stay as text until the next run:`);
+    for (const job of missing) console.warn(`  ${job.key}`);
+    process.exitCode = 2;
+  }
+  jobs.splice(0, jobs.length, ...jobs.filter(job => existsSync(job.source)));
 } else {
   for (const job of jobs) job.source = join(work, `${job.lang}-${job.id}.wav`);
   writeFileSync(join(work, 'jobs.json'), JSON.stringify(jobs.map(job => ({ text: job.text, voice: job.setup.voice, lang: LANG[job.lang], rate: job.setup.rate, out: job.source }))), 'utf8');
