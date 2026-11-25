@@ -177,3 +177,5 @@ html[data-theme=light] .play-page.puzzle-mode .puzzle-canvas{background-color:#f
 html[data-theme=dark] .puzzle-dragging-stack .puzzle-toolbox{background:#3a2226;border-color:#c86a5d}
 /* KAŞİF stands on the bottom edge of the screen with his wheels showing. */
 @media(orientation:landscape){.puzzle-mode .mission-companion{bottom:0}}
+/* The mission bar sits lower, closer to the board, instead of against the top edge. */
+@media(orientation:landscape){.play-page.puzzle-mode{padding-top:clamp(14px,5vh,48px)}}
