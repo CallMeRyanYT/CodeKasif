@@ -217,7 +217,7 @@ export class Classroom2D {
       const terrain = mars ? (cell.blocked ? MARS_PROPS[(cell.row * 5 + cell.col * 3) % MARS_PROPS.length] : null)
         : reference ? REFERENCE_PROP[originalTerrain] || originalTerrain || filler : originalTerrain;
       element.style.setProperty('--classroom-breeze-delay', `${-(cell.row * .37 + cell.col * .61).toFixed(2)}s`);
-      const art = reference && ['tree', 'bush', 'rock', 'crate'].includes(terrain) && !(mars && terrain === 'tree') ? `<img class="reference-prop" src="/assets/level-one-${terrain}.webp" alt="">` : terrainIcon(terrain);
+      const art = reference && ['tree', 'bush', 'rock', 'crate'].includes(terrain) && !(mars && terrain === 'tree') ? `<img class="reference-prop" src="${mars && terrain === 'rock' ? '/assets/mars-rock.webp' : `/assets/level-one-${terrain}.webp`}" alt="">` : terrainIcon(terrain);
       element.innerHTML = `<span class="classroom-turf" aria-hidden="true"></span>${cell.blocked ? (terrain ? `<span class="classroom-terrain-prop prop-${terrain}">${art}</span>` : '') : `<span class="classroom-flower flower-one">${flowerIcon}</span><span class="classroom-flower flower-two">${flowerIcon}</span>`}`;
       this.plane.append(element);
       if (!['.', 'S', '#'].includes(cell.tile)) {

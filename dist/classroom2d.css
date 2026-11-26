@@ -148,3 +148,7 @@ html .classroom-mars-board .prop-crate .reference-prop{filter:drop-shadow(0 3px 
 html .classroom-mars-board .prop-crater,.classroom-mars-board .prop-dish,.classroom-mars-board .prop-solar{left:10%;top:8%;width:80%;height:84%;filter:drop-shadow(0 3px 2px #3e140c77)}
 html .classroom-mars-board .prop-crater svg,.classroom-mars-board .prop-dish svg,.classroom-mars-board .prop-solar svg{width:100%;height:100%}
 html .classroom-mars-board.classroom-full-grid .classroom-route:not(.classroom-start):not(.classroom-goal){background:linear-gradient(145deg,#fbe0b4,#f2bf83 60%,#e3a465);border-color:#b8693b;box-shadow:inset 0 0 0 2px #fff0d488,inset 2px 2px 3px #fff4e0aa,0 2px 2px #5b231655}
+/* Mars props draw with no live filters: on tablets every filter was recomputed
+   each frame (81 of them), making the Mars board five times slower than the
+   Explorer's. The red rock colour is baked into mars-rock.webp instead. */
+html .classroom-mars-board .classroom-terrain-prop,html .classroom-mars-board .reference-prop,html .classroom-mars-board .prop-rock .reference-prop,html .classroom-mars-board .prop-crate .reference-prop,html .classroom-mars-board :is(.prop-crater,.prop-dish,.prop-solar){filter:none!important}
