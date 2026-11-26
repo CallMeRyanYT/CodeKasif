@@ -11,6 +11,7 @@ import { mountIllustrations } from './illustration-motion.js';
 import { mountTabletSupport } from './tablet.js';
 import { startAppUpdates, appUpdater, mountVersionLabel } from './app-update.js';
 import { certificateMarkup, readCertificateName, saveCertificateName } from './certificate.js';
+import { LOOP, LOOP_END, LOOP_MIN, LOOP_MAX, loopProgram, flattenLoops, loopCardCount, loopDepthAt, matchingLoopEnd, newLoop, carriedLength } from './loop-blocks.js';
 import { storyScene, pendingBeat, readSeen, markSeen, resetSeen, STORY_BOOK } from './story.js';
 import { playScene } from './story-player.js';
 import { REACTIONS, SCENES, LINES, voicePath } from './story-script.js';
@@ -71,6 +72,8 @@ function saveProgressOf(chapter, value) {
 }
 let view = 'menu', levelIndex = 0, selectedChapter = 0, activeChapter = 0, program = [], state = initialState(LEVELS[0]);
 let repeatCount = 1, activeIteration = 0;
+// After a Repeat is added at the end, tapped blocks go inside it until the child taps ✓ on its bottom.
+let loopOpen = false;
 let puzzleWorkspace = createPuzzleWorkspace(), disposePuzzle = () => {};
 let running = false, runId = 0, activeBlock = -1, stepCursor = 0, hintOpen = false, assisted = false, feedback = 'ready';
 let dialogReturnFocus = null;
@@ -97,7 +100,7 @@ function paintFootprints() {
   // Only where a new idea is introduced: the first mission.
   if (!board || !firstMission() || running || state.won || !program.length) return;
   let actions;
-  try { actions = expandProgram(level(), program, 1); } catch { return; }
+  try { actions = expandProgram(level(), loopProgram(program).program, 1); } catch { return; }
   const tileAt = (row, col) => board.querySelector(`.classroom-tile[data-cell="${row},${col}"]`);
   let sim = initialState(level()), n = 0, run = -1, lastType = null;
   for (const action of actions) {
@@ -127,12 +130,13 @@ function paintFootprints() {
 // Mars mission 1 teaches + : once a block is placed, the hand points at + until
 // it repeats enough, then at Start. (The tip never says which block to use.)
 function marsRepeatLesson() {
-  if (view !== 'game' || activeChapter !== 1 || level().id !== 1 || running || state.won) return null;
-  const needed = level().solution.length;
-  if (program.length !== 1 || !isDirectionBlock(program[0].type)) return null;
-  const count = directionBlockCount(program[0]);
-  if (count < needed) return ['[data-direction-count="0:1"]', text(`Tap + to repeat (${count})`, `Tekrarlamak için +’ya dokun (${count})`), `mars-plus-${count}`];
-  return null;
+  if (view !== 'game' || activeChapter !== 1 || level().id !== 2 || running || state.won) return null;
+  const loopAt = program.findIndex(block => block.type === LOOP);
+  if (loopAt < 0) return program.length ? null : ['.palette-block.loop', text('Tap Repeat', 'Tekrarla’ya dokun'), 'mars-loop-add'];
+  const end = matchingLoopEnd(program, loopAt), count = program[loopAt].count ?? LOOP_MIN;
+  if (end === loopAt + 1) return [`[data-puzzle-index="${end}"][data-puzzle-stack="${CONNECTED_STACK}"]`, text('Now put a block inside', 'Şimdi içine bir blok koy'), 'mars-loop-fill'];
+  if (count < level().solution.length) return [`[data-loop-count="${loopAt}:1"]`, text(`Tap + (${count})`, `+’ya dokun (${count})`), `mars-loop-plus-${count}`];
+  return ['.puzzle-start', text('Press Start!', 'Başla’ya bas!'), 'mars-loop-start'];
 }
 function updateCoach() {
   const dialog = document.querySelector('dialog[open]');
@@ -170,8 +174,8 @@ const react = kind => { if (view === 'game' && isBoardChapter(activeChapter)) co
 function speakMissionOpening() {
   if (view !== 'game' || !isBoardChapter(activeChapter)) return;
   const entries = [];
-  // Arriving on Mars: KAŞİF says hello before the first tip.
-  if (activeChapter === 1 && level().id === 1) entries.push(spoken('mars-hello'));
+  // Mars mission 2 introduces Repeat: KAŞİF tells about his new trick before the tip.
+  if (activeChapter === 1 && level().id === 2) entries.push(spoken('mars-hello'));
   if (pendingLine) {
     const id = storyScene(pendingLine)?.steps.find(step => step.line)?.line;
     if (id) entries.push(spoken(id));
@@ -205,9 +209,9 @@ const twoDimensional = () => view === 'game' && isBoardChapter(activeChapter);
 const activeBoard = () => twoDimensional() ? classroom : factory;
 // Mission 1's direction comes from its route (Code.org puzzle 2 goes right).
 const firstDirection = () => level().solution.find(action => ['up', 'right', 'down', 'left'].includes(action.type))?.type || 'up';
-const editorActions = () => firstMission() ? [firstDirection()] : openingMission() ? ['up', 'down', 'left', 'right'] : availableActions(level(), state);
-const currentGuideStep = () => guideStep({ chapter: activeChapter, missionId: level().id, blockCount: programBlockCount(program), running, won: state.won, dismissed: guideDismissed, target: missionBlockTarget(level()) });
-const labels = { up: ['Forward', 'İleri'], right: ['Robot’s right', 'Robotun sağı'], down: ['Backward', 'Geri'], left: ['Robot’s left', 'Robotun solu'], forward: ['Forward', 'İleri'], turnRight: ['Turn right', 'Sağa dön'], turnLeft: ['Turn left', 'Sola dön'], collect: ['Collect crystal', 'Kristali topla'], press: ['Press button', 'Düğmeye bas'], launch: ['Launch', 'Fırlat'] };
+const editorActions = () => firstMission() ? [firstDirection()] : openingMission() ? ['up', 'down', 'left', 'right'] : [...availableActions(level(), state), ...(level().loops ? [LOOP] : [])];
+const currentGuideStep = () => guideStep({ chapter: activeChapter, missionId: level().id, blockCount: loopCardCount(program), running, won: state.won, dismissed: guideDismissed, target: missionBlockTarget(level()) });
+const labels = { loop: ['Repeat', 'Tekrarla'], up: ['Forward', 'İleri'], right: ['Robot’s right', 'Robotun sağı'], down: ['Backward', 'Geri'], left: ['Robot’s left', 'Robotun solu'], forward: ['Forward', 'İleri'], turnRight: ['Turn right', 'Sağa dön'], turnLeft: ['Turn left', 'Sola dön'], collect: ['Collect crystal', 'Kristali topla'], press: ['Press button', 'Düğmeye bas'], launch: ['Launch', 'Fırlat'] };
 const disabled = () => running ? 'disabled' : '';
 const compassLabels = { up: ['Up', 'Yukarı'], down: ['Down', 'Aşağı'], left: ['Left', 'Sol'], right: ['Right', 'Sağ'] };
 const actionLabel = action => localized((isBoardChapter(activeChapter) ? compassLabels[action] : null) || labels[action] || [action, action]);
@@ -309,7 +313,7 @@ function toolbox() {
   return `<section class="puzzle-toolbox" data-puzzle-trash aria-labelledby="palette-title" aria-description="${text('Drop blocks here to delete them', 'Blokları silmek için buraya bırak')}."><h2 id="palette-title">${text('BLOCKS', 'BLOKLAR')}</h2><div class="block-palette">${editorActions().map(type => `<button class="code-block palette-block puzzle-palette-card ${type}" draggable="${!running}" data-add="${type}" ${disabled()} aria-label="${esc(text('Add', 'Ekle:') + ' ' + actionLabel(type))}">${icon(type)}<span>${actionLabel(type)}</span></button>`).join('')}</div><div class="puzzle-trash-overlay" aria-hidden="true"><svg class="trash-can" viewBox="0 0 64 76"><g class="trash-lid"><rect x="6" y="12" width="52" height="9" rx="4.5"/><rect x="23" y="5" width="18" height="9" rx="4"/></g><path class="trash-body" d="M11 25h42l-4.2 42.5a6 6 0 0 1-6 5.5H21.2a6 6 0 0 1-6-5.5Z"/><path class="trash-ribs" d="M25 34v30M32 34v30M39 34v30"/></svg><span>${text('Drop to delete', 'Silmek için bırak')}</span></div></section>`;
 }
 function programBudgetMarkup() {
-  const placed = programBlockCount(program), target = missionBlockTarget(level());
+  const placed = loopCardCount(program), target = missionBlockTarget(level());
   const guidance = text(
     `Target for 3 stars: ${target} coding block${target === 1 ? '' : 's'}. 1–4 extra blocks: 2 stars. 5 or more extra: 1 star.`,
     `3 yıldız hedefi: ${target} kod bloğu. 1–4 fazla blok: 2 yıldız. 5 veya daha fazla: 1 yıldız.`
@@ -317,9 +321,10 @@ function programBudgetMarkup() {
   const label = text(`${placed} connected blocks; target ${target} for 3 stars.`, `${placed} bağlı blok; 3 yıldız için hedef ${target}.`);
   return `<span class="program-budget${placed > target ? ' is-over-target' : ''}" role="status" aria-live="polite" aria-atomic="true" title="${esc(guidance)}" aria-label="${esc(label)}">${placed} / ${target} ${text(target === 1 ? 'block' : 'blocks', 'blok')}</span>`;
 }
-const targetRouteLabel = () => missionTargetProgram(level()).map(block => `${actionLabel(block.type)}${isDirectionBlock(block.type) && directionBlockCount(block) > 1 ? ` × ${directionBlockCount(block)}` : ''}`).join(' → ');
+const routePart = block => block.type === 'repeat' ? `${actionLabel(LOOP)} ${block.count} × (${block.body.map(routePart).join(', ')})` : `${actionLabel(block.type)}${isDirectionBlock(block.type) && directionBlockCount(block) > 1 ? ` × ${directionBlockCount(block)}` : ''}`;
+const targetRouteLabel = () => missionTargetProgram(level()).map(routePart).join(' → ');
 function syncPuzzle(next) { puzzleWorkspace = next; program = next.connected; }
-function resetPuzzle(blocks = []) { syncPuzzle(createPuzzleWorkspace(blocks)); }
+function resetPuzzle(blocks = []) { loopOpen = false; syncPuzzle(createPuzzleWorkspace(blocks)); }
 function puzzleKey(stackId, index) { return stackId === CONNECTED_STACK ? String(index) : `${stackId}/${index}`; }
 function puzzleBlockAtKey(key) {
   const parts = key.split('/');
@@ -329,12 +334,26 @@ function directionCountControls(block, key) {
   const count = directionBlockCount(block), label = actionLabel(block.type);
   return `<div class="direction-count" role="group" aria-label="${esc(text(`${label} repetitions`, `${label} tekrar sayısı`))}"><button data-direction-count="${key}:-1" aria-label="${esc(text(`Decrease ${label} count, block ${key}`, `${label} sayısını azalt, blok ${key}`))}" ${running || count <= 1 ? 'disabled' : ''}>−</button><output aria-label="${esc(text('Repetitions', 'Tekrar sayısı'))}">${count}</output><button data-direction-count="${key}:1" aria-label="${esc(text(`Increase ${label} count, block ${key}`, `${label} sayısını artır, blok ${key}`))}" ${running || count >= MAX_DIRECTION_COUNT ? 'disabled' : ''}>+</button></div>`;
 }
+// The Repeat block's top: "Repeat [−] 3 [+]", like Scratch but with + and − instead of typing.
+function loopCard(block, stackId, index, key) {
+  const count = block.count ?? LOOP_MIN, label = actionLabel(LOOP);
+  return `<div class="puzzle-card program-item loop" data-puzzle-stack="${stackId}" data-puzzle-index="${index}" data-key="${key}" draggable="${!running}" role="listitem" aria-label="${esc(text(`${label} ${count} times`, `${count} kez ${label}`))}"><span class="block-number">${index + 1}</span><span class="puzzle-command">${icon(LOOP)}<span class="command-text">${esc(label)}</span></span><div class="loop-count" role="group" aria-label="${esc(text('How many times', 'Kaç kez'))}"><button data-loop-count="${key}:-1" aria-label="${esc(text('Fewer times', 'Daha az'))}" ${running || count <= LOOP_MIN ? 'disabled' : ''}>−</button><output>${count}</output><button data-loop-count="${key}:1" aria-label="${esc(text('More times', 'Daha çok'))}" ${running || count >= LOOP_MAX ? 'disabled' : ''}>+</button></div><button class="block-delete" data-remove="${key}" aria-label="${text('Remove block', 'Bloğu sil')} ${key}" ${disabled()}>×</button></div>`;
+}
 function renderPuzzleCards(blocks, stackId = CONNECTED_STACK, firstIndex = 0) {
+  // Cards between a Repeat's top and bottom are drawn inside its C.
+  const whole = puzzleStackBlocks(puzzleWorkspace, stackId);
+  let depth = whole && whole[firstIndex] === blocks[0] ? loopDepthAt(whole, firstIndex) : 0;
   return blocks.map((block, offset) => {
     const index = firstIndex + offset, key = puzzleKey(stackId, index);
+    if (block.type === LOOP) { depth++; return loopCard(block, stackId, index, key); }
+    if (block.type === LOOP_END) {
+      depth = Math.max(0, depth - 1);
+      const open = loopOpen && stackId === CONNECTED_STACK && index === program.length - 1;
+      return `<div class="puzzle-card program-item loop-end${open ? ' is-open' : ''}" data-puzzle-stack="${stackId}" data-puzzle-index="${index}" data-key="${key}" role="listitem" aria-label="${esc(text('End of Repeat', 'Tekrarla sonu'))}"><span class="loop-end-arrow" aria-hidden="true">${icon(LOOP)}</span>${open ? `<button class="loop-done" data-loop-done aria-label="${esc(text('Done: new blocks go below the Repeat', 'Tamam: yeni bloklar Tekrarla’nın altına gelir'))}" ${disabled()}>✓</button>` : ''}</div>`;
+    }
     const counted = isDirectionBlock(block.type) && directionCountsAvailable(level());
     const count = counted ? directionBlockCount(block) : 1;
-    return `<div class="puzzle-card program-item ${block.type}${counted ? ' has-direction-count' : ''}" data-puzzle-stack="${stackId}" data-puzzle-index="${index}" data-key="${key}" draggable="${!running}" role="listitem" aria-label="${esc(actionLabel(block.type))}"><span class="block-number">${index + 1}</span><span class="puzzle-command">${icon(block.type)}<span class="command-text">${esc(actionLabel(block.type))}${counted ? `<small>${count} ${text(count === 1 ? 'time' : 'times', 'kez')}</small>` : ''}</span></span>${counted ? directionCountControls(block, key) : ''}<button class="block-delete" data-remove="${key}" aria-label="${text('Remove block', 'Bloğu sil')} ${key}" ${disabled()}>×</button></div>`;
+    return `<div class="puzzle-card program-item ${block.type}${counted ? ' has-direction-count' : ''}${depth > 0 ? ' in-loop' : ''}" data-puzzle-stack="${stackId}" data-puzzle-index="${index}" data-key="${key}" draggable="${!running}" role="listitem" aria-label="${esc(actionLabel(block.type))}"><span class="block-number">${index + 1}</span><span class="puzzle-command">${icon(block.type)}<span class="command-text">${esc(actionLabel(block.type))}${counted ? `<small>${count} ${text(count === 1 ? 'time' : 'times', 'kez')}</small>` : ''}</span></span>${counted ? directionCountControls(block, key) : ''}<button class="block-delete" data-remove="${key}" aria-label="${text('Remove block', 'Bloğu sil')} ${key}" ${disabled()}>×</button></div>`;
   }).join('');
 }
 function workspace() {
@@ -345,7 +364,7 @@ function workspace() {
 }
 function objectiveHud() { const crystals = state.crystals?.length || 0; const required = level().crystals?.length ?? level().grid.flatMap(row => [...row]).filter(tile => tile === 'C').length; const fragments = state.items?.length || 0; return `<div class="mission-hud">${required ? `<span class="hud-chip">💎 ${crystals} / ${required}</span>` : ''}${level().world >= 5 ? `<span class="hud-chip">🔑 ${(state.keys || []).length}</span>` : ''}${level().world >= 6 ? `<span class="hud-chip">🛰️ ${fragments}</span>` : ''}</div>`; }
 function boardHTML() { return `<div class="scene-wrap">${sceneHTML()}<div class="scene-topline">${objectiveHud()}</div><div class="scene-bottomline"><span>${text('Drag to look around', 'Etrafa bakmak için sürükle')}</span>${cameraTools()}</div></div>`; }
-const feedbackText = () => ({ ready: text('Ready, explorer? Build a route for KAŞİF.', 'Hazır mısın kâşif? KAŞİF için bir rota oluştur.'), running: text('KAŞİF is following your algorithm…', 'KAŞİF algoritmanı uyguluyor…'), move: text('Driving to the next square…', 'Sonraki kareye sürüyor…'), press: text('Button pressed! KAŞİF is celebrating.', 'Düğmeye basıldı! KAŞİF kutluyor.'), button: text('Button pressed! KAŞİF is celebrating.', 'Düğmeye basıldı! KAŞİF kutluyor.'), turn: text('KAŞİF is turning to face the route.', 'KAŞİF rotaya doğru dönüyor.'), stopped: text('Paused — press the yellow Start block to start again.', 'Durduruldu — yeniden başlamak için sarı Başla bloğuna bas.'), wall: text('An obstacle! KAŞİF tips back, then gets up. Try another direction.', 'Bir engel var! KAŞİF devrilip kalkıyor. Başka bir yön dene.'), energy: text('Out of energy! KAŞİF is asleep. Reach the battery to recharge.', 'Enerji bitti! KAŞİF uykuya daldı. Şarj olmak için pile ulaş.'), collect: text('There is no crystal here. Drive onto a crystal, then collect it.', 'Burada kristal yok. Kristalin üzerine sür, sonra kristali topla.'), door: text('The door is locked. Find its key first.', 'Kapı kilitli. Önce anahtarını bul.'), items: text('This door needs another key or item.', 'Bu kapı başka bir anahtar veya eşya istiyor.'), sequence: text('Follow the mission order to continue.', 'Devam etmek için görev sırasını izle.'), crystal: text('Crystal collected! KAŞİF is glowing with joy.', 'Kristal toplandı! KAŞİF sevinçle parlıyor.'), battery: text('Recharge complete — keep driving!', 'Şarj tamamlandı — sürmeye devam!'), key: text('Key collected. A matching door can open now.', 'Anahtar toplandı. Eşleşen kapı artık açılabilir.'), component: text('Rocket component secured!', 'Roket parçası alındı!'), fragment: text('Launch-code fragment collected.', 'Fırlatma kodu parçası toplandı.'), goal: text('Destination reached. KAŞİF is checking the final objectives.', 'Hedefe ulaşıldı. KAŞİF son hedefleri kontrol ediyor.'), launchReady: text('KEŞFET-1 is ready. Add LAUNCH to finish.', 'KEŞFET-1 hazır. Bitirmek için FIRLAT ekle.'), launch: text('Liftoff! KAŞİF is launching KEŞFET-1.', 'Fırlatma! KAŞİF KEŞFET-1’i uzaya gönderiyor.'), incomplete: text('Almost there — follow the mission objectives.', 'Az kaldı — görev hedeflerini takip et.'), success: text('Mission complete — KAŞİF is proud of you!', 'Görev tamamlandı — KAŞİF seninle gurur duyuyor!'), demo: text('Watch the example, then try your own route.', 'Örneği izle, sonra kendi rotanı dene.'), limit: text('Your program is full — remove a command to add another.', 'Programın dolu — yeni komut için birini sil.'), invalid: text('Try changing that command and run again.', 'Bu komutu değiştirip yeniden çalıştır.') }[feedback] || feedback);
+const feedbackText = () => ({ ready: text('Ready, explorer? Build a route for KAŞİF.', 'Hazır mısın kâşif? KAŞİF için bir rota oluştur.'), running: text('KAŞİF is following your algorithm…', 'KAŞİF algoritmanı uyguluyor…'), move: text('Driving to the next square…', 'Sonraki kareye sürüyor…'), press: text('Button pressed! KAŞİF is celebrating.', 'Düğmeye basıldı! KAŞİF kutluyor.'), button: text('Button pressed! KAŞİF is celebrating.', 'Düğmeye basıldı! KAŞİF kutluyor.'), turn: text('KAŞİF is turning to face the route.', 'KAŞİF rotaya doğru dönüyor.'), stopped: text('Paused — press the yellow Start block to start again.', 'Durduruldu — yeniden başlamak için sarı Başla bloğuna bas.'), wall: text('An obstacle! KAŞİF tips back, then gets up. Try another direction.', 'Bir engel var! KAŞİF devrilip kalkıyor. Başka bir yön dene.'), energy: text('Out of energy! KAŞİF is asleep. Reach the battery to recharge.', 'Enerji bitti! KAŞİF uykuya daldı. Şarj olmak için pile ulaş.'), collect: text('There is no crystal here. Drive onto a crystal, then collect it.', 'Burada kristal yok. Kristalin üzerine sür, sonra kristali topla.'), door: text('The door is locked. Find its key first.', 'Kapı kilitli. Önce anahtarını bul.'), items: text('This door needs another key or item.', 'Bu kapı başka bir anahtar veya eşya istiyor.'), sequence: text('Follow the mission order to continue.', 'Devam etmek için görev sırasını izle.'), crystal: text('Crystal collected! KAŞİF is glowing with joy.', 'Kristal toplandı! KAŞİF sevinçle parlıyor.'), battery: text('Recharge complete — keep driving!', 'Şarj tamamlandı — sürmeye devam!'), key: text('Key collected. A matching door can open now.', 'Anahtar toplandı. Eşleşen kapı artık açılabilir.'), component: text('Rocket component secured!', 'Roket parçası alındı!'), fragment: text('Launch-code fragment collected.', 'Fırlatma kodu parçası toplandı.'), goal: text('Destination reached. KAŞİF is checking the final objectives.', 'Hedefe ulaşıldı. KAŞİF son hedefleri kontrol ediyor.'), launchReady: text('KEŞFET-1 is ready. Add LAUNCH to finish.', 'KEŞFET-1 hazır. Bitirmek için FIRLAT ekle.'), launch: text('Liftoff! KAŞİF is launching KEŞFET-1.', 'Fırlatma! KAŞİF KEŞFET-1’i uzaya gönderiyor.'), incomplete: text('Almost there — follow the mission objectives.', 'Az kaldı — görev hedeflerini takip et.'), success: text('Mission complete — KAŞİF is proud of you!', 'Görev tamamlandı — KAŞİF seninle gurur duyuyor!'), demo: text('Watch the example, then try your own route.', 'Örneği izle, sonra kendi rotanı dene.'), limit: text('Your program is full — remove a command to add another.', 'Programın dolu — yeni komut için birini sil.'), invalid: text('Try changing that command and run again.', 'Bu komutu değiştirip yeniden çalıştır.'), loop: text('Put at least one block inside each Repeat (a Repeat cannot go inside another).', 'Her Tekrarla’nın içine en az bir blok koy (bir Tekrarla başka bir Tekrarla’nın içine giremez).') }[feedback] || feedback);
 function missionObjective(mission) {
   if (openingMission()) return localized(mission.objective);
   if (mission.id === 1) return text('Move Forward once to reach the charging pad.', 'Şarj alanına ulaşmak için bir kez İleri git.');
@@ -395,7 +414,7 @@ function render({ preserveCanvas = true } = {}) {
   disposePuzzle = mountPuzzleInteractions(app, {
     getWorkspace: () => puzzleWorkspace,
     enabled: () => !running,
-    renderGhost: source => renderPuzzleCards(source.kind === 'palette' ? [{ type: source.type }] : puzzleStackBlocks(puzzleWorkspace, source.stackId).slice(source.index), source.stackId || CONNECTED_STACK, source.index || 0),
+    renderGhost: source => renderPuzzleCards(source.kind === 'palette' ? (source.type === LOOP ? newLoop() : [{ type: source.type }]) : (blocks => blocks.slice(source.index, source.index + carriedLength(blocks, source.index)))(puzzleStackBlocks(puzzleWorkspace, source.stackId)), source.stackId || CONNECTED_STACK, source.index || 0),
     onDrop: (source, destination) => {
       const next = movePuzzleStack(puzzleWorkspace, source, destination, { maxBlocks: MAX_BLOCKS, allowedTypes: editorActions() });
       if (next !== puzzleWorkspace) { syncPuzzle(next); editProgram(); }
@@ -457,7 +476,9 @@ function editProgram(resetScroll = false) {
 function addBlock(type) {
   if (running || !editorActions().includes(type)) return;
   if (puzzleBlockCount(puzzleWorkspace) >= MAX_BLOCKS) { feedback = 'limit'; updateBoard(); return; }
-  syncPuzzle(movePuzzleStack(puzzleWorkspace, { kind: 'palette', type }, { kind: 'connect', stackId: CONNECTED_STACK, index: program.length }, { maxBlocks: MAX_BLOCKS, allowedTypes: editorActions() }));
+  const intoEmptyLoop = type !== LOOP && program.at(-1)?.type === LOOP_END && (loopOpen || program.at(-2)?.type === LOOP);
+  if (type === LOOP) loopOpen = true;
+  syncPuzzle(movePuzzleStack(puzzleWorkspace, { kind: 'palette', type }, { kind: 'connect', stackId: CONNECTED_STACK, index: intoEmptyLoop ? program.length - 1 : program.length }, { maxBlocks: MAX_BLOCKS, allowedTypes: editorActions() }));
   editProgram();
   const area = document.querySelector('#program-area');
   const card = area?.querySelector('.puzzle-connected .puzzle-card:last-child');
@@ -488,7 +509,9 @@ function playActionSound(action) {
 async function runProgram(demo = false) {
   if (running || !program.length || activeBoard().status !== 'ready') return;
   let instructions;
-  try { instructions = expandProgram(level(), program, repeatCount); } catch { feedback = 'invalid'; updateBoard(); return; }
+  let compiled;
+  try { compiled = loopProgram(program); instructions = expandProgram(level(), compiled.program, repeatCount); }
+  catch (error) { feedback = String(error?.message).startsWith('loop-') ? 'loop' : 'invalid'; updateBoard(); return; }
   if (firstMission()) guideDismissed = true;
   const id = ++runId;
   activeIteration = 1; running = true; state = initialState(level()); activeBlock = -1; stepCursor = 0;
@@ -496,7 +519,7 @@ async function runProgram(demo = false) {
   await delay(300);
   for (const action of instructions) {
     if (id !== runId) return;
-    activeBlock = action.key ?? action.index; activeIteration = action.iteration;
+    activeBlock = compiled.keys.get(String(action.key)) ?? action.key ?? action.index; activeIteration = action.iteration;
     updateBoard();
     const current = document.querySelector('.program-item.executing');
     const shelf = document.querySelector('.program-scroll');
@@ -517,7 +540,7 @@ async function runProgram(demo = false) {
   running = false; activeBlock = -1;
   if (state.won && !demo) {
     feedback = 'success';
-    const score = scoreRun(level(), state, programBlockCount(program));
+    const score = scoreRun(level(), state, loopCardCount(program));
     const before = completedCount(activeChapter), previousStars = progressOf(activeChapter).stars[levelIndex] || 0;
     // While every mission is open for testing, a mission played out of order still counts.
     saveProgressOf(activeChapter, completeLevel(progressOf(activeChapter), levelIndex, score, state.crystals?.length || 0, { force: DEBUG_UNLOCK_ALL }));
@@ -551,7 +574,7 @@ function runDemo() {
   if (firstMission()) { showFirstMissionGuide(); return; }
   if (running) return;
   assisted = true;
-  repeatCount = 1; resetPuzzle(missionTargetProgram(level()));
+  repeatCount = 1; resetPuzzle(flattenLoops(missionTargetProgram(level())));
   hintOpen = false;
   if (activeBoard().status === 'ready') runProgram(true);
   else demoPending = true;
@@ -604,6 +627,17 @@ if(target.hasAttribute('data-direction-count') && !running && directionCountsAva
   const preferred = document.querySelector(`[data-direction-count="${key}:${delta}"]`);
   const focusTarget = preferred?.disabled ? document.querySelector(`[data-direction-count="${key}:${-delta}"]`) : preferred;
   focusTarget?.focus({ preventScroll: true });
+  return;
+}
+if(target.hasAttribute('data-loop-done') && !running) { loopOpen = false; audio.play('block'); render(); return; }
+if(target.hasAttribute('data-loop-count') && !running) {
+  const [key, change] = target.dataset.loopCount.split(':'), delta = Number(change);
+  const block = puzzleBlockAtKey(key);
+  if (!block || block.type !== LOOP || ![-1, 1].includes(delta)) return;
+  const next = Math.max(LOOP_MIN, Math.min(LOOP_MAX, (block.count ?? LOOP_MIN) + delta));
+  if (next === block.count) return;
+  block.count = next; audio.play('block'); editProgram();
+  document.querySelector(`[data-loop-count="${key}:${delta}"]`)?.focus({ preventScroll: true });
   return;
 }
 if(target.hasAttribute('data-remove') && !running) {

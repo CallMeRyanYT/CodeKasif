@@ -4,7 +4,7 @@ import { LEVELS, MAX_DIRECTION_COUNT, initialState, simulate, expandProgram, rel
 import { chapterMission } from '../dist/opening-missions.js';
 
 const blocks = (...types) => types.map(type => ({ type }));
-const fixture = (grid, extra = {}) => ({ id: 13, grid, heading: 'right', robotRelative: false, curriculum: 1, energy: null, ...extra });
+const fixture = (grid, extra = {}) => ({ id: 13, grid, heading: 'right', robotRelative: false, curriculum: 2, energy: null, ...extra });
 
 test('physical card count ignores direction repetitions and counts every loop card only once', () => {
   const program = [{ type: 'right', count: 10 }, { type: 'repeat', count: 8, body: [{ type: 'down', count: 4 }, { type: 'collect' }] }, { type: 'launch' }];
@@ -38,7 +38,7 @@ test('long movement runs split at the actual count control limit without changin
 });
 
 test('relative movement is converted before compression so changing robot headings stays correct', () => {
-  const level = fixture(['S..', '##.', '##E'], { robotRelative: true, curriculum: 1, allowTurns: true, target: 4, solution: blocks('right', 'right', 'down', 'down') });
+  const level = fixture(['S..', '##.', '##E'], { robotRelative: true, curriculum: 2, allowTurns: true, target: 4, solution: blocks('right', 'right', 'down', 'down') });
   const reference = missionTargetProgram(level);
   assert.deepEqual(reference, [{ type: 'up', count: 2 }, { type: 'right' }, { type: 'up' }]);
   assert.equal(missionBlockTarget(level), 3);

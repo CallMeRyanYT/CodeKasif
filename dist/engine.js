@@ -52,8 +52,9 @@ export function isDirectionBlock(type) {
 }
 
 export function directionCountsAvailable(level) {
-  // Explorer (the youngest path) always uses one block per step: no + and −.
-  return level.curriculum !== 0;
+  // The Explorer and Mars use one block per step (Mars repeats with the Repeat
+  // block instead); only the oldest path keeps + and − on direction blocks.
+  return level.curriculum !== 0 && level.curriculum !== 1;
 }
 
 export function directionBlockCount(block) {
@@ -91,6 +92,8 @@ function matchingMovementMetadata(left, right) {
 }
 
 export function missionTargetProgram(level) {
+  // A mission may store its best program (for example one using Repeat blocks).
+  if (Array.isArray(level?.referenceProgram) && level.referenceProgram.length) return structuredClone(level.referenceProgram);
   if (!Array.isArray(level?.solution) || !level.solution.length) return [];
   // Bare authored levels use absolute movement. Older chapter instances use
   // the converted relative arrows that the player actually has in the editor.

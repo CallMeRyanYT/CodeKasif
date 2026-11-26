@@ -179,3 +179,33 @@ html[data-theme=dark] .puzzle-dragging-stack .puzzle-toolbox{background:#3a2226;
 @media(orientation:landscape){.puzzle-mode .mission-companion{bottom:0}}
 /* The mission bar sits lower, closer to the board, instead of against the top edge. */
 @media(orientation:landscape){.play-page.puzzle-mode{padding-top:clamp(14px,5vh,48px)}}
+
+/* Scratch-style Repeat: the orange top ("Repeat [−] 3 [+]"), the cards inside
+   drawn in the C, and the orange bottom with a ↻. */
+.puzzle-card.loop>.puzzle-command{background:linear-gradient(#ffbf3c,#ff9f1a)!important;border-bottom-color:#c77700!important;border-radius:13px 13px 3px 0!important;padding-right:92px!important;color:#4a2a00}
+.puzzle-card.loop:after{background:#ff9f1a;left:38px}
+.puzzle-card.loop>.puzzle-command .icon{color:#4a2a00}
+.puzzle-card .loop-count{position:absolute;right:6px;top:15px;display:flex;align-items:center;gap:4px;z-index:5}
+.puzzle-card .loop-count button{display:grid;place-items:center;width:26px;height:26px;padding:0;border:2px solid #fff3d6;border-radius:8px;background:#e07f00;color:#fff;font:900 18px/1 Outfit,system-ui,sans-serif;cursor:pointer}
+.puzzle-card .loop-count button:disabled{opacity:.45;cursor:default}
+.puzzle-card .loop-count output{display:grid;place-items:center;min-width:28px;height:26px;border-radius:13px;background:#fff;color:#4a2a00;font:900 15px/1 Outfit,system-ui,sans-serif}
+/* Cards inside a Repeat sit in the C, with the orange arm down their left. */
+.puzzle-card.in-loop{margin-left:18px!important}
+.puzzle-card.in-loop:before{content:'';position:absolute;left:-18px;top:-2px;bottom:-2px;width:18px;background:#ff9f1a;box-shadow:inset -3px 0 0 #d98300;z-index:1;pointer-events:none}
+.puzzle-card.loop-end{cursor:default}
+.puzzle-card.loop-end:after{background:#ff9f1a;left:22px}
+.puzzle-card.loop-end>.loop-end-arrow{position:absolute;inset:0 0 18px 0;display:flex;align-items:center;justify-content:flex-end;padding-right:14px;border-radius:0 3px 13px 13px;background:linear-gradient(#ffb02a,#ff9f1a);border-bottom:3px solid #c77700;color:#4a2a00}
+.puzzle-card.loop-end>.loop-end-arrow .icon{width:22px;height:22px}
+.puzzle-card.loop-end:before{content:'';position:absolute;left:0;top:-2px;width:18px;height:6px;background:#ff9f1a;pointer-events:none}
+.palette-block.loop{background:linear-gradient(#ffbf3c,#ff9f1a)!important;border-color:#c77700!important;color:#4a2a00!important}
+.palette-block.loop .icon{color:#4a2a00}
+/* Room for "Repeat" / "Tekrarla" beside − n +: the C shape says enough, so no icon. */
+.puzzle-card.loop>.puzzle-command{padding-left:12px!important;padding-right:84px!important}
+.puzzle-card.loop>.puzzle-command .icon{display:none}
+.puzzle-card.loop .command-text{font-size:14px;font-weight:800;white-space:nowrap}
+.puzzle-card .loop-count{gap:3px;right:5px;top:16px}
+.puzzle-card .loop-count button{width:24px;height:24px;font-size:17px}
+.puzzle-card .loop-count output{min-width:24px;height:24px;font-size:14px}
+/* While a Repeat is open for tapping, its bottom shows a ✓ to close it. */
+.puzzle-card.loop-end.is-open>.loop-end-arrow{box-shadow:0 0 0 3px #fff4c2,0 0 14px #ffcf5a}
+.puzzle-card .loop-done{position:absolute;left:26px;top:4px;height:26px;padding:0 12px;border:2px solid #e9ffe9;border-radius:13px;background:linear-gradient(#36d46f,#16a34a);color:#fff;font:900 16px/1 Outfit,system-ui,sans-serif;z-index:6;cursor:pointer}

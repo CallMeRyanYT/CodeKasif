@@ -1,5 +1,7 @@
 // Coordinates are shared with puzzle-workspace.css. A stack is a connected
 // sequence; only `connected` belongs to the immovable yellow Start block.
+import { LOOP, LOOP_END, newLoop, loopDepthAt, matchingLoopEnd, carriedLength } from './loop-blocks.js';
+
 export const PUZZLE_GEOMETRY = Object.freeze({ x: 30, y: 24, width: 164, height: 58, startHeight: 58 });
 export const CONNECTED_STACK = 'start';
 
@@ -7,7 +9,7 @@ export function createPuzzleWorkspace(connected = []) {
   return { connected: structuredClone(connected), detached: [], nextId: 1 };
 }
 export const puzzleBlockCount = model => [model.connected, ...model.detached.map(stack => stack.blocks)]
-  .reduce((total, blocks) => total + blocks.reduce((sum, block) => sum + (block.type === 'repeat' ? 1 + block.body.length : 1), 0), 0);
+  .reduce((total, blocks) => total + blocks.reduce((sum, block) => sum + (block.type === LOOP_END ? 0 : block.type === 'repeat' ? 1 + block.body.length : 1), 0), 0);
 export const puzzleStackBlocks = (model, id) => id === CONNECTED_STACK ? model.connected : model.detached.find(stack => stack.id === id)?.blocks;
 export function puzzleStacks(model) {
   return [{ id: CONNECTED_STACK, x: PUZZLE_GEOMETRY.x, y: PUZZLE_GEOMETRY.y + PUZZLE_GEOMETRY.startHeight, blocks: model.connected }, ...model.detached];
@@ -17,8 +19,11 @@ const TAB_HEIGHT = 8, FREE_GAP = 12;
 const stackRect = stack => ({ x: stack.x, y: stack.y, width: PUZZLE_GEOMETRY.width, height: stack.blocks.length * PUZZLE_GEOMETRY.height + TAB_HEIGHT });
 const intersects = (a, b, gap = 0) => a.x < b.x + b.width + gap && a.x + a.width + gap > b.x && a.y < b.y + b.height + gap && a.y + a.height + gap > b.y;
 function remainingStacks(model, source) {
-  return puzzleStacks(model).map(stack => source.kind !== 'palette' && source.stackId === stack.id
-    ? { ...stack, blocks: stack.blocks.slice(0, source.index) } : stack)
+  return puzzleStacks(model).map(stack => {
+    if (source.kind === 'palette' || source.stackId !== stack.id) return stack;
+    const carried = carriedLength(stack.blocks, source.index);
+    return { ...stack, blocks: stack.blocks.filter((_, i) => i < source.index || i >= source.index + carried) };
+  })
     .filter(stack => stack.id === CONNECTED_STACK || stack.blocks.length);
 }
 function protectedRects(stacks) {
@@ -78,8 +83,17 @@ export function movePuzzleStack(model, source, destination, { maxBlocks = 80, al
   if (destination.kind === 'connect' && (!target || !Number.isInteger(destination.index) || destination.index < 0 || destination.index > target.length)) return model;
   // A connection inside the suffix being carried would join a stack to itself.
   if (!palette && destination.kind === 'connect' && source.stackId === destination.stackId && destination.index >= source.index) return model;
+  // The bottom of a Repeat's C is never picked up on its own.
+  if (!palette && origin[source.index]?.type === LOOP_END) return model;
   const next = structuredClone(model);
-  const blocks = palette ? [{ type: source.type }] : puzzleStackBlocks(next, source.stackId).splice(source.index);
+  const from = palette ? null : puzzleStackBlocks(next, source.stackId);
+  const blocks = palette ? (source.type === LOOP ? newLoop() : [{ type: source.type }]) : from.splice(source.index, carriedLength(from, source.index));
+  // A Repeat cannot go inside another Repeat.
+  if (destination.kind === 'connect' && blocks.some(block => block.type === LOOP)) {
+    const target = puzzleStackBlocks(next, destination.stackId);
+    const index = !palette && source.stackId === destination.stackId && destination.index > source.index ? destination.index - blocks.length : destination.index;
+    if (loopDepthAt(target, index) > 0) return model;
+  }
   if (destination.kind === 'connect') puzzleStackBlocks(next, destination.stackId).splice(destination.index, 0, ...blocks);
   if (destination.kind === 'free') {
     const id = !palette && source.stackId !== CONNECTED_STACK && source.index === 0 ? source.stackId : `loose-${next.nextId++}`;
@@ -93,8 +107,11 @@ export function movePuzzleStack(model, source, destination, { maxBlocks = 80, al
 export function removePuzzleBlock(model, stackId, index) {
   const blocks = puzzleStackBlocks(model, stackId);
   if (!blocks || !Number.isInteger(index) || index < 0 || index >= blocks.length) return model;
-  const next = structuredClone(model);
-  puzzleStackBlocks(next, stackId).splice(index, 1);
+  if (blocks[index].type === LOOP_END) return model;
+  const next = structuredClone(model), target = puzzleStackBlocks(next, stackId);
+  // Removing a Repeat removes its C and keeps the blocks that were inside it.
+  if (target[index].type === LOOP) { const end = matchingLoopEnd(target, index); if (end > index) target.splice(end, 1); }
+  target.splice(index, 1);
   next.detached = next.detached.filter(stack => stack.blocks.length);
   return arrangeDetached(next);
 }
@@ -103,7 +120,7 @@ export function removePuzzleBlock(model, stackId, index) {
 // block's body has no attraction; a distant release parks it in clear space.
 export function puzzleDropDestination(model, source, point, tolerance = { x: 28, y: 22 }) {
   const stacks = remainingStacks(model, source);
-  const carriedCount = source.kind === 'palette' ? 1 : (puzzleStackBlocks(model, source.stackId)?.length || 0) - source.index;
+  const carriedCount = source.kind === 'palette' ? (source.type === LOOP ? 2 : 1) : carriedLength(puzzleStackBlocks(model, source.stackId) || [], source.index);
   let nearest = null, distance = Infinity;
   for (const stack of stacks) {
     for (let index = 0; index <= stack.blocks.length; index++) {
@@ -186,7 +203,10 @@ export function mountPuzzleInteractions(root, { getWorkspace, onDrop, renderGhos
     ghost = document.createElement('div'); ghost.className = 'puzzle-ghost'; ghost.setAttribute('aria-hidden', 'true');
     ghost.innerHTML = renderGhost(source); document.body.append(ghost);
     cue = document.createElement('div'); cue.className = 'puzzle-snap-target'; cue.setAttribute('aria-hidden', 'true'); cue.hidden = true; plane.append(cue);
-    if (source.kind === 'stack') root.querySelectorAll(`[data-puzzle-stack="${source.stackId}"][data-puzzle-index]`).forEach(card => { if (Number(card.dataset.puzzleIndex) >= source.index) card.classList.add('puzzle-being-dragged'); });
+    if (source.kind === 'stack') {
+      const carried = carriedLength(puzzleStackBlocks(getWorkspace(), source.stackId) || [], source.index);
+      root.querySelectorAll(`[data-puzzle-stack="${source.stackId}"][data-puzzle-index]`).forEach(card => { const i = Number(card.dataset.puzzleIndex); if (i >= source.index && i < source.index + carried) card.classList.add('puzzle-being-dragged'); });
+    }
     signal('puzzle-dragstart');
   };
   const autoscroll = () => {
@@ -204,7 +224,7 @@ export function mountPuzzleInteractions(root, { getWorkspace, onDrop, renderGhos
   cleanups.push(add(root, 'pointerdown', event => {
     if (event.isPrimary === false || pending || active) return;
     suppressNextClick = false; suppressUntil = 0;
-    if (!enabled() || event.button !== 0 || event.target.closest('.direction-count,.block-delete,.puzzle-connect,.start-block')) return;
+    if (!enabled() || event.button !== 0 || event.target.closest('.direction-count,.loop-count,.loop-end,.block-delete,.puzzle-connect,.start-block')) return;
     const source = puzzleSourceFromElement(event.target);
     if (!source) return;
     const element = event.target.closest('[data-add],[data-puzzle-index]');
@@ -241,7 +261,7 @@ export function mountPuzzleInteractions(root, { getWorkspace, onDrop, renderGhos
     }
   }, true));
   cleanups.push(add(root, 'dragstart', event => {
-    if (!enabled() || event.target.closest('.direction-count,.block-delete,.puzzle-connect,.start-block')) { event.preventDefault(); return; }
+    if (!enabled() || event.target.closest('.direction-count,.loop-count,.loop-end,.block-delete,.puzzle-connect,.start-block')) { event.preventDefault(); return; }
     const source = puzzleSourceFromElement(event.target);
     if (!source) return;
     nativeOffset = pending?.offset || grabOffset(event, event.target.closest('[data-add],[data-puzzle-index]'));
