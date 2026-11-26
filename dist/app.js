@@ -136,7 +136,8 @@ function marsRepeatLesson() {
   const end = matchingLoopEnd(program, loopAt), count = program[loopAt].count ?? LOOP_MIN;
   if (end === loopAt + 1) return [`[data-puzzle-index="${end}"][data-puzzle-stack="${CONNECTED_STACK}"]`, text('Now put a block inside', 'Şimdi içine bir blok koy'), 'mars-loop-fill'];
   if (count < level().solution.length) return [`[data-loop-count="${loopAt}:1"]`, text(`Tap + (${count})`, `+’ya dokun (${count})`), `mars-loop-plus-${count}`];
-  return ['.puzzle-start', text('Press Start!', 'Başla’ya bas!'), 'mars-loop-start'];
+  // Aim at Start's ▶ (left), so the hand does not cover the Repeat's number below.
+  return [app.querySelector('.puzzle-start .icon') ? '.puzzle-start .icon' : '.puzzle-start', text('Press Start!', 'Başla’ya bas!'), 'mars-loop-start'];
 }
 function updateCoach() {
   const dialog = document.querySelector('dialog[open]');
