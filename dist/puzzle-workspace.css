@@ -225,3 +225,7 @@ html[data-theme=dark] .puzzle-dragging-stack .puzzle-toolbox{background:#3a2226;
 .palette-block.loop{background:linear-gradient(#7c4ddb,#5b2bb5)!important;border-color:#3b1a7a!important;color:#fff!important}
 .palette-block.loop .icon{color:#fff}
 .palette-block.loop span{color:#fff}
+/* The palette's Repeat button matches the purple Repeat block. */
+.puzzle-mode .puzzle-toolbox .palette-block.loop{background:linear-gradient(#7c4ddb,#5b2bb5)!important;border-color:#a78bfa!important;border-bottom-color:#3b1a7a!important;color:#fff!important}
+.puzzle-mode .puzzle-toolbox .palette-block.loop:after{background:#5b2bb5!important}
+.puzzle-mode .puzzle-toolbox .palette-block.loop .icon,.puzzle-mode .puzzle-toolbox .palette-block.loop span{color:#fff!important}
