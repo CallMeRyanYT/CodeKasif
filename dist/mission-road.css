@@ -25,3 +25,5 @@ html[data-theme=dark] .mission-road-step.is-current .mission-road-node{backgroun
 html[data-theme=dark] .mission-road-step.is-current.is-complete .mission-road-node{background:#2c9564;color:#fff}
 .mission-road-step.is-partial .mission-road-node,html[data-theme=dark] .mission-road-step.is-partial .mission-road-node{background:#ffce32;border-color:#c78808;color:#563400;font-size:18px;font-weight:900}
 @media(max-width:760px){.mission-road{padding:5px 8px 2px;border-radius:11px}.mission-road-heading{font-size:9px;margin-bottom:2px}.mission-road-heading>strong{font-size:8px}}
+/* Room for the current mission's ring, so it is never cut off at the top or bottom. */
+.mission-road-scroll{padding-top:6px;padding-bottom:6px}

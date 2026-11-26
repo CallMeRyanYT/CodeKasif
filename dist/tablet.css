@@ -88,3 +88,6 @@ html[data-theme=dark] .app-version-panel{background:#163a52;color:#e3f3ff}
 html[data-view=game] .app-version-label{display:none}
 .app-updating-skip{margin-top:18px;padding:12px 22px;border:0;border-radius:14px;background:linear-gradient(#2fd06b,#139a48);color:#fff;font:800 17px/1 Outfit,system-ui,sans-serif;box-shadow:0 4px 0 #0a6a30}
 .app-updating-skip[hidden]{display:none}
+/* Animations that run all the time on the board move on their own layers, so the
+   tablet slides them instead of redrawing them (and their shadows) every frame. */
+.classroom-reference-board[data-motion=on] .prop-tree,.classroom-board[data-motion=on] :is(.classroom-crystal-aura,.classroom-crystal-shadow,.classroom-crystal-spark),.classroom-reference-board[data-motion=on] .reference-robot-art{will-change:transform}

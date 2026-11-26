@@ -148,8 +148,10 @@ function paintBirds(c, width, height, time) {
   const span = Math.max(9, Math.min(20, width * .024));
   c.lineCap = 'round'; c.lineJoin = 'round';
   c.strokeStyle = c.fillStyle = 'rgba(20,44,58,.82)';
+  const drawn = [];
   for (const bird of BIRDS) {
     const { x, y, lift } = birdPose(bird, time), s = span * bird.size;
+    drawn.push([x * width, y * height, Math.ceil(s * 1.3) + 4]);
     c.save(); c.translate(x * width, y * height);
     c.lineWidth = Math.max(1.3, s * .12); c.beginPath();
     for (const side of [-1, 1]) {
@@ -160,6 +162,7 @@ function paintBirds(c, width, height, time) {
     c.beginPath(); c.ellipse(0, s * .03, s * .1, s * .065, 0, 0, Math.PI * 2); c.fill();
     c.restore();
   }
+  return drawn;
 }
 // KAŞİF on the home screen blinks every few seconds (sometimes twice). The
 // painted eyes are covered with the screen's dark glass and drawn closed.
@@ -203,6 +206,9 @@ function paintClosedEyes(c) {
     c.restore();
   }
 }
+
+/** Copies one rectangle of a picture onto the same spot (cheap, unlike a clipped full redraw). */
+const patch = (c, source, x, y, w, h) => c.drawImage(source, x, y, w, h, x, y, w, h);
 
 export function mountIllustrations(root) {
   let stopped = false, frame = 0, last = 0, time = 0;
@@ -250,10 +256,14 @@ export function mountIllustrations(root) {
       if (!e.visible && e.drawn) continue;
       const { ctx: c, canvas, img } = e;
       if (e.birds) {
-        const ratio = Math.min(2, globalThis.devicePixelRatio || 1), w = canvas.clientWidth, h = canvas.clientHeight;
+        // The map can be full-screen: clearing and redrawing the whole layer every
+        // frame for five small birds made tablets lag. Clear only last frame's birds.
+        const w = canvas.clientWidth, h = canvas.clientHeight;
         if (!w || !h) continue;
-        if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) { canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio); }
-        c.setTransform(ratio, 0, 0, ratio, 0, 0); c.clearRect(0, 0, w, h); paintBirds(c, w, h, time);
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; e.dirty = null; }
+        if (e.dirty) for (const [x, y, size] of e.dirty) c.clearRect(x - size, y - size, size * 2, size * 2);
+        else c.clearRect(0, 0, w, h);
+        e.dirty = paintBirds(c, w, h, time);
         e.drawn = true; continue;
       }
       if (e.drawn && !enabled) continue;
@@ -261,19 +271,20 @@ export function mountIllustrations(root) {
         // Paint the full illustration once; afterwards only the waving forearm's area changes.
         if (!e.drawn) c.drawImage(img, 0, 0);
         c.save(); c.beginPath(); c.rect(280, 530, 190, 215); c.clip();
-        c.drawImage(img, 0, 0);
+        patch(c, img, 280, 530, 190, 215);
         if (enabled) {
-          c.drawImage(e.base, 0, 0);
+          patch(c, e.base, 280, 530, 190, 215);
           const angle = Math.sin(time * 2.8) * .13;
-          c.save(); c.translate(327, 697); c.rotate(angle); c.translate(-327, -697); c.drawImage(e.arm, 0, 0); c.restore();
+          // Only the forearm's own box is drawn (rotated), not the whole arm canvas.
+          c.save(); c.translate(327, 697); c.rotate(angle); c.translate(-327, -697); patch(c, e.arm, 300, 555, 140, 170); c.restore();
           // Original circular elbow cap covers the seam in both directions.
-          c.save(); c.beginPath(); c.arc(327, 697, 11, 0, Math.PI * 2); c.clip(); c.drawImage(img, 0, 0); c.restore();
+          c.save(); c.beginPath(); c.arc(327, 697, 11, 0, Math.PI * 2); c.clip(); patch(c, img, 314, 684, 26, 26); c.restore();
           canvas.dataset.armAngle = angle.toFixed(3);
         }
         c.restore();
         const blinking = canvas.dataset.blinkTest === 'on' || (enabled && homeBlinking(time));
         if (blinking || e.blinking) {
-          c.save(); c.beginPath(); c.rect(...HOME_FACE); c.clip(); c.drawImage(img, 0, 0);
+          c.save(); c.beginPath(); c.rect(...HOME_FACE); c.clip(); patch(c, img, ...HOME_FACE);
           if (blinking) paintClosedEyes(c);
           c.restore();
         }
@@ -281,7 +292,7 @@ export function mountIllustrations(root) {
         // The stars twinkle: redraw a small patch of sky around each, then its shine.
         if (enabled) {
           HOME_STARS.forEach(([x, y], i) => {
-            c.save(); c.beginPath(); c.rect(x - 16, y - 16, 32, 32); c.clip(); c.drawImage(img, 0, 0);
+            c.save(); c.beginPath(); c.rect(x - 16, y - 16, 32, 32); c.clip(); patch(c, img, x - 16, y - 16, 32, 32);
             paintStar(c, x, y, starShine(i, time), 9 + (i % 3) * 2);
             c.restore();
           });

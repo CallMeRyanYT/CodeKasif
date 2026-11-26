@@ -229,3 +229,17 @@ html[data-theme=dark] .puzzle-dragging-stack .puzzle-toolbox{background:#3a2226;
 .puzzle-mode .puzzle-toolbox .palette-block.loop{background:linear-gradient(#7c4ddb,#5b2bb5)!important;border-color:#a78bfa!important;border-bottom-color:#3b1a7a!important;color:#fff!important}
 .puzzle-mode .puzzle-toolbox .palette-block.loop:after{background:#5b2bb5!important}
 .puzzle-mode .puzzle-toolbox .palette-block.loop .icon,.puzzle-mode .puzzle-toolbox .palette-block.loop span{color:#fff!important}
+
+/* Landscape: the mission bar sits above the board, from the left edge to where
+   the Program panel starts; the Program panel reaches up beside it. Portrait and
+   small screens keep the bar in the top row. */
+.play-road{display:none}
+@media(min-width:761px) and (orientation:landscape){
+  .puzzle-mode .play-header>.mission-road{display:none}
+  .puzzle-mode .play-layout,.puzzle-mode.play-chapter-0 .play-layout{grid-template-rows:auto minmax(0,1fr)}
+  .play-road{display:block;grid-column:1/3;grid-row:1;min-width:0}
+  .puzzle-mode .play-stage{grid-row:2}
+  .puzzle-editor{grid-row:1/3}
+  .play-page.puzzle-mode{padding-top:10px}
+}
+@media(min-width:761px) and (orientation:landscape){.puzzle-mode .play-header>.play-tools{grid-column:3;justify-self:end}}
