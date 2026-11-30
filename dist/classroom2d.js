@@ -1,8 +1,5 @@
 import { MOVE_MS, TURN_MS, PICKUP_MS, PICKUP_EVENTS, LAUNCH_MS, PRESS_MS } from './robot-motion.js';
 
-const HEADING_ANGLE = { up: 0, right: 90, down: 180, left: 270 };
-// A bright chevron in front of KAŞİF (drawn pointing up, rotated to his heading).
-const HEADING_ARROW = '<span class="classroom-heading" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="heading-ring"/><path d="M50 -24 84 14 50 2 16 14Z" class="heading-chevron"/></svg></span>';
 
 /** Campaign boards show every terrain cell; older small fixtures keep their framing. */
 export function classroomLayout(grid) {
@@ -242,14 +239,13 @@ export class Classroom2D {
     }
     this.robot = document.createElement('div');
     this.robot.className = 'classroom-robot';
-    // Worlds with Turn blocks show which way KAŞİF faces: an arrow that turns with
-    // him, and his picture: front (driving down), back (up), side (right, mirrored left).
+    // Worlds with Turn blocks show which way KAŞİF faces with his picture: front
+    // (driving down), back (up), side (right, mirrored left).
     const facing = Boolean(this.level.allowTurns && Array.isArray(this.level.blocks));
     const views = facing ? '<img class="reference-robot robot-view-side" src="/assets/level-one-robot-side.webp" alt=""><img class="reference-robot robot-view-back" src="/assets/level-one-robot-back.webp" alt="">' : '';
     const robotArt = usesReferenceArt(this.level) ? '<span class="reference-robot-art">' + views + '<img class="reference-robot" src="/assets/level-one-robot.webp" alt=""><svg class="reference-face" viewBox="0 0 1312 1199" aria-hidden="true"><path d="M465 407h150v100H465zm247 0h150v100H712z" fill="#0a0908"/><g class="reference-eyes"><path d="M490 484 Q536 391 583 484 M735 484 Q782 391 828 484" fill="none" stroke="#ffdf46" stroke-width="22" stroke-linecap="round"/></g></svg></span>' : robotIcon;
-    this.robot.innerHTML = `<span class="classroom-robot-body">${robotArt}</span><span class="dizzy-stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i></span><span class="classroom-win-spark spark-one">✦</span><span class="classroom-win-spark spark-two">✦</span>${facing ? HEADING_ARROW : ''}`;
+    this.robot.innerHTML = `<span class="classroom-robot-body">${robotArt}</span><span class="dizzy-stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i></span><span class="classroom-win-spark spark-one">✦</span><span class="classroom-win-spark spark-two">✦</span>`;
     this.robot.classList.toggle('has-heading', facing);
-    this.headingAngle = null;
     this.plane.append(this.robot);
   }
 
@@ -344,22 +340,15 @@ export class Classroom2D {
     } else { this.paintState(state); this.scheduleIdle(); }
   }
 
-  /** Turns the facing arrow the short way round (a turn about goes clockwise). */
+  /** Records KAŞİF's heading (his picture follows it) and plays the turn. */
   paintHeading(heading, animate = false) {
     if (!this.robot.classList.contains('has-heading')) return;
-    const target = HEADING_ANGLE[heading] ?? 90;
-    let angle = this.headingAngle ?? target;
-    const delta = ((target - angle) % 360 + 540) % 360 - 180;
-    angle += delta === -180 ? 180 : delta;
-    this.headingAngle = angle;
     // A turn (not the first paint) gives the picture a quick squash as it swaps.
     if (animate && !this.reducedMotion && this.robot.dataset.heading && this.robot.dataset.heading !== (heading || 'right')) {
       this.robot.classList.remove('is-turning'); void this.robot.offsetWidth; this.robot.classList.add('is-turning');
       clearTimeout(this.turnTimer); this.turnTimer = setTimeout(() => this.robot?.classList.remove('is-turning'), TURN_MS);
     }
     this.robot.dataset.heading = heading || 'right';
-    this.robot.style.setProperty('--robot-heading-turn', animate && !this.reducedMotion ? `${TURN_MS}ms` : '0ms');
-    this.robot.style.setProperty('--robot-heading', `${angle}deg`);
   }
 
   paintState(state) {

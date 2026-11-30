@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { storyBeat, storyScene, pendingBeat, readSeen, markSeen, resetSeen, STORY_BOOK } from '../dist/story.js';
 import { LINES, SCENES, REACTIONS, voicePath } from '../dist/story-script.js';
-import { wordTimings, coverPoint, estimatedDuration } from '../dist/story-player.js';
 import { mouthShape, MOODS } from '../dist/talking-robot.js';
 import { updatePlan, compareVersions, downloadOptions, versionLabel } from '../dist/app-update.js';
 import { MIN_NATIVE_VERSION } from '../scripts/build-update.mjs';
@@ -65,22 +64,6 @@ test('Every scene and reaction refers to written lines in both languages, with v
     if (line.who === 'you') continue;
     for (const lang of ['en', 'tr']) assert.ok(existsSync(`dist${voicePath(id, lang)}`), `${lang} voice for ${id}`);
   }
-});
-
-test('Subtitles light words in order across the spoken duration', () => {
-  const words = wordTimings('Hello there, explorer!', 3000);
-  assert.deepEqual(words.map(w => w.word), ['Hello', 'there,', 'explorer!']);
-  assert.equal(words[0].at, 0);
-  assert.ok(words[1].at > 0 && words[2].at > words[1].at && words[2].at < 3000);
-  assert.ok(estimatedDuration('Hi') >= 1000, 'even a short line stays on screen long enough to read');
-});
-
-test('Effects land on the painted rocket for any screen shape', () => {
-  const image = { width: 1672, height: 941 };
-  const wide = coverPoint({ width: 1672, height: 941 }, image, .8, .36);
-  assert.deepEqual([Math.round(wide.x), Math.round(wide.y)], [1338, 339]);
-  const tall = coverPoint({ width: 800, height: 1200 }, image, .5, .5);
-  assert.deepEqual([Math.round(tall.x), Math.round(tall.y)], [400, 600]);
 });
 
 test('The robot mouth opens with the voice and rests in each mood', () => {

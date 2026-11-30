@@ -45,8 +45,8 @@ export const MARS_MAZES = {
 
 const TIPS = {
   1: ['KAŞİF is already facing the crystal. How many Forward blocks will get him there?', 'KAŞİF zaten kristale bakıyor. Oraya kaç İlerle bloğu götürür?'],
-  2: ['Look where KAŞİF’s arrow points. Count the tiles to the crystal, then go forward!', 'KAŞİF’in okunun nereyi gösterdiğine bak. Kristale kadar kareleri say, sonra ilerle!'],
-  3: ['KAŞİF only goes the way his arrow points. Turn him to face the road, then go forward!', 'KAŞİF sadece okunun gösterdiği yöne gider. Onu yola çevir, sonra ilerle!'],
+  2: ['See which way KAŞİF is looking? Count the tiles to the crystal, then go forward!', 'KAŞİF’in nereye baktığını görüyor musun? Kristale kadar kareleri say, sonra ilerle!'],
+  3: ['KAŞİF only goes the way he is looking. Turn him to face the road, then go forward!', 'KAŞİF sadece baktığı yöne gider. Onu yola çevir, sonra ilerle!'],
   4: ['The road bends at the canyon. Go forward to the corner, then turn to follow the road.', 'Yol kanyonda kıvrılıyor. Köşeye kadar ilerle, sonra yolu takip etmek için dön.'],
   5: ['KAŞİF is facing you this time! Imagine you are standing in his place before you turn him.', 'KAŞİF bu sefer sana bakıyor! Onu döndürmeden önce kendini onun yerinde hayal et.'],
   6: ['Over the ridge! This road turns one way and then the other way.', 'Tepenin ötesine! Bu yol önce bir yöne, sonra öbür yöne dönüyor.'],

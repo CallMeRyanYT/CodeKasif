@@ -355,6 +355,10 @@ html[data-scenery-motion=off] .map-traveler img{animation:none}
 .mars-trail-edge{stroke:#8a3a1c99;stroke-width:34px}
 .mars-trail-road{stroke:#f6d3a1;stroke-width:26px}
 .mars-trail-tracks{stroke:#c9824f;stroke-width:3px;stroke-dasharray:2 9}
-/* The ice map's road runs lower (missions 18–77% down the picture), so on wide
-   screens it is centred: a little sky and a little cloud are trimmed, never the road. */
-@media(orientation:landscape){.adventure-map .map-layout-fitted .all-missions.chapter-map-0.ice-map{top:calc(var(--map-bar) + (100svh - var(--map-bar)) / 2);transform:translate(-50%,-50%);width:min(max(100vw,(100svh - var(--map-bar)) * 1.5),(100svh - var(--map-bar)) * 2.1)!important}}
+/* The ice map is shown whole on landscape screens (PC and tablets): fitted to the
+   height under the icon strip and centred, never cropped. Any space left at the
+   sides shows a soft, pre-blurred copy of the same map (no CSS blur: tablets). */
+@media(orientation:landscape){
+  .adventure-map .map-layout-fitted .all-missions.chapter-map-0.ice-map{top:calc(var(--map-bar) + (100svh - var(--map-bar)) / 2);transform:translate(-50%,-50%);width:min(100vw,(100svh - var(--map-bar)) * 1.5)!important}
+  .adventure-map:has(.all-missions.ice-map){background:#0b1f3a url('/assets/ice-map-blur.webp') center/cover no-repeat!important}
+}

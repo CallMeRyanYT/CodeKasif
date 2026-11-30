@@ -101,7 +101,7 @@ test('KAŞİF’s Mars tips guide without giving answers, and never mention Repe
       assert.doesNotMatch(tip, lang === 'en' ? /\b(left|right|up|down|[0-9]+)\b|Repeat|\+/i : /\b(sağa|sola|yukarı|aşağı|[0-9]+)\b|Tekrarla|\+/i, `mission ${id} ${lang}`);
     }
   }
-  assert.match(marsTip(3, 'en'), /arrow.*Turn/i);
+  assert.match(marsTip(3, 'en'), /looking.*Turn/i);
 });
 
 test('Mars has its own certificate and file name; its progress starts empty and separate', () => {
