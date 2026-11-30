@@ -44,9 +44,10 @@ export function routePreviewSvg(preview, centre, size) {
     const [px, py] = pts[i], angle = Math.atan2(y - py, x - px) * 180 / Math.PI;
     return `<path class="route-chevron" d="M-1.3-1.6 .9 0-1.3 1.6" transform="translate(${((x + px) / 2).toFixed(2)} ${((y + py) / 2).toFixed(2)}) rotate(${angle.toFixed(0)})"/>`;
   }).join('');
-  // Turn badges sit in the tile's top corner, side by side when he turns twice.
+  // Turn badges sit in the tile's bottom corner (KAŞİF's face stays visible),
+  // side by side when he turns twice.
   const turns = preview.turns.map(turn => {
-    const [x, y] = centre(turn.row, turn.col), bx = x + size * .3 - turn.index * size * .52, by = y - size * .3;
+    const [x, y] = centre(turn.row, turn.col), bx = x + size * .32 - turn.index * size * .52, by = y + size * .3;
     return `<g class="route-turn ${turn.type}" transform="translate(${bx.toFixed(2)} ${by.toFixed(2)})"><circle r="${(size * .25).toFixed(2)}"/><path d="${TURN_ICON[turn.type]}" transform="scale(${(size * .3 / 24).toFixed(4)}) translate(-12 -12)"/></g>`;
   }).join('');
   let end = '';

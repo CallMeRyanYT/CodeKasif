@@ -173,3 +173,11 @@ html .classroom-ice-board :is(.prop-pine,.prop-iceblock){left:10%;top:6%;width:8
 html .classroom-ice-board :is(.prop-pine,.prop-iceblock) svg{width:100%;height:100%}
 html .classroom-ice-board :is(.classroom-terrain-prop,.reference-prop){filter:none!important}
 html .classroom-ice-board.classroom-full-grid .classroom-route:not(.classroom-start):not(.classroom-goal){background:linear-gradient(145deg,#ffffff,#eef8fe 60%,#d6ebf7);border-color:#8fbcd9;box-shadow:inset 0 0 0 2px #ffffffaa,inset 2px 2px 3px #fff,0 2px 2px #1d4c7a55}
+/* Turning worlds: KAŞİF's picture follows his heading, like Code.org's bird. */
+.classroom-reference-board .classroom-robot.has-heading :is(.robot-view-side,.robot-view-back){position:absolute;inset:0;display:none}
+.classroom-reference-board .classroom-robot.has-heading[data-heading=up] .robot-view-back,
+.classroom-reference-board .classroom-robot.has-heading:is([data-heading=right],[data-heading=left]) .robot-view-side{display:block}
+.classroom-reference-board .classroom-robot.has-heading:is([data-heading=up],[data-heading=right],[data-heading=left]) :is(.reference-robot:not(.robot-view-side):not(.robot-view-back),.reference-face){visibility:hidden}
+.classroom-reference-board .classroom-robot.has-heading[data-heading=left] .robot-view-side{transform:scaleX(-1)}
+.classroom-robot.is-turning .reference-robot-art{animation:robot-turn .4s ease-in-out!important}
+@keyframes robot-turn{0%{transform:scaleX(.55)}60%{transform:scaleX(1.06)}100%{transform:scaleX(1)}}
