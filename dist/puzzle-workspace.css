@@ -267,3 +267,19 @@ html[data-theme=dark] .puzzle-dragging-stack .puzzle-toolbox{background:#3a2226;
 .quiz-submit{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border:0;border-bottom:4px solid #c25e00;border-radius:14px;background:linear-gradient(#ffb12b,#ff8a1f);color:#3a1d00;font:900 17px/1 Outfit,system-ui,sans-serif;cursor:pointer}
 .quiz-submit:disabled{opacity:.45;cursor:default}
 .quiz-submit .icon{width:18px;height:18px}
+
+/* An empty Repeat: the C's arm, a dashed slot for the first block, and a shorter bottom bar. */
+.puzzle-card.loop-end.is-empty:before{height:auto;bottom:22px}
+.puzzle-card.loop-end.is-empty>.loop-end-arrow{top:34px}
+.puzzle-card.loop-end.is-empty .loop-done{display:none}
+.puzzle-card .loop-slot{position:absolute;left:22px;right:4px;top:3px;height:27px;display:flex;align-items:center;padding-left:10px;border:2px dashed #c4b5fd;border-radius:8px;background:#7c4ddb33;color:#e9e2ff;font:800 12px/1 Outfit,system-ui,sans-serif;white-space:nowrap;overflow:hidden;pointer-events:none}
+/* Blocks not joined to Start are see-through: they will not run. */
+.puzzle-stack.puzzle-detached{opacity:.5}
+.puzzle-stack.puzzle-detached:focus-within{opacity:.75}
+/* ✕: a small square inside the block's right end, always visible (tablets have no hover). */
+.play-page .puzzle-card.program-item>.block-delete,.puzzle-card>.block-delete{left:auto;right:8px;top:16px;width:26px;height:26px;margin:0;border:1.5px solid #ffffffa6;border-radius:7px;background:#00000026;color:#fff;font:700 18px/1 Outfit,system-ui,sans-serif;display:grid;place-items:center;opacity:1}
+.play-page .puzzle-card>.block-delete:hover,.play-page .puzzle-card>.block-delete:focus-visible{background:#e8473a;border-color:#fff}
+.puzzle-card>.block-delete:disabled{opacity:.35}
+/* The Repeat's ✕ sits in its bottom bar, beside the loop arrow. */
+.play-page .puzzle-card.loop-end>.block-delete,.puzzle-card.loop-end>.block-delete{right:44px;top:18px;width:22px;height:22px;font-size:16px;z-index:7}
+.play-page .puzzle-card.loop-end.is-empty>.block-delete,.puzzle-card.loop-end.is-empty>.block-delete{top:35px}

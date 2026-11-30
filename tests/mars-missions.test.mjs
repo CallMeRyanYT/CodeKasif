@@ -43,7 +43,7 @@ test('Every Mars mission is won with full stars by its own answer', () => {
 });
 
 test('Forward goes the way KAŞİF faces; turning does not move him', () => {
-  const level = mars(1);
+  const level = mars(3);
   assert.equal(level.heading, 'right');
   // Facing the wrong way, Forward bumps into the rocks.
   assert.equal(simulate(level, [{ type: 'forward' }]).error, 'wall');
@@ -54,22 +54,25 @@ test('Forward goes the way KAŞİF faces; turning does not move him', () => {
   assert.deepEqual(turnsBetween('down', 'left'), ['turnRight'], 'facing you, his right is your left');
 });
 
-test('Mission 1 is the turning tutorial: both turns are needed', () => {
-  const types = mars(1).solution.map(block => block.type);
+test('Missions 1–2 go straight ahead (Code.org’s first puzzles); mission 3 introduces both turns', () => {
+  assert.deepEqual(mars(1).solution.map(block => block.type), ['forward', 'forward'], 'crystal two tiles ahead');
+  assert.equal(mars(2).heading, 'down');
+  assert.deepEqual(mars(2).solution.map(block => block.type), ['forward', 'forward', 'forward'], 'crystal three tiles below');
+  const types = mars(3).solution.map(block => block.type);
   assert.ok(types.includes('turnLeft') && types.includes('turnRight') && types.includes('forward'));
   assert.equal(types[0], 'turnLeft', 'KAŞİF starts facing away from the road');
 });
 
 test('The missions follow Code.org’s maze ideas and get harder', () => {
   const steps = id => mars(id).solution.length;
-  assert.ok(steps(14) > steps(1) * 2.5, 'the spiral is long');
-  assert.equal(mars(3).heading, 'down', 'mission 3 starts facing the child');
-  assert.deepEqual(mars(5).solution.slice(0, 2).map(block => block.type), ['turnRight', 'turnRight'], 'mission 5 turns all the way round');
+  assert.ok(steps(14) > steps(3) * 2.5, 'the spiral is long');
+  assert.equal(mars(5).heading, 'down', 'mission 5 starts facing the child');
+  assert.deepEqual(mars(7).solution.slice(0, 2).map(block => block.type), ['turnRight', 'turnRight'], 'mission 7 turns all the way round');
   // Dead ends: one Forward too many ends on a tile that leads nowhere.
-  const tooFar = simulate(mars(7), Array(6).fill({ type: 'forward' }));
+  const tooFar = simulate(mars(9), Array(6).fill({ type: 'forward' }));
   assert.equal(tooFar.won, false);
   assert.equal(tooFar.error, null);
-  assert.equal(simulate(mars(7), Array(7).fill({ type: 'forward' })).error, 'wall');
+  assert.equal(simulate(mars(9), Array(7).fill({ type: 'forward' })).error, 'wall');
 });
 
 test('Mission 15 is a quiz: four block sets, and only one reaches the crystal', () => {
@@ -98,7 +101,7 @@ test('KAŞİF’s Mars tips guide without giving answers, and never mention Repe
       assert.doesNotMatch(tip, lang === 'en' ? /\b(left|right|up|down|[0-9]+)\b|Repeat|\+/i : /\b(sağa|sola|yukarı|aşağı|[0-9]+)\b|Tekrarla|\+/i, `mission ${id} ${lang}`);
     }
   }
-  assert.match(marsTip(1, 'en'), /arrow.*Turn/i);
+  assert.match(marsTip(3, 'en'), /arrow.*Turn/i);
 });
 
 test('Mars has its own certificate and file name; its progress starts empty and separate', () => {

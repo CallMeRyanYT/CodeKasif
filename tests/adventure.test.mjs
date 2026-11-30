@@ -84,7 +84,7 @@ test('Mars uses the wide Mars map with a rover trail and its own names, and no w
   assert.match(mars,/map-layout map-layout-fitted/);
   assert.match(mars,/class="mars-trail"/);
   assert.match(mars,/mission-node [^"]*node-finale"[^>]*data-level="14"/);
-  assert.match(mars,/Mission 1: First Turn/);
+  assert.match(mars,/Mission 1: First Steps/);
   assert.match(mars,/class="map-traveler"/);
   assert.equal(MARS_ROUTE.length, 15);
   MARS_ROUTE.forEach(([x, y]) => assert.ok(x > 10 && x < 95 && y > 12 && y < 72, 'on the desert, inside the picture'));

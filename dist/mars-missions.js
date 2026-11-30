@@ -1,9 +1,10 @@
 // World 2 (MUCİT / Inventor): fifteen Mars missions on the 8×8 board. Like
 // Code.org Course 2's "Maze: Sequence", KAŞİF has a facing direction and the
 // only blocks are Forward, Turn left and Turn right; there is no Repeat (that is
-// world 3's lesson). Mission 1 is a tutorial that teaches turning; missions
-// 2–14 follow the lesson's maze ideas: corners, turning while facing you,
-// turning round, U-turns, staircases, snake roads, dead ends and a spiral.
+// world 3's lesson). Missions 1–2 only go forward (Code.org's first puzzles),
+// mission 3 is a tutorial that teaches turning; 4–14 follow the lesson's maze
+// ideas: corners, turning while facing you, turning round, U-turns, staircases,
+// dead ends and a spiral.
 // Mission 15 is a quiz like Code.org's "multiple choice": which block set is right?
 //
 // A route is read from the start: R3 = three tiles right (U up, D down, L left).
@@ -19,19 +20,21 @@ const F = { type: 'forward' }, TL = { type: 'turnLeft' }, TR = { type: 'turnRigh
 const blocks = text => text.split(' ').map(code => ({ F, L: TL, R: TR })[code]);
 
 export const MARS_MAZES = {
-  1: { start: [5, 2], heading: 'right', route: 'U2 R3', names: ['First Turn', 'İlk Dönüş'] },
-  2: { start: [6, 1], heading: 'right', route: 'R3 U3', names: ['Canyon Corner', 'Kanyon Köşesi'] },
+  // Code.org's first two maze puzzles: straight ahead, then straight down.
+  1: { start: [3, 2], heading: 'right', route: 'R2', names: ['First Steps', 'İlk Adımlar'] },
+  2: { start: [1, 3], heading: 'down', route: 'D3', names: ['Down the Canyon', 'Kanyondan Aşağı'] },
+  // Mission 3 introduces turning (a guided tutorial).
+  3: { start: [5, 2], heading: 'right', route: 'U2 R3', names: ['First Turn', 'İlk Dönüş'] },
+  4: { start: [6, 1], heading: 'right', route: 'R3 U3', names: ['Canyon Corner', 'Kanyon Köşesi'] },
   // KAŞİF faces the child: his right is the child's left.
-  3: { start: [1, 6], heading: 'down', route: 'D3 L3', names: ['Robot’s Right', 'Robotun Sağı'] },
-  4: { start: [6, 1], heading: 'right', route: 'R2 U2 R2', names: ['Over the Ridge', 'Tepenin Ötesi'] },
+  5: { start: [1, 6], heading: 'down', route: 'D3 L3', names: ['Robot’s Right', 'Robotun Sağı'] },
+  6: { start: [6, 1], heading: 'right', route: 'R2 U2 R2', names: ['Over the Ridge', 'Tepenin Ötesi'] },
   // He starts looking away from the road and has to turn all the way round.
-  5: { start: [4, 3], heading: 'left', route: 'R3 U2', names: ['About Turn', 'Geri Dönüş'] },
-  6: { start: [2, 1], heading: 'right', route: 'R3 D2 L3', names: ['U-Turn Valley', 'U Dönüşü Vadisi'] },
-  7: { start: [7, 3], heading: 'up', route: 'U5 R2', decoys: [[1, 3], [2, 2], [5, 4], [5, 5]], names: ['Wrong Turn?', 'Yanlış Dönüş?'] },
-  8: { start: [1, 1], heading: 'right', route: 'R1 D1 R1 D1 R1 D1 R1', names: ['Crater Stairs', 'Krater Merdiveni'] },
-  9: { start: [1, 1], heading: 'right', route: 'R2 D2 L2 D2 R2', names: ['Snake Road', 'Yılan Yolu'] },
-  10: { start: [7, 0], heading: 'up', route: 'U2 R2 U2 R2 U1', names: ['Big Steps', 'Büyük Basamaklar'] },
-  11: { start: [2, 2], heading: 'right', route: 'R3 D3 L3 U1', names: ['Crater Rim', 'Krater Kenarı'] },
+  7: { start: [4, 3], heading: 'left', route: 'R3 U2', names: ['About Turn', 'Geri Dönüş'] },
+  8: { start: [2, 1], heading: 'right', route: 'R3 D2 L3', names: ['U-Turn Valley', 'U Dönüşü Vadisi'] },
+  9: { start: [7, 3], heading: 'up', route: 'U5 R2', decoys: [[1, 3], [2, 2], [5, 4], [5, 5]], names: ['Wrong Turn?', 'Yanlış Dönüş?'] },
+  10: { start: [1, 1], heading: 'right', route: 'R1 D1 R1 D1 R1 D1 R1', names: ['Crater Stairs', 'Krater Merdiveni'] },
+  11: { start: [7, 0], heading: 'up', route: 'U2 R2 U2 R2 U1', names: ['Big Steps', 'Büyük Basamaklar'] },
   12: { start: [7, 0], heading: 'right', route: 'R2 U3 R3 U2', decoys: [[7, 3], [3, 2], [2, 2], [4, 6], [1, 5]], names: ['Dead Ends', 'Çıkmaz Yollar'] },
   13: { start: [7, 1], heading: 'up', route: 'U2 R3 D2 R2 U4', names: ['Zigzag Ridge', 'Zikzak Sırt'] },
   14: { start: [1, 1], heading: 'right', route: 'R5 D4 L5 U2 R2', names: ['Spiral Base', 'Sarmal Üs'] },
@@ -41,17 +44,17 @@ export const MARS_MAZES = {
 };
 
 const TIPS = {
-  1: ['KAŞİF only goes the way his arrow points. Turn him to face the road, then go forward!', 'KAŞİF sadece okunun gösterdiği yöne gider. Onu yola çevir, sonra ilerle!'],
-  2: ['The road bends at the canyon. Go forward to the corner, then turn to follow the road.', 'Yol kanyonda kıvrılıyor. Köşeye kadar ilerle, sonra yolu takip etmek için dön.'],
-  3: ['KAŞİF is facing you this time! Imagine you are standing in his place before you turn him.', 'KAŞİF bu sefer sana bakıyor! Onu döndürmeden önce kendini onun yerinde hayal et.'],
-  4: ['Over the ridge! This road turns one way and then the other way.', 'Tepenin ötesine! Bu yol önce bir yöne, sonra öbür yöne dönüyor.'],
-  5: ['Oh no, KAŞİF is looking the wrong way! How many turns does it take to face the other way?', 'Eyvah, KAŞİF ters yöne bakıyor! Arkasını dönmek için kaç kez dönmesi gerekir?'],
-  6: ['U-Turn Valley: the road turns twice the same way.', 'U Dönüşü Vadisi: yol iki kez aynı yöne dönüyor.'],
-  7: ['Careful, some roads lead nowhere. Find the one that really reaches the crystal.', 'Dikkat, bazı yollar bir yere çıkmıyor. Kristale gerçekten ulaşanı bul.'],
-  8: ['Crater stairs! Go a tile, turn, go a tile, turn… Watch which way each turn goes.', 'Krater merdiveni! Bir kare git, dön, bir kare git, dön… Her dönüşün hangi yöne olduğuna dikkat et.'],
-  9: ['Snake Road winds back and forth. Count each straight part carefully.', 'Yılan Yolu kıvrıla kıvrıla gidiyor. Her düz parçayı dikkatlice say.'],
-  10: ['Big steps this time! Each step is a few tiles forward and a turn.', 'Bu sefer büyük basamaklar! Her basamak birkaç kare ilerleme ve bir dönüş.'],
-  11: ['Walk around the crater rim. Every corner needs a turn, always the same way!', 'Krater kenarında dolaş. Her köşede dönmen gerek, hep aynı yöne!'],
+  1: ['KAŞİF is already facing the crystal. How many Forward blocks will get him there?', 'KAŞİF zaten kristale bakıyor. Oraya kaç İlerle bloğu götürür?'],
+  2: ['Look where KAŞİF’s arrow points. Count the tiles to the crystal, then go forward!', 'KAŞİF’in okunun nereyi gösterdiğine bak. Kristale kadar kareleri say, sonra ilerle!'],
+  3: ['KAŞİF only goes the way his arrow points. Turn him to face the road, then go forward!', 'KAŞİF sadece okunun gösterdiği yöne gider. Onu yola çevir, sonra ilerle!'],
+  4: ['The road bends at the canyon. Go forward to the corner, then turn to follow the road.', 'Yol kanyonda kıvrılıyor. Köşeye kadar ilerle, sonra yolu takip etmek için dön.'],
+  5: ['KAŞİF is facing you this time! Imagine you are standing in his place before you turn him.', 'KAŞİF bu sefer sana bakıyor! Onu döndürmeden önce kendini onun yerinde hayal et.'],
+  6: ['Over the ridge! This road turns one way and then the other way.', 'Tepenin ötesine! Bu yol önce bir yöne, sonra öbür yöne dönüyor.'],
+  7: ['Oh no, KAŞİF is looking the wrong way! How many turns does it take to face the other way?', 'Eyvah, KAŞİF ters yöne bakıyor! Arkasını dönmek için kaç kez dönmesi gerekir?'],
+  8: ['U-Turn Valley: the road turns twice the same way.', 'U Dönüşü Vadisi: yol iki kez aynı yöne dönüyor.'],
+  9: ['Careful, some roads lead nowhere. Find the one that really reaches the crystal.', 'Dikkat, bazı yollar bir yere çıkmıyor. Kristale gerçekten ulaşanı bul.'],
+  10: ['Crater stairs! Go a tile, turn, go a tile, turn… Watch which way each turn goes.', 'Krater merdiveni! Bir kare git, dön, bir kare git, dön… Her dönüşün hangi yöne olduğuna dikkat et.'],
+  11: ['Big steps this time! Each step is a few tiles forward and a turn.', 'Bu sefer büyük basamaklar! Her basamak birkaç kare ilerleme ve bir dönüş.'],
   12: ['Dead ends everywhere! Turn just where the road bends, not a tile too late.', 'Her yerde çıkmaz yollar! Yol kıvrıldığı yerde dön, bir kare bile geç kalma.'],
   13: ['Zigzag Ridge climbs over the top and comes back again. Imagine you are KAŞİF at every bend.', 'Zikzak Sırt tepeyi aşıp yine iniyor. Her kıvrımda kendini KAŞİF’in yerinde hayal et.'],
   14: ['The base is a spiral. The sides get shorter as you go in, so count every side!', 'Üs bir sarmal. İçeri girdikçe kenarlar kısalıyor, her kenarı say!'],

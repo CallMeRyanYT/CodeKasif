@@ -10,9 +10,16 @@ export function coachLayout(target, frame, { labelHeight = 46, gap = 14, placeme
   const ring = { left: target.left - 8, top: target.top - 8, width: target.width + 16, height: target.height + 16 };
   const hand = { left: cx - TIP.x + Math.min(18, target.width * .2), top: cy - TIP.y + Math.min(14, target.height * .2) };
   // The label goes above the target when there is room, otherwise below.
-  const above = placement === 'above' || (placement === 'auto' && target.top - frame.top > labelHeight + gap + 10);
+  const above = placement === 'above' || (placement !== 'below' && target.top - frame.top > labelHeight + gap + 10);
   const label = { centerX: Math.max(frame.left + 90, Math.min(frame.right - 90, cx)), top: above ? target.top - gap - labelHeight : target.bottom + gap + 46, above };
   return { ring, hand, label };
+}
+
+/** A label left of the target, vertically centred, when it fits in the frame. */
+export function sideLabel(target, frame, width, height, gap = 18) {
+  const left = target.left - gap - width;
+  if (!width || left < frame.left + 8) return null;
+  return { left, top: target.top + target.height / 2 - height / 2 };
 }
 
 export class Coach {
@@ -77,7 +84,12 @@ export class Coach {
     ringEl.style.borderRadius = getComputedStyle(target).borderRadius === '50%' || box.width === box.height ? '50%' : '22px';
     set(this.layer.querySelector('.coach-hand'), hand.left, hand.top);
     const labelEl = this.layer.querySelector('.coach-label');
-    labelEl.style.transform = `translate(calc(${Math.round(label.centerX - origin.x)}px - 50%),${Math.round(label.top - origin.y)}px)`;
-    labelEl.classList.toggle('is-below', !label.above);
+    // "side": beside the target (left of a palette block, over the board's edge),
+    // so it covers neither the block nor the program. Without room: above/below.
+    const side = this.placement === 'side' && sideLabel(box, frame, labelEl.offsetWidth, labelEl.offsetHeight);
+    if (side) labelEl.style.transform = `translate(${Math.round(side.left - origin.x)}px,${Math.round(side.top - origin.y)}px)`;
+    else labelEl.style.transform = `translate(calc(${Math.round(label.centerX - origin.x)}px - 50%),${Math.round(label.top - origin.y)}px)`;
+    labelEl.classList.toggle('is-below', !side && !label.above);
+    labelEl.classList.toggle('is-side', Boolean(side));
   }
 }
