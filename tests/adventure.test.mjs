@@ -73,7 +73,9 @@ test('The ice world uses the wide ice map: fifteen missions on its snow road, en
   assert.match(ice,/Mission 1: Repeat It!/);
   assert.match(ice,/class="map-traveler"/);
   assert.equal(ICE_ROUTE.length, 15);
-  ICE_ROUTE.forEach(([x, y]) => assert.ok(x > 10 && x < 92 && y > 10 && y < 75, 'on the ice, inside the picture'));
+  ICE_ROUTE.forEach(([x, y]) => assert.ok(x > 10 && x < 92 && y > 10 && y < 80, 'on the ice, inside the picture'));
+  // The finale sits at the orb station, top right.
+  assert.ok(ICE_ROUTE.at(-1)[0] > 75 && ICE_ROUTE.at(-1)[1] < 25);
   // Still: no falling snow, water or birds (they kept tablets redrawing the map).
   assert.doesNotMatch(ice,/class="snowfall"|data-illustration="water"|flying-bird/);
 });

@@ -22,9 +22,9 @@ export function trailPath(points) {
 const missionNames = (mission, chapter) => (chapter === 1 && MARS_MAZES[mission.id]?.names) || (chapter === 2 && ICE_MAZES[mission.id]?.names) || mission.names;
 
 // World 3's fifteen missions follow the painted snow road of the wide ice map
-// (ice-map.webp, 3:2): from the dome (bottom left) up past the dish, over the
-// bridges and the top dome, down the right side to the orb station.
-export const ICE_ROUTE = [[12,72],[19,63],[15,53],[17,44],[13,33],[18,23],[27,21],[36,19],[46,18],[57,14],[66,20],[76,23],[87,27],[86.5,50],[89,72]];
+// (ice-map.webp, 3:2): from the dome (bottom left) over the ice bridge, round the
+// lake terrace, back along the long road and up to the orb station (top right).
+export const ICE_ROUTE = [[17.7,77.1],[25.5,74],[32.6,70.3],[39.1,71.1],[59.4,76.2],[73.3,76.8],[84.7,70.3],[79,61.2],[74.1,54.9],[60.2,50.3],[48.1,45.6],[57.8,39.8],[66.5,34.6],[74.1,26.4],[83.7,18.2]];
 
 // HTML-safe text. (Without this, the browser's old URL-encoding escape() was used
 // by mistake and names showed up as "Wake%20Up%2C...".)
