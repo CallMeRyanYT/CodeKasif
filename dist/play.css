@@ -162,3 +162,5 @@ html[data-theme=light] .play-page.play-chapter-0 .scene-tag{background:#fff8eceb
 
 /* World 2 (Mars) game screen: the Mars painting, dimmed like the classroom. */
 .play-page.play-chapter-1{background:linear-gradient(#0a0510b8,#0a0510b8),url('/assets/mars-map.webp') center/cover fixed}
+/* World 3 (ice) game screen: the ice painting, dimmed like Mars. */
+.play-page.play-chapter-2{background:linear-gradient(#030c1cb8,#030c1cb8),url('/assets/ice-map.webp') center/cover fixed}

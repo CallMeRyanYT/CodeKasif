@@ -23,8 +23,8 @@ export const WORLDS = [
 // tested. KAŞİF uses direct compass commands; older paths add turning blocks.
 export const CHAPTERS = [
   { id: 1, names: ['Level 1 – EXPLORER', 'Seviye 1 – KAŞİF'], age: ['Ages 4–7', '4–7 yaş'], scope: ['1–30', '1–30'], learning: ['Directions, sequencing, algorithms', 'Yön, sıralama, algoritma'] },
-  { id: 2, names: ['Level 2 – INVENTOR', 'Seviye 2 – MUCİT'], age: ['Ages 7–10', '7–10 yaş'], scope: ['1–30', '1–30'], learning: ['Loops, repetition, optimization', 'Döngüler, tekrarlar, optimizasyon'], tools: ['Older path: Forward + Turn blocks', 'Büyük yaş yolu: İleri + Dönüş blokları'] },
-  { id: 3, names: ['Level 3 – CODE MASTER', 'Seviye 3 – KOD USTASI'], age: ['Ages 10–12+', '10–12+ yaş'], scope: ['1–30', '1–30'], learning: ['Conditions, sensors, functions', 'Koşullar, sensörler, fonksiyonlar'], tools: ['Older path: Forward + Turn blocks', 'Büyük yaş yolu: İleri + Dönüş blokları'] }
+  { id: 2, names: ['Level 2 – INVENTOR', 'Seviye 2 – MUCİT'], age: ['Ages 7–10', '7–10 yaş'], scope: ['1–30', '1–30'], learning: ['Turning, sequencing, debugging', 'Dönüşler, sıralama, hata ayıklama'], tools: ['Older path: Forward + Turn blocks', 'Büyük yaş yolu: İleri + Dönüş blokları'] },
+  { id: 3, names: ['Level 3 – CODE MASTER', 'Seviye 3 – KOD USTASI'], age: ['Ages 10–12+', '10–12+ yaş'], scope: ['1–30', '1–30'], learning: ['Loops, repetition, patterns', 'Döngüler, tekrarlar, desenler'], tools: ['Older path: Forward + Turn blocks', 'Büyük yaş yolu: İleri + Dönüş blokları'] }
 ];
 
 // Convert authored routes to direct compass commands used by the player.

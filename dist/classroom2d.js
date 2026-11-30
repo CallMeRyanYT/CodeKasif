@@ -1,4 +1,8 @@
-import { MOVE_MS, PICKUP_MS, PICKUP_EVENTS, LAUNCH_MS, PRESS_MS } from './robot-motion.js';
+import { MOVE_MS, TURN_MS, PICKUP_MS, PICKUP_EVENTS, LAUNCH_MS, PRESS_MS } from './robot-motion.js';
+
+const HEADING_ANGLE = { up: 0, right: 90, down: 180, left: 270 };
+// A bright chevron in front of KAŞİF (drawn pointing up, rotated to his heading).
+const HEADING_ARROW = '<span class="classroom-heading" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="heading-ring"/><path d="M50 -24 84 14 50 2 16 14Z" class="heading-chevron"/></svg></span>';
 
 /** Campaign boards show every terrain cell; older small fixtures keep their framing. */
 export function classroomLayout(grid) {
@@ -68,6 +72,9 @@ const crystalIcon = `<svg class="classroom-crystal-art" viewBox="0 0 100 100" fi
 const flowerIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="var(--classroom-petal,#fffef0)"><circle cx="12" cy="6" r="4"/><circle cx="18" cy="10" r="4"/><circle cx="15" cy="17" r="4"/><circle cx="7" cy="16" r="4"/><circle cx="6" cy="9" r="4"/></g><circle cx="12" cy="12" r="4" fill="#FFD44C"/><circle cx="11" cy="11" r="1.3" fill="#FFF3A6"/></svg>`;
 
 const terrainProps = {
+  // Ice world: a snowy pine and a block of glacier ice.
+  pine: '<ellipse cx="50" cy="88" rx="26" ry="6" fill="#0B2A4A" opacity=".25"/><rect x="45" y="72" width="10" height="16" rx="3" fill="#6B4A2E"/><path d="M50 8 76 46H63l18 26H19l18-26H24Z" fill="#2E7D5B"/><path d="M50 8 63 27 56 25 50 33 44 25 37 27Z" fill="#F4FBFF"/><path d="M29 46h14l7 6 7-6h14l-6 8H35Z" fill="#F4FBFF"/><path d="M24 72h52l-5 6H29Z" fill="#E3F4FF"/>',
+  iceblock: '<ellipse cx="50" cy="86" rx="34" ry="7" fill="#0B2A4A" opacity=".22"/><path d="M18 34 50 20 82 34V70L50 86 18 70Z" fill="#9FDcF5"/><path d="M18 34 50 48 82 34 50 20Z" fill="#E6F8FF"/><path d="M50 48V86L82 70V34Z" fill="#6FB9E0"/><path d="M27 42 40 48M30 56 38 60M60 56 72 50" stroke="#F4FBFF" stroke-width="4" stroke-linecap="round" opacity=".8"/>',
   tree: '<ellipse cx="50" cy="92" rx="27" ry="5" fill="#208A57" opacity=".17"/><path d="M44 66h12v25H44Z" fill="#C78B48" stroke="#A26B36" stroke-width="2"/><path d="M48 77v11" stroke="#F3BC73" stroke-width="2.5" stroke-linecap="round"/><g class="classroom-tree-crown"><path d="M50 38C40 50 31 62 20 73q-5 5 2 7 28 10 56 0 7-2 2-7C69 62 60 50 50 38Z" fill="#29AF5D" stroke="#208C49" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 21C42 31 33 42 24 52q-5 5 3 8 23 8 46 0 8-3 3-8C67 42 58 31 50 21Z" fill="#4BCB62" stroke="#208C49" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 7C44 18 38 26 32 34q-4 5 3 7 15 6 30 0 7-2 3-7C62 26 56 18 50 7Z" fill="#7CE16D" stroke="#289D51" stroke-width="2.5" stroke-linejoin="round"/><path d="M47 18 39 31m3 13-9 10m4 12-8 8" stroke="#BAF69A" stroke-width="4" stroke-linecap="round"/><path d="m57 32 5 4m-1 18 6 3m-3 16 7 3" stroke="#E1FFBA" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="61" cy="56" rx="3" ry="4" fill="#D5A45A"/><path d="m60 54 2 2m-2 0 2 2" stroke="#A27139" stroke-width="1.3" stroke-linecap="round"/></g><path d="m25 91 3-7 3 7m36 1 3-7 3 7" stroke="#70CA55" stroke-width="2.5" stroke-linecap="round"/>',
   rock: '<ellipse cx="51" cy="81" rx="31" ry="5" fill="#3E967E" opacity=".14"/><path d="m17 65 9-32 27-15 27 20 7 31-25 14-27-3Z" fill="#A7C8CD" stroke="#789FA8" stroke-width="3" stroke-linejoin="round"/><path d="m26 33 27-15-1 37Z" fill="#D8EBEA"/><path d="m52 55 28-17 7 31-25 14Z" fill="#94B7C1"/><path d="m26 33 26 22 28-17M52 55l10 28" stroke="#E9F7F2" stroke-width="2.5" stroke-linejoin="round"/><path d="m35 32 12-7" stroke="#F5FFFB" stroke-width="3" stroke-linecap="round"/>',
   bush: '<ellipse cx="50" cy="80" rx="29" ry="5" fill="#208A57" opacity=".16"/><g class="classroom-bush-leaves"><circle cx="34" cy="54" r="19" fill="#4AC35D"/><circle cx="61" cy="58" r="23" fill="#2BA952"/><circle cx="50" cy="38" r="24" fill="#79DD63"/><path d="M27 65q23 12 46 0" stroke="#248C48" stroke-width="3" stroke-linecap="round"/><path d="m32 48 5-5m23-17 4 5m4 23 3-3" stroke="#C0F69A" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="41" cy="30" rx="6" ry="4" transform="rotate(-35 41 30)" fill="#C4F798"/><circle cx="56" cy="55" r="3.5" fill="#FF8C97"/><circle cx="65" cy="60" r="3" fill="#FFB4BD"/><circle cx="58" cy="54" r="1" fill="#FFF0DF"/><circle cx="64" cy="59" r=".8" fill="#FFF0DF"/></g>',
@@ -90,9 +97,12 @@ const worldTerrain = {
   6: ['rock', 'dish', 'console', 'crate']
 };
 
-/** Explorer and Mars missions use mission one's painted toy-board style. */
-export const usesReferenceArt = level => level?.curriculum === 0 || level?.curriculum === 1;
+/** Explorer, Mars and ice missions use mission one's painted toy-board style. */
+export const usesReferenceArt = level => [0, 1, 2].includes(level?.curriculum);
 export const isMarsBoard = level => level?.theme === 'mars';
+export const isIceBoard = level => level?.theme === 'ice';
+// Ice: snowy pines and glacier blocks (drawn), grey rocks and crates (painted).
+const ICE_PROPS = ['pine', 'iceblock', 'rock', 'pine', 'crate', 'iceblock', 'pine'];
 // Mars: red rocks and supply crates (painted), craters, dishes and solar panels (drawn).
 const MARS_PROPS = ['rock', 'crater', 'crate', 'dish', 'rock', 'solar', 'crater'];
 // Painted props exist for tree, bush, rock and crate; other world props map onto them.
@@ -195,7 +205,7 @@ export class Classroom2D {
   buildBoard() {
     this.root?.remove();
     this.root = document.createElement('div');
-    this.root.className = `classroom-board${this.layout.fullGrid ? ' classroom-full-grid' : ''}${usesReferenceArt(this.level) ? ' classroom-reference-board' : ''}${isMarsBoard(this.level) ? ' classroom-mars-board' : ''}`;
+    this.root.className = `classroom-board${this.layout.fullGrid ? ' classroom-full-grid' : ''}${usesReferenceArt(this.level) ? ' classroom-reference-board' : ''}${isIceBoard(this.level) ? ' classroom-ice-board' : ''}${isMarsBoard(this.level) ? ' classroom-mars-board' : ''}`;
     this.root.dataset.world = String(this.level.world || 1);
     this.root.dataset.motion = this.reducedMotion ? 'off' : 'on';
     this.root.setAttribute('aria-hidden', 'true');
@@ -213,8 +223,9 @@ export class Classroom2D {
       const originalTerrain = classroomTerrain(this.level.world || 1, cell);
       // Like the Code.org mazes, every wall cell carries an obstacle, so only the path looks open.
       const filler = cell.blocked ? ['bush', 'rock', 'crate', 'tree'][(cell.row * 3 + cell.col * 5) % 4] : null;
-      const mars = isMarsBoard(this.level);
+      const mars = isMarsBoard(this.level), ice = isIceBoard(this.level);
       const terrain = mars ? (cell.blocked ? MARS_PROPS[(cell.row * 5 + cell.col * 3) % MARS_PROPS.length] : null)
+        : ice ? (cell.blocked ? ICE_PROPS[(cell.row * 5 + cell.col * 3) % ICE_PROPS.length] : null)
         : reference ? REFERENCE_PROP[originalTerrain] || originalTerrain || filler : originalTerrain;
       element.style.setProperty('--classroom-breeze-delay', `${-(cell.row * .37 + cell.col * .61).toFixed(2)}s`);
       const art = reference && ['tree', 'bush', 'rock', 'crate'].includes(terrain) && !(mars && terrain === 'tree') ? `<img class="reference-prop" src="${mars && terrain === 'rock' ? '/assets/mars-rock.webp' : `/assets/level-one-${terrain}.webp`}" alt="">` : terrainIcon(terrain);
@@ -232,7 +243,11 @@ export class Classroom2D {
     this.robot = document.createElement('div');
     this.robot.className = 'classroom-robot';
     const robotArt = usesReferenceArt(this.level) ? '<span class="reference-robot-art"><img class="reference-robot" src="/assets/level-one-robot.webp" alt=""><svg class="reference-face" viewBox="0 0 1312 1199" aria-hidden="true"><path d="M465 407h150v100H465zm247 0h150v100H712z" fill="#0a0908"/><g class="reference-eyes"><path d="M490 484 Q536 391 583 484 M735 484 Q782 391 828 484" fill="none" stroke="#ffdf46" stroke-width="22" stroke-linecap="round"/></g></svg></span>' : robotIcon;
-    this.robot.innerHTML = `<span class="classroom-robot-body">${robotArt}</span><span class="dizzy-stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i></span><span class="classroom-win-spark spark-one">✦</span><span class="classroom-win-spark spark-two">✦</span>`;
+    // Worlds with Turn blocks show which way KAŞİF faces: an arrow that turns with him.
+    const facing = Boolean(this.level.allowTurns && Array.isArray(this.level.blocks));
+    this.robot.innerHTML = `<span class="classroom-robot-body">${robotArt}</span><span class="dizzy-stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i></span><span class="classroom-win-spark spark-one">✦</span><span class="classroom-win-spark spark-two">✦</span>${facing ? HEADING_ARROW : ''}`;
+    this.robot.classList.toggle('has-heading', facing);
+    this.headingAngle = null;
     this.plane.append(this.robot);
   }
 
@@ -297,6 +312,7 @@ export class Classroom2D {
     const position = classroomPosition(this.layout, state);
     this.robot.style.left = `${position.x}%`;
     this.robot.style.top = `${position.y}%`;
+    this.paintHeading(state.heading, animate);
     this.root.dataset.row = String(state.row);
     this.root.dataset.col = String(state.col);
     this.root.dataset.motion = this.reducedMotion ? 'off' : 'on';
@@ -324,6 +340,19 @@ export class Classroom2D {
         this.scheduleIdle();
       }, duration);
     } else { this.paintState(state); this.scheduleIdle(); }
+  }
+
+  /** Turns the facing arrow the short way round (a turn about goes clockwise). */
+  paintHeading(heading, animate = false) {
+    if (!this.robot.classList.contains('has-heading')) return;
+    const target = HEADING_ANGLE[heading] ?? 90;
+    let angle = this.headingAngle ?? target;
+    const delta = ((target - angle) % 360 + 540) % 360 - 180;
+    angle += delta === -180 ? 180 : delta;
+    this.headingAngle = angle;
+    this.robot.dataset.heading = heading || 'right';
+    this.robot.style.setProperty('--robot-heading-turn', animate && !this.reducedMotion ? `${TURN_MS}ms` : '0ms');
+    this.robot.style.setProperty('--robot-heading', `${angle}deg`);
   }
 
   paintState(state) {

@@ -5,7 +5,7 @@ import { createPuzzleWorkspace, movePuzzleStack, removePuzzleBlock, puzzleBlockC
 import { expandProgram, simulate, LEVELS } from '../dist/engine.js';
 import { chapterMission } from '../dist/opening-missions.js';
 
-const R = { type: 'right' }, D = { type: 'down' };
+const R = { type: 'right' }, D = { type: 'down' }, F = { type: 'forward' };
 const loop = (count, ...body) => [{ type: LOOP, count }, ...body, { type: LOOP_END }];
 
 test('A Repeat is a C of two cards that becomes the engine’s repeat, with keys back to the cards', () => {
@@ -26,12 +26,12 @@ test('Unfinished Repeats are refused before running', () => {
   assert.throws(() => loopProgram([{ type: LOOP, count: 2 }, ...loop(2, R), { type: LOOP_END }]), /loop-nested/);
 });
 
-test('A Mars mission runs a Repeat exactly like the same moves written out', () => {
-  const level = chapterMission(LEVELS[1], 1); // mission 2: five tiles of road
-  const { program } = loopProgram(loop(5, R));
+test('An ice mission runs a Repeat exactly like the same moves written out', () => {
+  const level = chapterMission(LEVELS[0], 2); // world 3, mission 1: five tiles of road
+  const { program } = loopProgram(loop(5, F));
   assert.equal(expandProgram(level, program).length, 5);
   assert.equal(simulate(level, program).won, true);
-  assert.equal(simulate(level, loopProgram(loop(4, R)).program).won, false, 'one short of the crystal');
+  assert.equal(simulate(level, loopProgram(loop(4, F)).program).won, false, 'one short of the crystal');
 });
 
 test('Dragging inside a Repeat stops at the bottom of its C; dragging the Repeat takes its whole C', () => {

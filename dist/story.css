@@ -314,3 +314,15 @@ dialog.game-dialog.name-dialog{width:min(460px,calc(100vw - 32px))}
 .certificate-world-1 .certificate-foot small{color:#ffb27acc}
 .certificate-world-1 .certificate-seal{background:radial-gradient(circle at 35% 30%,#ffd9b0,#e07a3f 60%,#8e3a18)}
 .certificate-pdf{display:inline-flex;align-items:center;gap:8px}.certificate-pdf-icon{width:20px;height:20px}
+
+/* World 3 (ice): blue and silver. */
+.certificate-world-2{background:linear-gradient(135deg,#d9f2ff,#5fa8d6 30%,#f4fbff 50%,#3a78a8 75%,#a8dcf5)}
+.certificate-world-2 .certificate-frame{background:radial-gradient(circle at 50% 0%,#1f4f86,#0c2a52 55%,#06172f);border-color:#9fe3ff;outline-color:#9fe3ff66;color:#e8f8ff}
+.certificate-world-2 .certificate-eyebrow{color:#9fe3ff}
+.certificate-world-2 .certificate-title{background:linear-gradient(#ffffff,#9fe3ff 55%,#4fa3d9);-webkit-background-clip:text;background-clip:text}
+.certificate-world-2 .certificate-name input{border-bottom-color:#9fe3ff}
+.certificate-world-2 .certificate-name input::placeholder{color:#9fe3ff99}
+.certificate-world-2 .certificate-stats span{border-color:#9fe3ff66}
+.certificate-world-2 .certificate-foot>div{border-top-color:#9fe3ff99}
+.certificate-world-2 .certificate-foot small{color:#9fe3ffcc}
+.certificate-world-2 .certificate-seal{background:radial-gradient(circle at 35% 30%,#ffffff,#7cc8f0 60%,#2f6fa3)}

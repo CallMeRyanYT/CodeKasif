@@ -32,7 +32,7 @@ test('KAŞİF never says the answer: no direction blocks, no directions, no coun
 });
 
 test('Older chapters keep robot-relative directions and their first crystal needs explicit collection', () => {
-  for (const chapter of [2]) {
+  for (const chapter of [3]) { // the legacy relative path
     assert.match(missionTip(mission(1, chapter), chapter, 'en'), /one Forward block/);
     assert.match(missionTip(mission(1, chapter), chapter, 'tr'), /Bir İleri bloğu/);
     assert.match(missionTip(mission(2, chapter), chapter, 'en'), /one Forward block.*use \+ to choose 2 moves/);
@@ -44,7 +44,7 @@ test('Older chapters keep robot-relative directions and their first crystal need
 });
 
 test('Every crystal pickup goal explains the Collect action, without inventing it for arrival-only goals', () => {
-  for (const chapter of [0, 2]) { // Mars tips: mars-missions.test.mjs
+  for (const chapter of [0, 3]) { // Mars and ice tips: mars-missions / ice-missions tests
     for (const base of LEVELS) {
       const level = chapterMission(base, chapter);
       const hasCrystal = level.grid.some(row => row.includes('C'));

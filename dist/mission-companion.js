@@ -188,6 +188,7 @@ const openingTips = {
 
 import { talkingRobotMarkup } from './talking-robot.js';
 import { marsTip } from './mars-missions.js';
+import { iceTip } from './ice-missions.js';
 
 const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 
@@ -195,6 +196,7 @@ const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({ '&
 // Only the first four Explorer puzzles reveal their short teaching sequence.
 export function missionTip(mission, chapterIndex, lang = 'en') {
   if (chapterIndex === 1 && marsTip(mission.id, lang)) return marsTip(mission.id, lang);
+  if (chapterIndex === 2 && iceTip(mission.id, lang)) return iceTip(mission.id, lang);
   const pair = (chapterIndex === 0 ? openingTips[mission.id] : null) || tips[mission.id];
   const languageIndex = lang === 'tr' ? 1 : 0;
   return pair?.[languageIndex] || mission.objective?.[languageIndex] || (languageIndex === 1

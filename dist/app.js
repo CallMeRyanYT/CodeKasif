@@ -66,13 +66,19 @@ let progress = normalizeProgress(read('kesfet-code-progress-v2', read('kesfet-co
 // World 2 (Mars) keeps its own stars, so the two worlds never mix.
 const MARS_PROGRESS_KEY = 'kesfet-code-progress-mars-v1';
 let marsProgress = normalizeProgress(read(MARS_PROGRESS_KEY, null));
-const progressOf = chapter => chapter === 1 ? marsProgress : progress;
+// World 3 (ice) too: a fresh save, since the old 3D chapter shared the Explorer's.
+const ICE_PROGRESS_KEY = 'kesfet-code-progress-ice-v1';
+let iceProgress = normalizeProgress(read(ICE_PROGRESS_KEY, null));
+const progressOf = chapter => chapter === 1 ? marsProgress : chapter === 2 ? iceProgress : progress;
 function saveProgressOf(chapter, value) {
   if (chapter === 1) { marsProgress = value; save(MARS_PROGRESS_KEY, value); }
+  else if (chapter === 2) { iceProgress = value; save(ICE_PROGRESS_KEY, value); }
   else { progress = value; save('kesfet-code-progress-v2', value); }
 }
 let view = 'menu', levelIndex = 0, selectedChapter = 0, activeChapter = 0, program = [], state = initialState(LEVELS[0]);
 let repeatCount = 1, activeIteration = 0;
+// A quiz mission (Mars 15): which of the block sets is right? The choice is run on the board.
+let quizFor = '', quizChoice = -1, quizMisses = [];
 // After a Repeat is added at the end, tapped blocks go inside it until the child taps ✓ on its bottom.
 let loopOpen = false;
 let puzzleWorkspace = createPuzzleWorkspace(), disposePuzzle = () => {};
@@ -101,7 +107,7 @@ function paintFootprints() {
   const board = app.querySelector('.classroom-board');
   board?.querySelectorAll('.footstep').forEach(mark => mark.remove());
   // Only where a new idea is introduced: the first mission.
-  if (!board || !firstMission() || running || state.won || !program.length) return;
+  if (!board || !(firstMission() || marsTurnMission()) || running || state.won || !program.length) return;
   let actions;
   try { actions = expandProgram(level(), loopProgram(program).program, 1); } catch { return; }
   const tileAt = (row, col) => board.querySelector(`.classroom-tile[data-cell="${row},${col}"]`);
@@ -112,7 +118,7 @@ function paintFootprints() {
     if (action.type !== lastType) { run += 1; lastType = action.type; }
     const colour = BLOCK_COLOURS[run % BLOCK_COLOURS.length];
     if (sim.error) {
-      const delta = STEP[action.type];
+      const delta = STEP[action.type] || STEP[before.heading];
       const bump = delta && tileAt(before.row + delta[0], before.col + delta[1]);
       if (bump) { const mark = document.createElement('span'); mark.className = 'footstep is-bump'; mark.textContent = '✖'; mark.style.animationDelay = `${(n + 1) * 70}ms`; bump.append(mark); }
       break;
@@ -122,7 +128,7 @@ function paintFootprints() {
     const tile = sim.won ? null : tileAt(sim.row, sim.col);
     if (tile) {
       const mark = document.createElement('span');
-      mark.className = 'footstep'; mark.dataset.dir = action.type;
+      mark.className = 'footstep'; mark.dataset.dir = STEP[action.type] ? action.type : sim.heading;
       mark.style.setProperty('--step-colour', colour); mark.style.animationDelay = `${++n * 70}ms`;
       mark.innerHTML = `<b>${n}</b>`;
       tile.append(mark);
@@ -130,10 +136,29 @@ function paintFootprints() {
     if (sim.won) break;
   }
 }
-// Mars mission 1 teaches + : once a block is placed, the hand points at + until
+// Mars mission 1 teaches turning: the hand points at the next block KAŞİF needs
+// (turn him to face the road, then Forward), then at Start. It is the one place
+// that shows the way, because it is the lesson.
+const marsTurnMission = () => view === 'game' && activeChapter === 1 && level().id === 1;
+const startTarget = () => app.querySelector('.puzzle-start .icon') ? '.puzzle-start .icon' : '.puzzle-start';
+function marsTurnLesson() {
+  if (!marsTurnMission() || running || state.won) return null;
+  const answer = level().solution;
+  if (program.some((block, index) => block.type !== answer[index]?.type)) return null;
+  const next = answer[program.length];
+  if (!next) return [startTarget(), text('Press Start!', 'Başla’ya bas!'), 'mars-turn-start'];
+  const first = !program.some(block => block.type === next.type);
+  const say = {
+    turnLeft: text('Turn KAŞİF to the road: tap Turn left', 'KAŞİF’i yola çevir: Sola dön’e dokun'),
+    turnRight: text('The road turns: tap Turn right', 'Yol dönüyor: Sağa dön’e dokun'),
+    forward: first ? text('Now tap Forward', 'Şimdi İlerle’ye dokun') : text('Forward again', 'Yine İlerle')
+  }[next.type];
+  return [`.palette-block.${next.type}`, say, `mars-turn-${program.length}`];
+}
+// World 3 mission 1 teaches Repeat and + : once a block is placed, the hand points at + until
 // it repeats enough, then at Start. (The tip never says which block to use.)
-function marsRepeatLesson() {
-  if (view !== 'game' || activeChapter !== 1 || level().id !== 2 || running || state.won) return null;
+function repeatLesson() {
+  if (view !== 'game' || activeChapter !== 2 || level().id !== 1 || running || state.won) return null;
   const loopAt = program.findIndex(block => block.type === LOOP);
   if (loopAt < 0) return program.length ? null : ['.palette-block.loop', text('Tap Repeat', 'Tekrarla’ya dokun'), 'mars-loop-add'];
   const end = matchingLoopEnd(program, loopAt), count = program[loopAt].count ?? LOOP_MIN;
@@ -158,7 +183,7 @@ function updateCoach() {
     return;
   }
   if (view !== 'menu') {
-    const lesson = marsRepeatLesson();
+    const lesson = repeatLesson() || marsTurnLesson();
     if (lesson) return coach.show(app.querySelector(lesson[0]), lesson[1], lesson[2]);
     coach.hide(); return;
   }
@@ -178,8 +203,8 @@ const react = kind => { if (view === 'game' && isBoardChapter(activeChapter)) co
 function speakMissionOpening() {
   if (view !== 'game' || !isBoardChapter(activeChapter)) return;
   const entries = [];
-  // Mars mission 2 introduces Repeat: KAŞİF tells about his new trick before the tip.
-  if (activeChapter === 1 && level().id === 2) entries.push(spoken('mars-hello'));
+  // World 3 introduces Repeat: KAŞİF tells about his new trick before the tip.
+  if (activeChapter === 2 && level().id === 1) entries.push(spoken('ice-hello'));
   if (pendingLine) {
     const id = storyScene(pendingLine)?.steps.find(step => step.line)?.line;
     if (id) entries.push(spoken(id));
@@ -215,7 +240,7 @@ const activeBoard = () => twoDimensional() ? classroom : factory;
 const firstDirection = () => level().solution.find(action => ['up', 'right', 'down', 'left'].includes(action.type))?.type || 'up';
 const editorActions = () => firstMission() ? [firstDirection()] : openingMission() ? ['up', 'down', 'left', 'right'] : [...availableActions(level(), state), ...(level().loops ? [LOOP] : [])];
 const currentGuideStep = () => guideStep({ chapter: activeChapter, missionId: level().id, blockCount: loopCardCount(program), running, won: state.won, dismissed: guideDismissed, target: missionBlockTarget(level()) });
-const labels = { loop: ['Repeat', 'Tekrarla'], up: ['Forward', 'İleri'], right: ['Robot’s right', 'Robotun sağı'], down: ['Backward', 'Geri'], left: ['Robot’s left', 'Robotun solu'], forward: ['Forward', 'İleri'], turnRight: ['Turn right', 'Sağa dön'], turnLeft: ['Turn left', 'Sola dön'], collect: ['Collect crystal', 'Kristali topla'], press: ['Press button', 'Düğmeye bas'], launch: ['Launch', 'Fırlat'] };
+const labels = { loop: ['Repeat', 'Tekrarla'], up: ['Forward', 'İleri'], right: ['Robot’s right', 'Robotun sağı'], down: ['Backward', 'Geri'], left: ['Robot’s left', 'Robotun solu'], forward: ['Forward', 'İlerle'], turnRight: ['Turn right', 'Sağa dön'], turnLeft: ['Turn left', 'Sola dön'], collect: ['Collect crystal', 'Kristali topla'], press: ['Press button', 'Düğmeye bas'], launch: ['Launch', 'Fırlat'] };
 const disabled = () => running ? 'disabled' : '';
 const compassLabels = { up: ['Up', 'Yukarı'], down: ['Down', 'Aşağı'], left: ['Left', 'Sol'], right: ['Right', 'Sağ'] };
 const actionLabel = action => localized((isBoardChapter(activeChapter) ? compassLabels[action] : null) || labels[action] || [action, action]);
@@ -360,6 +385,14 @@ function renderPuzzleCards(blocks, stackId = CONNECTED_STACK, firstIndex = 0) {
     return `<div class="puzzle-card program-item ${block.type}${counted ? ' has-direction-count' : ''}${depth > 0 ? ' in-loop' : ''}" data-puzzle-stack="${stackId}" data-puzzle-index="${index}" data-key="${key}" draggable="${!running}" role="listitem" aria-label="${esc(actionLabel(block.type))}"><span class="block-number">${index + 1}</span><span class="puzzle-command">${icon(block.type)}<span class="command-text">${esc(actionLabel(block.type))}${counted ? `<small>${count} ${text(count === 1 ? 'time' : 'times', 'kez')}</small>` : ''}</span></span>${counted ? directionCountControls(block, key) : ''}<button class="block-delete" data-remove="${key}" aria-label="${text('Remove block', 'Bloğu sil')} ${key}" ${disabled()}>×</button></div>`;
   }).join('');
 }
+const quizKey = () => `${activeChapter}:${levelIndex}`;
+function quizState() { if (quizFor !== quizKey()) { quizFor = quizKey(); quizChoice = -1; quizMisses = []; } }
+function quizPanel() {
+  quizState();
+  const options = level().quiz.options;
+  const card = (blocks, i) => `<button class="quiz-option${i === quizChoice ? ' is-chosen' : ''}${quizMisses.includes(i) ? ' is-wrong' : ''}" role="radio" aria-checked="${i === quizChoice}" data-quiz-choice="${i}" ${disabled()}><span class="quiz-dot" aria-hidden="true"></span><span class="quiz-blocks">${blocks.map((block, n) => `<span class="quiz-block ${block.type}${running && i === quizChoice && n === activeBlock ? ' executing' : ''}">${icon(block.type)}<span>${actionLabel(block.type)}</span></span>`).join('')}</span></button>`;
+  return `<section class="puzzle-editor quiz-editor" aria-labelledby="quiz-title"><div class="puzzle-heading"><h2 id="quiz-title">${text('Which block set is right?', 'Hangi blok seti doğru cevap?')}</h2><button class="quiz-submit" data-action="run" ${quizChoice < 0 || running ? 'disabled' : ''}>${icon('play')}<span>${text('Submit', 'Gönder')}</span></button></div><div class="quiz-options" role="radiogroup" aria-labelledby="quiz-title">${options.map(card).join('')}</div></section>`;
+}
 function workspace() {
   const stacks = puzzleStacks(puzzleWorkspace), { x, y, height, width, startHeight } = PUZZLE_GEOMETRY;
   const planeHeight = Math.max(360, ...stacks.map(stack => stack.y + (stack.blocks.length + 1) * height));
@@ -383,7 +416,7 @@ function missionObjective(mission) {
 
 function renderGame() {
   const mission = level();
-  return `<main class="play-page puzzle-mode play-chapter-${activeChapter} play-world-${mission.world}${twoDimensional() ? ' two-d-mission' : ''}${firstMission() ? ' first-mission' : ''}${openingMission() ? ' opening-mission' : ''}"><header class="play-header"><div class="play-brand">${brandMarkup()}</div>${missionRoadMarkup({ currentMission: mission.id, stars: progressOf(activeChapter).stars, lang, total: chapterMissionCount(activeChapter), chapter: activeChapter })}<div class="play-tools"><button class="level-home" data-action="menu" aria-label="${text('Home: mission board', 'Ana sayfa: görev haritası')}" title="${text('Back to mission board', 'Görev haritasına dön')}">${icon('home')}<span>${text('Home', 'Ana sayfa')}</span></button><button data-action="${firstMission() ? 'guide' : 'hint'}" aria-expanded="${firstMission() ? !!currentGuideStep() : hintOpen}">${icon('help')}<span>${text('Hint', 'İpucu')}</span></button><button data-action="sound" aria-label="${text(sound ? 'Turn sound off' : 'Turn sound on', sound ? 'Sesi kapat' : 'Sesi aç')}" aria-pressed="${sound}">${soundIcon()}</button><button data-lang="${lang === 'en' ? 'tr' : 'en'}" aria-label="${text('Switch to Turkish', 'İngilizceye geç')}">${lang === 'en' ? 'TR' : 'EN'}</button></div></header><div class="play-layout"><div class="play-road">${missionRoadMarkup({ currentMission: mission.id, stars: progressOf(activeChapter).stars, lang, total: chapterMissionCount(activeChapter), chapter: activeChapter })}</div>${workspace()}<section class="play-stage" aria-label="${text('Adventure board', 'Macera tahtası')}">${boardHTML()}<p id="robot-feedback" class="mission-feedback puzzle-feedback" role="status" hidden></p></section>${missionCompanionMarkup(mission, activeChapter, lang)}</div>${hintOpen ? `<aside class="puzzle-hint"><button class="puzzle-hint-close" data-action="hint" aria-label="${text('Close hint', 'İpucunu kapat')}">×</button><h2>${text('A route to try', 'Deneyebileceğin bir rota')}</h2><p>${esc(targetRouteLabel())}</p><button class="secondary" data-action="demo" ${disabled()}>${icon('play')}${text('Show me', 'Bana göster')}</button></aside>` : ''}</main>`;
+  return `<main class="play-page puzzle-mode play-chapter-${activeChapter} play-world-${mission.world}${twoDimensional() ? ' two-d-mission' : ''}${firstMission() ? ' first-mission' : ''}${openingMission() ? ' opening-mission' : ''}"><header class="play-header"><div class="play-brand">${brandMarkup()}</div>${missionRoadMarkup({ currentMission: mission.id, stars: progressOf(activeChapter).stars, lang, total: chapterMissionCount(activeChapter), chapter: activeChapter })}<div class="play-tools"><button class="level-home" data-action="menu" aria-label="${text('Home: mission board', 'Ana sayfa: görev haritası')}" title="${text('Back to mission board', 'Görev haritasına dön')}">${icon('home')}<span>${text('Home', 'Ana sayfa')}</span></button>${mission.quiz ? '' : `<button data-action="${firstMission() ? 'guide' : 'hint'}" aria-expanded="${firstMission() ? !!currentGuideStep() : hintOpen}">${icon('help')}<span>${text('Hint', 'İpucu')}</span></button>`}<button data-action="sound" aria-label="${text(sound ? 'Turn sound off' : 'Turn sound on', sound ? 'Sesi kapat' : 'Sesi aç')}" aria-pressed="${sound}">${soundIcon()}</button><button data-lang="${lang === 'en' ? 'tr' : 'en'}" aria-label="${text('Switch to Turkish', 'İngilizceye geç')}">${lang === 'en' ? 'TR' : 'EN'}</button></div></header><div class="play-layout"><div class="play-road">${missionRoadMarkup({ currentMission: mission.id, stars: progressOf(activeChapter).stars, lang, total: chapterMissionCount(activeChapter), chapter: activeChapter })}</div>${mission.quiz ? quizPanel() : workspace()}<section class="play-stage" aria-label="${text('Adventure board', 'Macera tahtası')}">${boardHTML()}<p id="robot-feedback" class="mission-feedback puzzle-feedback" role="status" hidden></p></section>${missionCompanionMarkup(mission, activeChapter, lang)}</div>${hintOpen ? `<aside class="puzzle-hint"><button class="puzzle-hint-close" data-action="hint" aria-label="${text('Close hint', 'İpucunu kapat')}">×</button><h2>${text('A route to try', 'Deneyebileceğin bir rota')}</h2><p>${esc(targetRouteLabel())}</p><button class="secondary" data-action="demo" ${disabled()}>${icon('play')}${text('Show me', 'Bana göster')}</button></aside>` : ''}</main>`;
 }
 function render({ preserveCanvas = true } = {}) {
   const oldCanvas = app.querySelector('.puzzle-canvas');
@@ -440,6 +473,8 @@ function updateBoard(animate = false, direction) {
   const scene = text(twoDimensional() ? '2D adventure board' : '3D factory', twoDimensional() ? '2D macera tahtası' : '3D fabrika');
   board.setAttribute('aria-label', text(`${scene}. KAŞİF at row ${state.row + 1}, column ${state.col + 1}; energy ${state.energy ?? 'unlimited'}`, `${scene}. KAŞİF ${state.row + 1}. satır, ${state.col + 1}. sütunda; enerji ${state.energy ?? 'sınırsız'}`));
   document.querySelectorAll('.program-item').forEach(el => el.classList.toggle('executing', el.dataset.puzzleStack === CONNECTED_STACK && el.dataset.key === String(activeBlock)));
+  // On the quiz, the chosen card lights the block being run.
+  document.querySelectorAll('.quiz-option.is-chosen .quiz-block').forEach((el, n) => el.classList.toggle('executing', running && n === activeBlock));
   const message = document.querySelector('#robot-feedback');
   if (message) { message.hidden = !state.error && !['incomplete','invalid','limit','launchReady'].includes(feedback); message.textContent = message.hidden ? '' : feedbackText(); }
   const hud = document.querySelector('.scene-topline');
@@ -545,7 +580,7 @@ async function runProgram(demo = false) {
   running = false; motionBudget.setRunning(false); activeBlock = -1;
   if (state.won && !demo) {
     feedback = 'success';
-    const score = scoreRun(level(), state, loopCardCount(program));
+    const score = level().quiz ? Math.max(1, 3 - quizMisses.length) : scoreRun(level(), state, loopCardCount(program));
     const before = completedCount(activeChapter), previousStars = progressOf(activeChapter).stars[levelIndex] || 0;
     // While every mission is open for testing, a mission played out of order still counts.
     saveProgressOf(activeChapter, completeLevel(progressOf(activeChapter), levelIndex, score, state.crystals?.length || 0, { force: DEBUG_UNLOCK_ALL }));
@@ -558,6 +593,7 @@ async function runProgram(demo = false) {
     feedback = 'demo'; render(); announce(text('Demo complete — now try your own route.', 'Demo tamamlandı — şimdi kendi rotanı dene.'));
   } else {
     if (!state.error && state.event !== 'ready') feedback = 'incomplete';
+    if (!demo && level().quiz && !quizMisses.includes(quizChoice)) quizMisses.push(quizChoice);
     render(); announce(feedbackText());
     if (!demo && id === runId && (state.error || feedback === 'incomplete')) react(state.error ? 'bump' : 'stuck');
   }
@@ -585,7 +621,7 @@ function runDemo() {
   else demoPending = true;
 }
 function closeDialog() { clearVictory(); const dialog = document.querySelector('dialog'); if (dialog) { dialog.close(); dialog.remove(); queueMicrotask(updateCoach); } if (dialogReturnFocus?.isConnected) dialogReturnFocus.focus({ preventScroll: true }); dialogReturnFocus = null; }
-function showDialog(content) { closeDialog(); dialogReturnFocus = document.activeElement; const dialog = document.createElement('dialog'); dialog.className = 'game-dialog'; dialog.innerHTML = content; const heading = dialog.querySelector('h2'); if (heading) { heading.id = 'dialog-title'; dialog.setAttribute('aria-labelledby', 'dialog-title'); } document.body.append(dialog); dialog.addEventListener('click', e => { if (e.target === dialog) afterStory(closeDialog); const action = e.target.closest('[data-dialog]')?.dataset.dialog; if (action === 'play-story-video') { playStoryVideo(); return; } if (action === 'certificate') { showCertificate(activeChapter); return; } if (action === 'reset-progress') { progress = normalizeProgress(null); marsProgress = normalizeProgress(null); save(MARS_PROGRESS_KEY, marsProgress); resetSeen(); resetPositions(); saveCertificateName(''); nameAsked = false; save('kesfet-code-progress-v2', progress); closeDialog(); render(); } const scene = e.target.closest('[data-story-scene]')?.dataset.storyScene; if (scene) { closeDialog(); playStory(scene); return; } if (action === 'close') afterStory(closeDialog); if (action === 'next') afterStory(() => openLevel(levelIndex + 1)); if (action === 'menu') afterStory(openMenu); if (action === 'home') openHome(); if (action === 'again') afterStory(() => { closeDialog(); assisted = false; resetRobot({ preserveProgram: true }); }); }); dialog.addEventListener('cancel', e => { e.preventDefault(); afterStory(closeDialog); }); dialog.showModal(); updateCoach(); }
+function showDialog(content) { closeDialog(); dialogReturnFocus = document.activeElement; const dialog = document.createElement('dialog'); dialog.className = 'game-dialog'; dialog.innerHTML = content; const heading = dialog.querySelector('h2'); if (heading) { heading.id = 'dialog-title'; dialog.setAttribute('aria-labelledby', 'dialog-title'); } document.body.append(dialog); dialog.addEventListener('click', e => { if (e.target === dialog) afterStory(closeDialog); const action = e.target.closest('[data-dialog]')?.dataset.dialog; if (action === 'play-story-video') { playStoryVideo(); return; } if (action === 'certificate') { showCertificate(activeChapter); return; } if (action === 'reset-progress') { progress = normalizeProgress(null); marsProgress = normalizeProgress(null); save(MARS_PROGRESS_KEY, marsProgress); iceProgress = normalizeProgress(null); save(ICE_PROGRESS_KEY, iceProgress); resetSeen(); resetPositions(); saveCertificateName(''); nameAsked = false; save('kesfet-code-progress-v2', progress); closeDialog(); render(); } const scene = e.target.closest('[data-story-scene]')?.dataset.storyScene; if (scene) { closeDialog(); playStory(scene); return; } if (action === 'close') afterStory(closeDialog); if (action === 'next') afterStory(() => openLevel(levelIndex + 1)); if (action === 'menu') afterStory(openMenu); if (action === 'home') openHome(); if (action === 'again') afterStory(() => { closeDialog(); assisted = false; resetRobot({ preserveProgram: true }); }); }); dialog.addEventListener('cancel', e => { e.preventDefault(); afterStory(closeDialog); }); dialog.showModal(); updateCoach(); }
 function showSuccess(score, previous = 0) {
   const final = levelIndex === chapterMissionCount(activeChapter) - 1;
   // Stars already earned on this mission stay marked as collected; only new ones are won again.
@@ -634,6 +670,12 @@ if(target.hasAttribute('data-direction-count') && !running && directionCountsAva
   focusTarget?.focus({ preventScroll: true });
   return;
 }
+if(target.hasAttribute('data-quiz-choice') && !running && level().quiz) {
+  quizState(); quizChoice = Number(target.dataset.quizChoice);
+  resetPuzzle(level().quiz.options[quizChoice] || []);
+  cancelRun(); state = initialState(level()); feedback = 'ready'; activeBoard().cancelAnimation?.(state);
+  audio.play('block'); render(); return;
+}
 if(target.hasAttribute('data-loop-done') && !running) { loopOpen = false; audio.play('block'); render(); return; }
 if(target.hasAttribute('data-loop-count') && !running) {
   const [key, change] = target.dataset.loopCount.split(':'), delta = Number(change);
@@ -653,7 +695,7 @@ if(target.hasAttribute('data-remove') && !running) {
 switch (target.dataset.action) { case 'guide': showFirstMissionGuide(); break; case 'dismiss-guide': guideDismissed = true; render(); break;  case 'robot-motion': reducedRobotMotion = !reducedRobotMotion; render(); break; case 'home': openHome(); break; case 'chapters': cancelRun(); if (target.classList.contains('start-adventure') && askNameFirst(openChapters)) break; openChapters(); break; case 'story': showStory(); break; case 'certificate': showCertificate(Number(target.dataset.chapter ?? selectedChapter)); break; case 'reset-progress': showResetProgress(); break; case 'menu': e.preventDefault(); openMenu(); break; case 'help': showHelp(); break; case 'sound': sound = !sound; audio.setEnabled(sound); music.setEnabled(sound); save('kesfet-code-sound', sound); if (!sound) companion.stop(); render(); audio.play('on'); break; case 'run': runProgram(); break; case 'stop': cancelRun(); feedback = 'stopped'; render(); break; case 'reset': resetRobot(); break; case 'clear': if (!running) { resetPuzzle(); repeatCount = 1; assisted = false; editProgram(true); } break; case 'hint': hintOpen = !hintOpen; render(); break; case 'demo': runDemo(); break; case 'menu-demo': activeChapter = 0; openLevel(0, 0); runDemo(); break; case 'camera': factory.camera.zoom = 1; factory.resetCamera(); factory.resize(); break; case 'top-view': factory.resetCamera(true); break; case 'zoom-in': factory.zoom(.15); break; case 'zoom-out': factory.zoom(-.15); break; case 'retry-3d': factory.retry(); break; } });
 app.addEventListener('keydown', e => { if (view !== 'menu' || !['Enter', ' '].includes(e.key)) return; const chapter = e.target.closest('[data-action="chapter-select"]'); if (!chapter) return; e.preventDefault(); selectedChapter = Number(chapter.dataset.chapter); render(); });
 document.addEventListener('keydown', e => { if (view !== 'game' || running || document.querySelector('dialog[open]') || e.ctrlKey || e.altKey || e.metaKey || e.target.closest('select,input,textarea,button,a')) return; const direction = { ArrowUp: 'up', ArrowRight: 'right', ArrowDown: 'down', ArrowLeft: 'left' }[e.key]; if (direction) { e.preventDefault(); addBlock(direction); } if (e.code === 'Space') { e.preventDefault(); runProgram(); } });
-window.addEventListener('storage', e => { if (e.key === 'kesfet-code-progress-v2') { progress = normalizeProgress(read(e.key, null)); if (view === 'menu') render(); } if (e.key === MARS_PROGRESS_KEY) { marsProgress = normalizeProgress(read(e.key, null)); if (view === 'menu') render(); } });
+window.addEventListener('storage', e => { if (e.key === 'kesfet-code-progress-v2') { progress = normalizeProgress(read(e.key, null)); if (view === 'menu') render(); } if (e.key === MARS_PROGRESS_KEY) { marsProgress = normalizeProgress(read(e.key, null)); if (view === 'menu') render(); } if (e.key === ICE_PROGRESS_KEY) { iceProgress = normalizeProgress(read(e.key, null)); if (view === 'menu') render(); } });
 render();
 mountTabletSupport({ lang: () => document.documentElement.lang === 'tr' ? 'tr' : 'en' });
 startBlinking();

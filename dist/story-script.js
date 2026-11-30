@@ -66,6 +66,7 @@ export const LINES = {
   // Short reactions while a program runs.
   // World 2: said before Mars mission 2's tip, where the Repeat block is introduced.
   'mars-hello': { who: 'kasif', mood: 'happy', act: 'celebrate', en: 'We made it to Mars! The roads here are much longer, so I learned a new trick: I can repeat a move!', tr: 'Mars’a vardık! Buradaki yollar çok daha uzun, o yüzden yeni bir numara öğrendim: bir hareketi tekrarlayabiliyorum!' },
+  'ice-hello': { who: 'kasif', mood: 'happy', act: 'celebrate', en: 'Brr, the ice world! The roads here are really long, so I learned a new trick: I can repeat moves!', tr: 'Brr, buz dünyası! Buradaki yollar çok uzun, o yüzden yeni bir numara öğrendim: hareketleri tekrarlayabiliyorum!' },
   'react-run': { who: 'kasif', mood: 'happy', en: 'Here I go!', tr: 'İşte gidiyorum!' },
   'react-crystal-1': { who: 'kasif', mood: 'happy', en: 'Crystal collected!', tr: 'Kristal toplandı!' },
   'react-crystal-2': { who: 'kasif', mood: 'happy', en: 'Shiny!', tr: 'Pırıl pırıl!' },

@@ -125,8 +125,8 @@ const ids = option('--ids')?.split(',');
 // text, so editing a level's tip makes a new file and the old one is removed.
 const lines = { ...LINES };
 const tips = new Set();
-// Tips of both board worlds: the Explorer (0) and Mars (1).
-for (const [chapter, base] of [0, 1].flatMap(chapter => LEVELS.slice(0, chapterMissionCount(chapter)).map(base => [chapter, base]))) {
+// Tips of every board world: the Explorer (0), Mars (1) and the ice world (2).
+for (const [chapter, base] of [0, 1, 2].flatMap(chapter => LEVELS.slice(0, chapterMissionCount(chapter)).map(base => [chapter, base]))) {
   const mission = chapterMission(base, chapter);
   const en = missionTip(mission, chapter, 'en'), tr = missionTip(mission, chapter, 'tr');
   lines[`tip-${hashText(en)}`] = { ...(lines[`tip-${hashText(en)}`] || { who: 'kasif' }), en };

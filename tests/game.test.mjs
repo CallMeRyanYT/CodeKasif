@@ -87,7 +87,7 @@ test('The story contains six bilingual worlds and thirty well-formed missions', 
   assert.equal(LEVELS.length, 30);
   assert.deepEqual(CHAPTERS.map(chapter => chapter.names[0]), ['Level 1 – EXPLORER', 'Level 2 – INVENTOR', 'Level 3 – CODE MASTER']);
   assert.ok(CHAPTERS.every(chapter => chapter.scope.every(scope => scope === '1–30')));
-  assert.deepEqual(CHAPTERS.map(chapter => chapter.learning[0]), ['Directions, sequencing, algorithms', 'Loops, repetition, optimization', 'Conditions, sensors, functions']);
+  assert.deepEqual(CHAPTERS.map(chapter => chapter.learning[0]), ['Directions, sequencing, algorithms', 'Turning, sequencing, debugging', 'Loops, repetition, patterns']);
   const glyphs = /^[#.SEC BKDLFPabcRX]+$/;
   for (const [index, level] of LEVELS.entries()) {
     assert.equal(level.id, index + 1);

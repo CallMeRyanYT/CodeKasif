@@ -243,3 +243,27 @@ html[data-theme=dark] .puzzle-dragging-stack .puzzle-toolbox{background:#3a2226;
   .play-page.puzzle-mode{padding-top:10px}
 }
 @media(min-width:761px) and (orientation:landscape){.puzzle-mode .play-header>.play-tools{grid-column:3;justify-self:end}}
+/* Turn blocks are green: Forward stays cyan and Repeat purple. */
+.puzzle-mode .puzzle-toolbox .palette-block:is(.turnLeft,.turnRight){background:linear-gradient(#34c46a,#1f9a4d)!important;border-bottom-color:#13662f!important;color:#fff!important}
+.puzzle-mode .puzzle-toolbox .palette-block:is(.turnLeft,.turnRight):after{background:#1f9a4d!important}
+.puzzle-card:is(.turnLeft,.turnRight)>.puzzle-command{background:linear-gradient(#3ccf73,#22a152)!important;border-bottom-color:#13662f!important;color:#fff!important}
+.puzzle-card:is(.turnLeft,.turnRight):after{background:#22a152!important}
+/* Quiz mission (Mars 15): choose the block set that gets KAŞİF to the crystal, then Submit. */
+.quiz-editor .puzzle-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.quiz-editor .puzzle-heading h2{text-transform:none;letter-spacing:0;font-size:18px}
+.quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px;overflow:auto;min-height:0;flex:1}
+.quiz-option{display:flex;gap:10px;align-items:flex-start;padding:12px;border:3px solid #2c5a7a;border-radius:16px;background:#0b2a45;color:#fff;text-align:left;cursor:pointer;font:inherit;transition:border-color .15s,box-shadow .15s}
+.quiz-option:disabled{cursor:default}
+.quiz-option.is-chosen{border-color:#ffd23f;box-shadow:0 0 0 4px #ffd23f40}
+.quiz-option.is-wrong{border-color:#e8473a;opacity:.6}
+.quiz-dot{flex:none;width:22px;height:22px;margin-top:2px;border:3px solid #9fc8e0;border-radius:50%}
+.quiz-option.is-chosen .quiz-dot{border-color:#ffd23f;background:radial-gradient(circle,#ffd23f 0 45%,transparent 50%)}
+.quiz-option.is-wrong .quiz-dot{border-color:#e8473a;background:none}
+.quiz-blocks{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.quiz-block{display:flex;align-items:center;gap:6px;padding:4px 9px;border-radius:7px;border-bottom:3px solid #007f94;background:linear-gradient(#22c9dc,#0aa2b6);color:#fff;font:800 13px/1.2 Outfit,system-ui,sans-serif;white-space:nowrap}
+.quiz-block .icon{flex:none;width:16px;height:16px}
+.quiz-block:is(.turnLeft,.turnRight){border-bottom-color:#13662f;background:linear-gradient(#34c46a,#1f9a4d)}
+.quiz-block.executing{outline:3px solid #ffd23f;outline-offset:1px}
+.quiz-submit{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border:0;border-bottom:4px solid #c25e00;border-radius:14px;background:linear-gradient(#ffb12b,#ff8a1f);color:#3a1d00;font:900 17px/1 Outfit,system-ui,sans-serif;cursor:pointer}
+.quiz-submit:disabled{opacity:.45;cursor:default}
+.quiz-submit .icon{width:18px;height:18px}

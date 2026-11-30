@@ -37,7 +37,7 @@ export function certificateFileName(name = '', lang = 'en', world = 0) {
   const plain = String(name).replace(/[şŞ]/g, c => c === 'ş' ? 's' : 'S').replace(/[ıİ]/g, c => c === 'ı' ? 'i' : 'I').replace(/[ğĞ]/g, c => c === 'ğ' ? 'g' : 'G')
     .replace(/[üÜ]/g, c => c === 'ü' ? 'u' : 'U').replace(/[öÖ]/g, c => c === 'ö' ? 'o' : 'O').replace(/[çÇ]/g, c => c === 'ç' ? 'c' : 'C')
     .normalize('NFKD').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
-  return `KASIF-${world === 1 ? 'Mars-' : ''}${lang === 'tr' ? 'Sertifika' : 'Certificate'}${plain ? `-${plain}` : ''}.pdf`;
+  return `KASIF-${world === 1 ? 'Mars-' : world === 2 ? 'Ice-' : ''}${lang === 'tr' ? 'Sertifika' : 'Certificate'}${plain ? `-${plain}` : ''}.pdf`;
 }
 
 const load = src => new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = src; });
@@ -56,10 +56,11 @@ function wrap(c, text, maxWidth) {
 }
 
 /** Draws the certificate on a 2000×1414 canvas (A4 proportions). */
-// Colours of each world's certificate: the Explorer's navy and gold, Mars's red and copper.
+// Colours of each world's certificate: the Explorer's navy and gold, Mars's red and copper, the ice world's blue and silver.
 const PALETTES = {
   0: { frame: ['#f7d774', '#c8901e', '#ffe9a3', '#b77d12', '#f2cc61'], panel: ['#1d4a85', '#0b2548', '#071a33'], accent: '#f0c75e' },
-  1: { frame: ['#f0b27a', '#b5562b', '#ffd9b0', '#8e3a18', '#e39563'], panel: ['#8a2c16', '#4a140b', '#2a0905'], accent: '#ffb27a' }
+  1: { frame: ['#f0b27a', '#b5562b', '#ffd9b0', '#8e3a18', '#e39563'], panel: ['#8a2c16', '#4a140b', '#2a0905'], accent: '#ffb27a' },
+  2: { frame: ['#d9f2ff', '#5fa8d6', '#f4fbff', '#3a78a8', '#a8dcf5'], panel: ['#1f4f86', '#0c2a52', '#06172f'], accent: '#9fe3ff' }
 };
 
 export async function drawCertificate({ name = '', stars = 0, maxStars = 45, crystals = 15, missions = 15, date = new Date(), lang = 'en', world = 0 } = {}, doc = document) {

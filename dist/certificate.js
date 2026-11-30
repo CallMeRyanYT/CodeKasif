@@ -27,12 +27,24 @@ export function certificateDate(date = new Date(), lang = 'en') {
 /** The certificate's words in one language, shared by the screen and the PDF. */
 export function certificateText({ lang = 'en', missions = 15, world = 0 } = {}) {
   const t = (en, tr) => lang === 'tr' ? tr : en;
+  // World 3 (ice): the Code Master certificate.
+  if (world === 2) return {
+    eyebrow: t('ICE MISSION CERTIFICATE', 'BUZ GÖREVİ SERTİFİKASI'),
+    title: t('Code Master', 'Kod Ustası'),
+    givenTo: t('This certificate is proudly given to', 'Bu sertifika gururla verilir:'),
+    reason: t(`for finishing all ${missions} ice missions, using Repeat like a real code master and opening the gate of the Polar Station!`, `${missions} buz görevinin hepsini bitirdiği, Tekrarla’yı gerçek bir kod ustası gibi kullandığı ve Kutup İstasyonu’nun kapısını açtığı için!`),
+    dateLabel: t('Date', 'Tarih'),
+    signLabel: t('Your robot friend', 'Robot arkadaşın'),
+    namePlaceholder: t('Write your name', 'Adını yaz'),
+    nameLabel: t('Your name', 'Adın'),
+    savePdf: t('Save as PDF', 'PDF olarak kaydet')
+  };
   // World 2 (Mars): the Inventor certificate.
   if (world === 1) return {
     eyebrow: t('MARS MISSION CERTIFICATE', 'MARS GÖREVİ SERTİFİKASI'),
     title: t('Inventor Coder', 'Mucit Kodlayıcı'),
     givenTo: t('This certificate is proudly given to', 'Bu sertifika gururla verilir:'),
-    reason: t(`for finishing all ${missions} Mars missions, repeating moves like a real coder and opening every gate on the way to the rocket!`, `${missions} Mars görevinin hepsini bitirdiği, hareketleri gerçek bir kodlayıcı gibi tekrarladığı ve rokete giden yoldaki tüm kapıları açtığı için!`),
+    reason: t(`for finishing all ${missions} Mars missions, steering KAŞİF through every turn like a real coder and choosing the right code at the launch pad!`, `${missions} Mars görevinin hepsini bitirdiği, KAŞİF’i her dönüşte gerçek bir kodlayıcı gibi yönlendirdiği ve fırlatma rampasında doğru kodu seçtiği için!`),
     dateLabel: t('Date', 'Tarih'),
     signLabel: t('Your robot friend', 'Robot arkadaşın'),
     namePlaceholder: t('Write your name', 'Adını yaz'),

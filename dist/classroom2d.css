@@ -154,3 +154,22 @@ html .classroom-mars-board.classroom-full-grid .classroom-route:not(.classroom-s
 html .classroom-mars-board .classroom-terrain-prop,html .classroom-mars-board .reference-prop,html .classroom-mars-board .prop-rock .reference-prop,html .classroom-mars-board .prop-crate .reference-prop,html .classroom-mars-board :is(.prop-crater,.prop-dish,.prop-solar){filter:none!important}
 /* motion-budget.js: looping decoration rests while a child touches the screen or a program runs (tablets redraw the whole screen for every frame of it). */
 html.motion-resting :is(.classroom-tree-crown,.classroom-bush-leaves,.classroom-robot-eyes,.classroom-crystal-gem,.classroom-crystal-aura,.classroom-crystal-shadow,.classroom-crystal-spark,.prop-tree,.prop-bush,.reference-crystal-floating,.classroom-crystal-art,.talking-robot:not(.is-talking) .talking-robot-body:not([class*=" tr-"])){animation-play-state:paused!important}
+/* Facing arrow (Mars: Forward / Turn left / Turn right). Drawn pointing up, turned to KAŞİF's heading. */
+.classroom-robot .classroom-heading{position:absolute;inset:-7%;z-index:-1;pointer-events:none;transform:rotate(var(--robot-heading,90deg));transition:transform var(--robot-heading-turn,0ms) ease-in-out}
+.classroom-heading svg{display:block;width:100%;height:100%;overflow:visible}
+.classroom-heading .heading-ring{fill:#ffd23f1f;stroke:#ffd23f;stroke-width:4;stroke-dasharray:8 7}
+.classroom-heading .heading-chevron{fill:#ffd23f;stroke:#5b2316;stroke-width:5;stroke-linejoin:round;paint-order:stroke}
+/* World 3 (ice): packed-snow road, icy blue ground with pines and glacier blocks. No filters: tablets. */
+html .classroom-ice-board.classroom-full-grid[data-world]{--classroom-path:#d8ecf8;--classroom-path-light:#f4fbff;--classroom-path-border:#7fb2d4;--classroom-terrain:#5f9ccc;--classroom-terrain-light:#86bde3;--classroom-terrain-border:#2f6493}
+html .classroom-ice-board.classroom-full-grid .classroom-plane{outline:0;box-shadow:0 0 0 5px #1d4c7a,0 0 0 8px #9fd3f2,0 7px 0 9px #123a63,0 12px 18px 8px #06173055}
+html .classroom-ice-board.classroom-full-grid .classroom-tile{border:1px solid #7fb2d4;background:linear-gradient(145deg,#ffffff,#e2f2fb 64%,#c8e3f4);box-shadow:inset 2px 2px 3px #ffffffcc,inset -2px -4px 3px #7fb2d466,0 2px 2px #1d4c7a55}
+html .classroom-ice-board.classroom-full-grid .classroom-terrain{border-color:#2f6493;background:linear-gradient(135deg,#8cc4e8,#5f9ccc 68%,#467fb0);box-shadow:inset 2px 2px 3px #d6efff88,inset -2px -4px 3px #1d4c7a66,0 2px 2px #0b2a4a55}
+html .classroom-ice-board.classroom-full-grid :is(.classroom-start,.classroom-goal){background:linear-gradient(145deg,#ffffff,#d8ecf8)}
+html .classroom-ice-board.classroom-full-grid .classroom-start{box-shadow:inset 0 0 0 2px #ffdd58,inset 2px 2px 3px #fff}
+html .classroom-ice-board.classroom-full-grid .classroom-goal{box-shadow:inset 0 0 0 2px #86faff,inset 2px 2px 3px #fff}
+html .classroom-ice-board .classroom-turf{background:radial-gradient(circle at 25% 25%,#ffffff 0 1.2px,transparent 2px),radial-gradient(circle at 70% 70%,#ffffffaa 0 1px,transparent 1.8px)}
+html .classroom-ice-board .classroom-flower{display:none}
+html .classroom-ice-board :is(.prop-pine,.prop-iceblock){left:10%;top:6%;width:80%;height:86%;filter:none}
+html .classroom-ice-board :is(.prop-pine,.prop-iceblock) svg{width:100%;height:100%}
+html .classroom-ice-board :is(.classroom-terrain-prop,.reference-prop){filter:none!important}
+html .classroom-ice-board.classroom-full-grid .classroom-route:not(.classroom-start):not(.classroom-goal){background:linear-gradient(145deg,#ffffff,#eef8fe 60%,#d6ebf7);border-color:#8fbcd9;box-shadow:inset 0 0 0 2px #ffffffaa,inset 2px 2px 3px #fff,0 2px 2px #1d4c7a55}

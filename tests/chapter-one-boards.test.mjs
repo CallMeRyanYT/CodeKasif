@@ -150,7 +150,7 @@ test('Older chapters and the original campaign remain untouched by every 8×8 ad
   const snapshot=structuredClone(LEVELS);
   for(const base of LEVELS) {
     chapterMission(base,0);
-    for(const chapter of [2]) { // chapter 1 (Mars) has its own missions: mars-missions.test.mjs
+    for(const chapter of [3]) { // Mars and the ice world have their own missions; 3 is the legacy path
       const mission=chapterMission(base,chapter);
       assert.deepEqual(mission.grid,base.grid); assert.deepEqual(mission.solution,base.solution);
       assert.deepEqual(mission.hint,base.hint); assert.deepEqual(mission.objective,base.objective);

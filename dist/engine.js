@@ -40,6 +40,8 @@ export function initialState(level) {
 }
 
 export function availableActions(level, state) {
+  // Some worlds list their own blocks (Mars: Forward, Turn left, Turn right).
+  if (Array.isArray(level.blocks)) return [...level.blocks];
   return [...DIRECTIONS,
     ...(level.allowTurns ? (level.robotRelative ? ['turnRight','turnLeft'] : ROTATION_ACTIONS) : []),
     ...(level.grid.join('').includes('C') ? ['collect'] : []),
@@ -52,9 +54,9 @@ export function isDirectionBlock(type) {
 }
 
 export function directionCountsAvailable(level) {
-  // The Explorer and Mars use one block per step (Mars repeats with the Repeat
-  // block instead); only the oldest path keeps + and − on direction blocks.
-  return level.curriculum !== 0 && level.curriculum !== 1;
+  // The board worlds use one block per step (world 3 repeats with the Repeat
+  // block instead); only the old 3D path kept + and − on direction blocks.
+  return ![0, 1, 2].includes(level.curriculum);
 }
 
 export function directionBlockCount(block) {

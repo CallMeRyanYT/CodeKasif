@@ -57,7 +57,7 @@ test('Opening mission changes preserve older chapter routes and the authored cam
     const snapshot = structuredClone(base);
     chapterMission(base, 0);
     assert.deepEqual(base, snapshot);
-    for (const chapter of [2]) { // Mars has its own missions
+    for (const chapter of [3]) { // Mars and the ice world have their own missions
       const mission = chapterMission(base, chapter);
       assert.deepEqual(mission.grid, snapshot.grid);
       assert.deepEqual(mission.solution, snapshot.solution);

@@ -2,6 +2,7 @@
 // authored routes and add the turning controls appropriate to their age path.
 import { chapterOneBoard } from './chapter-one-boards.js';
 import { marsMission } from './mars-missions.js';
+import { iceMission } from './ice-missions.js';
 
 export const isOpeningMission = (chapterIndex, missionId) => chapterIndex === 0 && [1, 2, 3, 4].includes(missionId);
 
@@ -49,6 +50,8 @@ export const routeSteps = route => route.split(' ').flatMap(part => Array.from({
 export function chapterMission(baseLevel, chapterIndex) {
   // World 2 (Inventor) has its own Mars missions.
   if (chapterIndex === 1) { const mars = marsMission(baseLevel); if (mars) return mars; }
+  // World 3 (Code Master) has its own ice missions, where Repeat is taught.
+  if (chapterIndex === 2) { const ice = iceMission(baseLevel); if (ice) return ice; }
   const mission = { ...baseLevel, robotRelative: chapterIndex !== 0, allowTurns: chapterIndex > 0, curriculum: chapterIndex };
   const maze = chapterIndex === 0 ? EXPLORER_MAZES[baseLevel.id] : null;
   if (!maze) return chapterIndex === 0 ? chapterOneBoard(mission) : mission;
