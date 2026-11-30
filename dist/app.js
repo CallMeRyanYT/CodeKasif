@@ -9,6 +9,7 @@ import { PUZZLE_GEOMETRY, CONNECTED_STACK, createPuzzleWorkspace, puzzleBlockCou
 import { AmbientMusic } from './ambient.js';
 import { mountIllustrations } from './illustration-motion.js';
 import { mountTabletSupport } from './tablet.js';
+import { mountMotionBudget } from './motion-budget.js';
 import { startAppUpdates, appUpdater, mountVersionLabel } from './app-update.js';
 import { certificateMarkup, readCertificateName, saveCertificateName } from './certificate.js';
 import { LOOP, LOOP_END, LOOP_MIN, LOOP_MAX, loopProgram, flattenLoops, loopCardCount, loopDepthAt, matchingLoopEnd, newLoop, carriedLength } from './loop-blocks.js';
@@ -75,6 +76,8 @@ let repeatCount = 1, activeIteration = 0;
 // After a Repeat is added at the end, tapped blocks go inside it until the child taps ✓ on its bottom.
 let loopOpen = false;
 let puzzleWorkspace = createPuzzleWorkspace(), disposePuzzle = () => {};
+// Looping decoration rests while a child is touching the screen or a program runs.
+const motionBudget = mountMotionBudget();
 let running = false, runId = 0, activeBlock = -1, stepCursor = 0, hintOpen = false, assisted = false, feedback = 'ready';
 let dialogReturnFocus = null;
 let disposeVictory = () => {};
@@ -442,7 +445,7 @@ function updateBoard(animate = false, direction) {
   const hud = document.querySelector('.scene-topline');
   if (hud && view === 'game') hud.querySelector('.mission-hud')?.replaceWith(document.createRange().createContextualFragment(objectiveHud()));
 }
-function cancelRun() { clearVictory(); runId++; running = false; demoPending = false; activeBlock = -1; stepCursor = 0; audio.cancel(); activeBoard().cancelAnimation?.(state); }
+function cancelRun() { clearVictory(); runId++; running = false; motionBudget.setRunning(false); demoPending = false; activeBlock = -1; stepCursor = 0; audio.cancel(); activeBoard().cancelAnimation?.(state); }
 function openLevel(index, chapter = activeChapter) { if (!Number.isInteger(index) || index < 0 || index >= chapterMissionCount(chapter) || !canOpenLevel(index, chapter)) return; cancelRun(); closeDialog(); view = 'game'; levelIndex = index; activeChapter = chapter; guideDismissed = false; resetPuzzle(); repeatCount = 1; state = initialState(level()); hintOpen = false; assisted = false; feedback = 'ready'; render({ preserveCanvas: false }); window.scrollTo({ top: 0, behavior: 'instant' }); setTimeout(speakMissionOpening, 500); }
 function openAdventureMap(chapter = activeChapter, world = Math.floor(levelIndex / 5)) {
   companion.stop(); cancelRun(); closeDialog(); selectedChapter = activeChapter = chapter; mapWorld = world;
@@ -516,7 +519,7 @@ async function runProgram(demo = false) {
   catch (error) { feedback = String(error?.message).startsWith('loop-') ? 'loop' : 'invalid'; updateBoard(); return; }
   if (firstMission()) guideDismissed = true;
   const id = ++runId;
-  activeIteration = 1; running = true; state = initialState(level()); activeBlock = -1; stepCursor = 0;
+  activeIteration = 1; running = true; motionBudget.setRunning(true); state = initialState(level()); activeBlock = -1; stepCursor = 0;
   feedback = demo ? 'demo' : 'running'; render(); audio.play('run');
   await delay(300);
   for (const action of instructions) {
@@ -539,7 +542,7 @@ async function runProgram(demo = false) {
     if (id !== runId) return;
     if (state.error || state.won) break;
   }
-  running = false; activeBlock = -1;
+  running = false; motionBudget.setRunning(false); activeBlock = -1;
   if (state.won && !demo) {
     feedback = 'success';
     const score = scoreRun(level(), state, loopCardCount(program));

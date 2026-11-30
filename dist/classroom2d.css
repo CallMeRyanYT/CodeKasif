@@ -152,3 +152,5 @@ html .classroom-mars-board.classroom-full-grid .classroom-route:not(.classroom-s
    each frame (81 of them), making the Mars board five times slower than the
    Explorer's. The red rock colour is baked into mars-rock.webp instead. */
 html .classroom-mars-board .classroom-terrain-prop,html .classroom-mars-board .reference-prop,html .classroom-mars-board .prop-rock .reference-prop,html .classroom-mars-board .prop-crate .reference-prop,html .classroom-mars-board :is(.prop-crater,.prop-dish,.prop-solar){filter:none!important}
+/* motion-budget.js: looping decoration rests while a child touches the screen or a program runs (tablets redraw the whole screen for every frame of it). */
+html.motion-resting :is(.classroom-tree-crown,.classroom-bush-leaves,.classroom-robot-eyes,.classroom-crystal-gem,.classroom-crystal-aura,.classroom-crystal-shadow,.classroom-crystal-spark,.prop-tree,.prop-bush,.reference-crystal-floating,.classroom-crystal-art,.talking-robot:not(.is-talking) .talking-robot-body:not([class*=" tr-"])){animation-play-state:paused!important}
