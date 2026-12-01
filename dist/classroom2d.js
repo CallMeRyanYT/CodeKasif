@@ -1,8 +1,8 @@
 import { MOVE_MS, TURN_MS, PICKUP_MS, PICKUP_EVENTS, LAUNCH_MS, PRESS_MS } from './robot-motion.js';
 
 const HEADING_ANGLE = { up: 0, right: 90, down: 180, left: 270 };
-// A small arrow floating above KAŞİF's antenna, pointing the way he faces (drawn pointing up).
-const FACING_ARROW = '<span class="robot-facing" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 2 18 15 10 11.5 2 15Z"/></svg></span>';
+// A big bright chevron in front of KAŞİF, on a ring around him (drawn pointing up, turned to his heading).
+const FACING_ARROW = '<span class="robot-facing" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="facing-ring"/><path d="M50 -24 84 14 50 2 16 14Z" class="facing-chevron"/></svg></span>';
 
 
 /** Campaign boards show every terrain cell; older small fixtures keep their framing. */
