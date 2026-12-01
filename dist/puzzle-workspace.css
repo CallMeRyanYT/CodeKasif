@@ -283,3 +283,7 @@ html[data-theme=dark] .puzzle-dragging-stack .puzzle-toolbox{background:#3a2226;
 /* The Repeat's ✕ sits in its bottom bar, beside the loop arrow. */
 .play-page .puzzle-card.loop-end>.block-delete,.puzzle-card.loop-end>.block-delete{right:44px;top:18px;width:22px;height:22px;font-size:16px;z-index:7}
 .play-page .puzzle-card.loop-end.is-empty>.block-delete,.puzzle-card.loop-end.is-empty>.block-delete{top:35px}
+/* The dragged block rides on its own GPU layer, placed by transform, with a
+   plain shadow painted once (a CSS filter here was redrawn on every move). */
+.puzzle-ghost{left:0;top:0;filter:none;transform-origin:0 0;will-change:transform}
+.puzzle-ghost .puzzle-card>.puzzle-command{box-shadow:0 9px 14px #144b6140}

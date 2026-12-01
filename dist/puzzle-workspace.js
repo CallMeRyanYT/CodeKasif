@@ -187,10 +187,9 @@ export function mountPuzzleInteractions(root, { getWorkspace, onDrop, renderGhos
   const preview = (clientX, clientY, source, offset) => {
     const destination = destinationAt(clientX, clientY, source, offset);
     if (ghost) {
+      // Moved with a transform: the tablet's GPU slides it without a new layout.
       const { scaleX, scaleY } = coordinates();
-      ghost.style.left = `${clientX - offset.x * scaleX}px`;
-      ghost.style.top = `${clientY - offset.y * scaleY}px`;
-      ghost.style.scale = `${scaleX} ${scaleY}`; ghost.style.transformOrigin = 'top left';
+      ghost.style.transform = `translate3d(${clientX - offset.x * scaleX}px,${clientY - offset.y * scaleY}px,0) scale(${scaleX},${scaleY})`;
     }
     if (cue) { cue.hidden = destination?.kind !== 'connect'; if (!cue.hidden) { cue.style.left = `${destination.x}px`; cue.style.top = `${destination.y}px`; } }
     root.querySelector('[data-puzzle-trash]')?.classList.toggle('puzzle-trash-active', destination?.kind === 'trash');
@@ -217,8 +216,9 @@ export function mountPuzzleInteractions(root, { getWorkspace, onDrop, renderGhos
       const edge = 36;
       const dy = clientY < rect.top + edge ? -10 : clientY > rect.bottom - edge ? 10 : 0;
       const dx = clientX < rect.left + edge ? -8 : clientX > rect.right - edge ? 8 : 0;
-      if (dy || dx) { canvas.scrollTop += dy; canvas.scrollLeft += dx; preview(clientX, clientY, active.source, active.offset); }
+      if (dy || dx) { canvas.scrollTop += dy; canvas.scrollLeft += dx; active.moved = true; }
     }
+    if (active.moved) { active.moved = false; preview(clientX, clientY, active.source, active.offset); }
     frame = requestAnimationFrame(autoscroll);
   };
   cleanups.push(add(root, 'pointerdown', event => {
@@ -237,8 +237,9 @@ export function mountPuzzleInteractions(root, { getWorkspace, onDrop, renderGhos
     if (!pending || event.pointerId !== pending.pointerId) return;
     if (!active && Math.hypot(event.clientX - pending.clientX, event.clientY - pending.clientY) < 5) return;
     if (!active) { active = { ...pending }; makeVisual(active.source); frame = requestAnimationFrame(autoscroll); }
-    active.clientX = event.clientX; active.clientY = event.clientY;
-    preview(event.clientX, event.clientY, active.source, active.offset); event.preventDefault();
+    // Touch screens send several moves per frame: keep the latest, draw it once per frame.
+    active.clientX = event.clientX; active.clientY = event.clientY; active.moved = true;
+    event.preventDefault();
   }, { passive: false }));
   cleanups.push(add(document, 'pointerup', event => {
     if (!pending || event.pointerId !== pending.pointerId) return;

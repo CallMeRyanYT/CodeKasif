@@ -1,5 +1,9 @@
 import { MOVE_MS, TURN_MS, PICKUP_MS, PICKUP_EVENTS, LAUNCH_MS, PRESS_MS } from './robot-motion.js';
 
+const HEADING_ANGLE = { up: 0, right: 90, down: 180, left: 270 };
+// A small arrow floating above KAŞİF's antenna, pointing the way he faces (drawn pointing up).
+const FACING_ARROW = '<span class="robot-facing" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 2 18 15 10 11.5 2 15Z"/></svg></span>';
+
 
 /** Campaign boards show every terrain cell; older small fixtures keep their framing. */
 export function classroomLayout(grid) {
@@ -245,7 +249,9 @@ export class Classroom2D {
     const views = facing ? '<img class="reference-robot robot-view-side" src="/assets/level-one-robot-side.webp" alt=""><img class="reference-robot robot-view-back" src="/assets/level-one-robot-back.webp" alt="">' : '';
     const robotArt = usesReferenceArt(this.level) ? '<span class="reference-robot-art">' + views + '<img class="reference-robot" src="/assets/level-one-robot.webp" alt=""><svg class="reference-face" viewBox="0 0 1312 1199" aria-hidden="true"><path d="M465 407h150v100H465zm247 0h150v100H712z" fill="#0a0908"/><g class="reference-eyes"><path d="M490 484 Q536 391 583 484 M735 484 Q782 391 828 484" fill="none" stroke="#ffdf46" stroke-width="22" stroke-linecap="round"/></g></svg></span>' : robotIcon;
     this.robot.innerHTML = `<span class="classroom-robot-body">${robotArt}</span><span class="dizzy-stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i></span><span class="classroom-win-spark spark-one">✦</span><span class="classroom-win-spark spark-two">✦</span>`;
+    if (facing) this.robot.insertAdjacentHTML('beforeend', FACING_ARROW);
     this.robot.classList.toggle('has-heading', facing);
+    this.facingAngle = null;
     this.plane.append(this.robot);
   }
 
@@ -349,6 +355,14 @@ export class Classroom2D {
       clearTimeout(this.turnTimer); this.turnTimer = setTimeout(() => this.robot?.classList.remove('is-turning'), TURN_MS);
     }
     this.robot.dataset.heading = heading || 'right';
+    // The arrow turns the short way round (a turn about goes clockwise).
+    const target = HEADING_ANGLE[heading] ?? 90;
+    let angle = this.facingAngle ?? target;
+    const delta = ((target - angle) % 360 + 540) % 360 - 180;
+    angle += delta === -180 ? 180 : delta;
+    this.facingAngle = angle;
+    this.robot.style.setProperty('--robot-facing', `${angle}deg`);
+    this.robot.style.setProperty('--robot-facing-turn', animate && !this.reducedMotion ? `${TURN_MS}ms` : '0ms');
   }
 
   paintState(state) {

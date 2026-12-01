@@ -20,6 +20,12 @@ class Surface extends EventTarget {
   remove() { if (this.parent) this.parent.children = this.parent.children.filter(node => node !== this); this.removed = true; }
 }
 
+/** Where the dragged block (ghost) is drawn, read from its transform. */
+function ghostAt(node) {
+  const m = /translate3d\(([-\d.]+)px,([-\d.]+)px,0\) scale\(([-\d.]+),([-\d.]+)\)/.exec(node.style.transform || '');
+  return m ? { left: `${+m[1]}px`, top: `${+m[2]}px`, scale: `${+m[3]} ${+m[4]}` } : {};
+}
+
 function setup() {
   const saved = Object.fromEntries(['document', 'window', 'requestAnimationFrame', 'cancelAnimationFrame'].map(key => [key, globalThis[key]]));
   const root = new Surface('root'), doc = new Surface('document'), windowSurface = new Surface('window'), body = new Surface('body');
@@ -32,7 +38,9 @@ function setup() {
   root.querySelectorAll = selector => selector.includes('[data-puzzle-stack=') ? [card] : [card, trash];
   doc.createElement = () => new Surface('created'); doc.body = body;
   globalThis.document = doc; globalThis.window = windowSurface;
-  globalThis.requestAnimationFrame = () => 1; globalThis.cancelAnimationFrame = () => {};
+  let frames = [];
+  globalThis.requestAnimationFrame = callback => { frames.push(callback); return frames.length; }; globalThis.cancelAnimationFrame = () => {};
+  const runFrame = () => { const due = frames; frames = []; due.forEach(callback => callback(0)); };
   let model = createPuzzleWorkspace(), drops = 0;
   const dispose = mountPuzzleInteractions(root, {
     getWorkspace: () => model,
@@ -43,7 +51,7 @@ function setup() {
     const event = new Event(type, { cancelable: true });
     Object.defineProperty(event, 'target', { value: target });
     Object.assign(event, { pointerId: 1, button: 0, clientX: 20, clientY: 120, ...properties });
-    surface.dispatchEvent(event); return event;
+    surface.dispatchEvent(event); if (type === 'pointermove') runFrame(); return event;
   };
   return { root, doc, canvas, plane, body, palette, card, count, emit, get model() { return model; }, set model(value) { model = value; }, get drops() { return drops; }, cleanup() { dispose(); Object.assign(globalThis, saved); } };
 }
@@ -99,8 +107,8 @@ test('gliding over Start follows the grab point freely; a distant release parks 
     ui.emit(ui.doc, 'pointermove', ui.palette, { clientX: 150, clientY: 144 });
     const ghost = ui.body.children[0], cue = ui.plane.children[0];
     assert.equal(ghost.classList.contains('puzzle-is-snapped'), false);
-    assert.equal(ghost.style.left, '130px');
-    assert.equal(ghost.style.top, '124px');
+    assert.equal(ghostAt(ghost).left, '130px');
+    assert.equal(ghostAt(ghost).top, '124px');
     assert.equal(cue.hidden, true);
     assert.deepEqual(ui.model.connected, []);
     assert.deepEqual(ui.model.detached, []);
@@ -119,12 +127,12 @@ test('passing connected blocks neither attracts the ghost nor moves the target; 
     ui.emit(ui.doc, 'pointermove', ui.palette, { clientX: 150, clientY: 202 });
     ui.emit(ui.doc, 'pointermove', ui.palette, { clientX: 150, clientY: 231 });
     assert.equal(ui.plane.children[0].hidden, true);
-    assert.equal(ui.body.children[0].style.top, '211px');
+    assert.equal(ghostAt(ui.body.children[0]).top, '211px');
     assert.equal(ui.card.style.transform, undefined);
     assert.equal(ui.card.classList.contains('puzzle-preview-shift'), false);
     ui.emit(ui.doc, 'pointermove', ui.palette, { clientX: 150, clientY: 239 });
     assert.equal(ui.plane.children[0].style.top, '140px');
-    assert.equal(ui.body.children[0].style.top, '219px');
+    assert.equal(ghostAt(ui.body.children[0]).top, '219px');
     assert.equal(ui.card.style.transform, undefined);
     assert.deepEqual(ui.model.connected, [{ type: 'right' }]);
     ui.emit(ui.doc, 'pointerup', ui.palette, { clientX: 150, clientY: 239 });
@@ -137,8 +145,8 @@ test('a near connector cue never pulls the held block into place, but release at
   try {
     ui.emit(ui.root, 'pointerdown', ui.palette);
     ui.emit(ui.doc, 'pointermove', ui.palette, { clientX: 155, clientY: 208 });
-    assert.equal(ui.body.children[0].style.left, '135px');
-    assert.equal(ui.body.children[0].style.top, '188px');
+    assert.equal(ghostAt(ui.body.children[0]).left, '135px');
+    assert.equal(ghostAt(ui.body.children[0]).top, '188px');
     assert.equal(ui.plane.children[0].style.left, '30px');
     assert.equal(ui.plane.children[0].style.top, '82px');
     assert.equal(ui.body.children[0].classList.contains('puzzle-is-snapped'), false);
@@ -165,8 +173,8 @@ test('a suffix glides freely over a loose target and joins only upon release nea
     ui.emit(ui.doc, 'pointermove', ui.card, { clientX: 420, clientY: 278 });
     assert.equal(ui.plane.children[0].style.left, '300px');
     assert.equal(ui.plane.children[0].style.top, '158px');
-    assert.equal(ui.body.children[0].style.left, '400px');
-    assert.equal(ui.body.children[0].style.top, '258px');
+    assert.equal(ghostAt(ui.body.children[0]).left, '400px');
+    assert.equal(ghostAt(ui.body.children[0]).top, '258px');
     assert.equal(tail.style.transform, undefined);
     assert.equal(first.style.transform, undefined);
     assert.equal(ui.model.connected.length, 3);
@@ -192,9 +200,9 @@ test('scaled and scrolled canvas geometry keeps the ghost, preview and committed
     ui.emit(ui.doc, 'pointermove', ui.palette, { clientX: 145, clientY: 163 });
     assert.equal(ui.plane.children[0].style.left, '30px');
     assert.equal(ui.plane.children[0].style.top, '82px');
-    assert.equal(ui.body.children[0].style.left, '115px');
-    assert.equal(ui.body.children[0].style.top, '133px');
-    assert.equal(ui.body.children[0].style.scale, '1.5 1.5');
+    assert.equal(ghostAt(ui.body.children[0]).left, '115px');
+    assert.equal(ghostAt(ui.body.children[0]).top, '133px');
+    assert.equal(ghostAt(ui.body.children[0]).scale, '1.5 1.5');
     ui.emit(ui.doc, 'pointerup', ui.palette, { clientX: 145, clientY: 163 });
     assert.deepEqual(ui.model.connected, [{ type: 'up' }]);
   } finally { ui.cleanup(); }
@@ -205,8 +213,8 @@ test('the exact right-edge grab point is preserved while moving a suffix onto bl
   try {
     ui.emit(ui.root, 'pointerdown', ui.card, { clientX: 293, clientY: 235 });
     ui.emit(ui.doc, 'pointermove', ui.card, { clientX: 500, clientY: 430 });
-    assert.equal(ui.body.children[0].style.left, '337px');
-    assert.equal(ui.body.children[0].style.top, '377px');
+    assert.equal(ghostAt(ui.body.children[0]).left, '337px');
+    assert.equal(ghostAt(ui.body.children[0]).top, '377px');
     ui.emit(ui.doc, 'pointerup', ui.card, { clientX: 500, clientY: 430 });
     assert.equal(ui.model.detached[0].x, 237);
     assert.equal(ui.model.detached[0].y, 277);
@@ -312,8 +320,8 @@ test('native dragging uses its actual grab offset instead of a fixed hotspot', (
     const transfer = { setData() {} };
     ui.emit(ui.root, 'dragstart', ui.palette, { clientX: 70, clientY: 150, dataTransfer: transfer });
     ui.emit(ui.root, 'dragover', ui.canvas, { clientX: 400, clientY: 390, dataTransfer: transfer });
-    assert.equal(ui.body.children[0].style.left, '330px');
-    assert.equal(ui.body.children[0].style.top, '340px');
+    assert.equal(ghostAt(ui.body.children[0]).left, '330px');
+    assert.equal(ghostAt(ui.body.children[0]).top, '340px');
     ui.emit(ui.root, 'drop', ui.canvas, { clientX: 400, clientY: 390, dataTransfer: transfer });
     assert.deepEqual(ui.model.connected, []);
     assert.equal(ui.model.detached[0].x, 230);
