@@ -2,7 +2,7 @@ import { MOVE_MS, TURN_MS, PICKUP_MS, PICKUP_EVENTS, LAUNCH_MS, PRESS_MS } from 
 
 const HEADING_ANGLE = { up: 0, right: 90, down: 180, left: 270 };
 // A big bright chevron in front of KAŞİF, on a ring around him (drawn pointing up, turned to his heading).
-const FACING_ARROW = '<span class="robot-facing" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="facing-ring"/><path d="M50 -24 84 14 50 2 16 14Z" class="facing-chevron"/></svg></span>';
+const FACING_ARROW = '<span class="robot-facing" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="facing-ring"/><path d="M50 -9.75 71.25 14 50 6.5 28.75 14Z" class="facing-chevron"/></svg></span>';
 
 
 /** Campaign boards show every terrain cell; older small fixtures keep their framing. */
