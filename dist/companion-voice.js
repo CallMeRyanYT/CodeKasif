@@ -103,9 +103,12 @@ export class CompanionVoice {
     this.frame = requestAnimationFrame(tick);
   }
 
+  /** The KAŞİF on screen: the one popped up beside an open dialog, else the play screen's. */
+  host() { return this.doc?.querySelector('dialog[open] .mission-companion') || this.doc?.querySelector('.mission-companion'); }
+
   // The page re-renders often; every frame finds the companion currently on screen.
   apply(entry, open) {
-    const host = this.doc?.querySelector('.mission-companion');
+    const host = this.host();
     if (!host) return;
     host.classList.add('is-speaking');
     const tip = host.querySelector('.companion-tip');
@@ -126,7 +129,7 @@ export class CompanionVoice {
   }
 
   act(name) {
-    const body = this.doc?.querySelector('.mission-companion .talking-robot-body');
+    const body = this.host()?.querySelector('.talking-robot-body');
     if (!body || !name || this.doc.documentElement.dataset.sceneryMotion === 'off') return;
     body.classList.remove('tr-hop', 'tr-wiggle', 'tr-celebrate', 'tr-nod', 'tr-lean', 'tr-dizzy');
     void body.offsetWidth;
@@ -136,7 +139,7 @@ export class CompanionVoice {
 
   /** Back to the resting companion: its tip text, happy face, mouth closed. */
   restore() {
-    const host = this.doc?.querySelector('.mission-companion');
+    const host = this.host();
     if (!host) return;
     host.classList.remove('is-speaking');
     const tip = host.querySelector('.companion-tip');

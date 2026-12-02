@@ -49,5 +49,6 @@ test('Under three stars on any mission, KAŞİF nudges the child to try again, i
   }
   const app = readFileSync(new URL('../dist/app.js', import.meta.url), 'utf8');
   assert.match(app, /Math\.max\(score, bestBefore\) < 3 \? spoken\(pick\(REACTIONS\.retry\)\)/);
-  assert.match(app, /showSuccess\(score, previousStars, nudge\)/);
+  assert.match(app, /showSuccess\(score, previousStars, nudge, before\)/);
+  assert.match(app, /popUpCompanion\(nudge \|\| cheer/);
 });

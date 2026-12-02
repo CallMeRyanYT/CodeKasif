@@ -16,8 +16,9 @@ import { certificateMarkup, readCertificateName, saveCertificateName } from './c
 import { LOOP, LOOP_END, LOOP_MIN, LOOP_MAX, loopProgram, flattenLoops, loopCardCount, loopDepthAt, matchingLoopEnd, newLoop, carriedLength } from './loop-blocks.js';
 import { storyScene, pendingBeat, readSeen, markSeen, resetSeen } from './story.js';
 import { REACTIONS, LINES, voicePath } from './story-script.js';
+import { factId } from './planet-facts.js';
 import { CompanionVoice, tipVoicePath } from './companion-voice.js';
-import { startBlinking } from './talking-robot.js';
+import { startBlinking, talkingRobotMarkup } from './talking-robot.js';
 import { Coach } from './coach.js';
 import { mountMapTravel, resetPositions } from './map-travel.js';
 let disposeIllustrations = () => {};
@@ -540,12 +541,13 @@ async function runProgram(demo = false) {
   const bestBefore = state.won && !demo ? progressOf(activeChapter).stars[levelIndex] || 0 : 0;
   // Under three stars, KAŞİF nudges the child to try again (said aloud and written in the dialog).
   const nudge = state.won && !demo && Math.max(score, bestBefore) < 3 ? spoken(pick(REACTIONS.retry)) : null;
+  const cheer = state.won && !demo && !nudge ? spoken(pick(REACTIONS.win)) : null;
   if (state.won && !demo && score < 3 && bestBefore < 3 && needsThreeStars()) {
     // A learning mission: KAŞİF made it, but the mission only counts with all three stars.
     feedback = 'needThree';
     companion.stop();
     render(); announce(feedbackText()); showTryForThree(score, state, nudge);
-    if (nudge) companion.say([nudge]);
+    popUpCompanion(nudge);
   } else if (state.won && !demo) {
     feedback = 'success';
     const before = completedCount(activeChapter), previousStars = progressOf(activeChapter).stars[levelIndex] || 0;
@@ -555,8 +557,9 @@ async function runProgram(demo = false) {
     // No cutscenes: the story is one video on the home screen. A mission beat is told in the next mission.
     if (beat?.startsWith('mission-')) pendingLine = beat; else if (beat) markSeen(beat);
     companion.stop();
-    render(); showSuccess(score, previousStars, nudge);
-    if (nudge) companion.say([nudge]);
+    render(); showSuccess(score, previousStars, nudge, before);
+    // Then a space fact about the planet this world is on.
+    popUpCompanion(nudge || cheer, spoken(factId(activeChapter, level().id)));
   } else if (state.won && demo) {
     feedback = 'demo'; render(); announce(text('Demo complete — now try your own route.', 'Demo tamamlandı — şimdi kendi rotanı dene.'));
   } else {
@@ -592,10 +595,36 @@ function showTryForThree(score, finalState, nudge = null) {
       ? text(`KAŞİF made it, but with ${used} blocks. A Repeat can do the same with only ${target}. Can you find the shorter way?`, `KAŞİF başardı ama ${used} blokla. Bir Tekrarla aynısını sadece ${target} blokla yapabilir. Daha kısa yolu bulabilir misin?`)
       : text(`KAŞİF made it, but with ${used} blocks. It can be done with only ${target}. Can you find the shorter way?`, `KAŞİF başardı ama ${used} blokla. Bu görev sadece ${target} blokla yapılabilir. Daha kısa yolu bulabilir misin?`);
   const starRow = [1, 2, 3].map(n => icon('star', n <= score ? 'earned is-collected' : '')).join('');
-  showDialog(`<div class="success-stars" aria-label="${text(`${score} of 3 stars`, `3 yıldızdan ${score}`)}">${starRow}</div><span class="eyebrow">${text('ALMOST THERE!', 'AZ KALDI!')}</span><h2>${text('Get all 3 stars to finish this mission', 'Bu görevi bitirmek için 3 yıldızın hepsini topla')}</h2><div class="three-star-coach"><img src="/assets/level-one-robot.webp" alt=""><div>${nudge ? `<p class="three-star-nudge">“${esc(nudge.text)}”</p>` : ''}<p>${why}</p></div></div><button class="primary dialog-primary" data-dialog="again">${icon('play')}${text('Try again', 'Tekrar dene')}</button>`);
+  showDialog(`<div class="success-stars" aria-label="${text(`${score} of 3 stars`, `3 yıldızdan ${score}`)}">${starRow}</div><span class="eyebrow">${text('ALMOST THERE!', 'AZ KALDI!')}</span><h2>${text('Get all 3 stars to finish this mission', 'Bu görevi bitirmek için 3 yıldızın hepsini topla')}</h2><div class="three-star-coach"><img src="/assets/level-one-robot.webp" alt=""><p>${why}</p></div><button class="primary dialog-primary" data-dialog="again">${icon('play')}${text('Try again', 'Tekrar dene')}</button>`);
   document.querySelector('dialog[open]')?.classList.add('three-star-dialog');
 }
-function showSuccess(score, previous = 0, nudge = null) {
+/** KAŞİF pops up at the bottom left, over the dimmed screen, and says the line beside the open box. */
+function popUpCompanion(line, ...more) {
+  const dialog = document.querySelector('dialog[open]');
+  if (!dialog || !line) return;
+  // When he stops talking the bubble keeps his last line (the planet fact).
+  const last = [line, ...more].filter(Boolean).at(-1);
+  dialog.insertAdjacentHTML('beforeend', `<aside class="mission-companion dialog-companion" aria-live="polite"><div class="companion-bubble"><span class="companion-name">KAŞİF</span><p class="companion-tip">${esc(last.text)}</p></div><span class="companion-robot">${talkingRobotMarkup({ mood: line.mood || 'happy', id: 'dialog-companion' })}</span></aside>`);
+  companion.say([line, ...more.filter(Boolean)]);
+  if (line.act) setTimeout(() => companion.act(line.act), 450);
+}
+/** Counts a total up from `from` to its shown value, with a "+N" that floats up beside it. */
+function countUp(box, from) {
+  const value = box?.querySelector('.count-value'), to = Number(value?.textContent);
+  if (!value || !Number.isFinite(to) || to <= from) return;
+  value.textContent = from;
+  box.insertAdjacentHTML('beforeend', `<span class="count-plus" aria-hidden="true">+${to - from}</span>`);
+  const start = performance.now() + 550, length = 300 + 140 * Math.min(6, to - from);
+  const tick = now => {
+    if (!box.isConnected) return;
+    const t = Math.min(1, Math.max(0, (now - start) / length));
+    value.textContent = Math.round(from + (to - from) * t);
+    if (t < 1) requestAnimationFrame(tick); else box.classList.add('is-counted');
+  };
+  box.classList.add('is-counting');
+  requestAnimationFrame(tick);
+}
+function showSuccess(score, previous = 0, nudge = null, crystalsBefore = null) {
   const final = levelIndex === chapterMissionCount(activeChapter) - 1;
   // Stars already earned on this mission stay marked as collected; only new ones are won again.
   const fresh = Math.max(0, score - previous);
@@ -605,13 +634,17 @@ function showSuccess(score, previous = 0, nudge = null) {
   // Totals for the chapter: every finished mission's goal is one energy crystal.
   const missionCount = chapterMissionCount(activeChapter), totalStars = progressOf(activeChapter).stars.slice(0, missionCount).reduce((sum, n) => sum + n, 0);
   const gem = '<img class="glossy-icon" src="/assets/icons/crystal.svg" alt="">';
-  const totals = `<div class="success-totals" aria-label="${text(`${totalStars} of ${missionCount * 3} stars, ${completedCount(activeChapter)} of ${missionCount} crystals`, `${missionCount * 3} yıldızdan ${totalStars}, ${missionCount} kristalden ${completedCount(activeChapter)}`)}"><span class="success-total-stars"><img class="glossy-icon" src="/assets/icons/star.svg" alt=""><b>${totalStars}<small>/${missionCount * 3}</small></b></span><span class="success-total-crystals">${gem}<b>${completedCount(activeChapter)}<small>/${missionCount}</small></b></span></div>`;
-  showDialog(`<button class="success-home" data-dialog="menu" aria-label="${text('Back to mission map','Görev haritasına dön')}" title="${text('Back to mission map','Görev haritasına dön')}">${icon('home')}</button>${totals}<div class="success-stars" aria-label="${text(`${Math.max(score, previous)} of 3 stars`, `3 yıldızdan ${Math.max(score, previous)}`)}">${starRow}</div>${starNote ? `<p class="success-star-note${fresh ? ' is-new' : ''}">${starNote}</p>` : ''}<span class="eyebrow">${text('MISSION COMPLETE','GÖREV TAMAMLANDI')}</span><h2>${final && activeChapter !== 0 ? text('KEŞFET-1 is ready for space!','KEŞFET-1 uzaya hazır!') : final ? text('Chapter complete, explorer!','Bölüm tamamlandı, kâşif!') : text('Brilliant work, explorer','Harika iş, kâşif')}</h2>${nudge ? `<div class="three-star-coach success-nudge"><img src="/assets/level-one-robot.webp" alt=""><p class="three-star-nudge">“${esc(nudge.text)}”</p></div>` : ''}${final && isBoardChapter(activeChapter) ? `<button class="success-certificate" data-dialog="certificate"><img src="/assets/icons/star.svg" alt="">${text('Get your certificate!', 'Sertifikanı al!')}</button>` : ''}<div class="success-controls"><button class="success-replay" data-dialog="again" aria-label="${text('Try again','Yeniden dene')}" title="${text('Try again','Yeniden dene')}">${icon('reset')}</button><button class="success-next" data-dialog="${final?'menu':'next'}" aria-label="${final?text('Back to mission map','Görev haritasına dön'):text('Next mission','Sonraki görev')}" title="${final?text('Back to mission map','Görev haritasına dön'):text('Next mission','Sonraki görev')}">${icon('arrow')}</button></div>`);
+  const totals = `<div class="success-totals" aria-label="${text(`${totalStars} of ${missionCount * 3} stars, ${completedCount(activeChapter)} of ${missionCount} crystals`, `${missionCount * 3} yıldızdan ${totalStars}, ${missionCount} kristalden ${completedCount(activeChapter)}`)}"><span class="success-total-stars"><img class="glossy-icon" src="/assets/icons/star.svg" alt=""><b><i class="count-value">${totalStars}</i><small>/${missionCount * 3}</small></b></span><span class="success-total-crystals">${gem}<b><i class="count-value">${completedCount(activeChapter)}</i><small>/${missionCount}</small></b></span></div>`;
+  showDialog(`<button class="success-home" data-dialog="menu" aria-label="${text('Back to mission map','Görev haritasına dön')}" title="${text('Back to mission map','Görev haritasına dön')}">${icon('home')}</button>${totals}<div class="success-stars" aria-label="${text(`${Math.max(score, previous)} of 3 stars`, `3 yıldızdan ${Math.max(score, previous)}`)}">${starRow}</div>${starNote ? `<p class="success-star-note${fresh ? ' is-new' : ''}">${starNote}</p>` : ''}<span class="eyebrow">${text('MISSION COMPLETE','GÖREV TAMAMLANDI')}</span><h2>${final && activeChapter !== 0 ? text('KEŞFET-1 is ready for space!','KEŞFET-1 uzaya hazır!') : final ? text('Chapter complete, explorer!','Bölüm tamamlandı, kâşif!') : text('Brilliant work, explorer','Harika iş, kâşif')}</h2>${final && isBoardChapter(activeChapter) ? `<button class="success-certificate" data-dialog="certificate"><img src="/assets/icons/star.svg" alt="">${text('Get your certificate!', 'Sertifikanı al!')}</button>` : ''}<div class="success-controls"><button class="success-replay" data-dialog="again" aria-label="${text('Try again','Yeniden dene')}" title="${text('Try again','Yeniden dene')}">${icon('reset')}</button><button class="success-next" data-dialog="${final?'menu':'next'}" aria-label="${final?text('Back to mission map','Görev haritasına dön'):text('Next mission','Sonraki görev')}" title="${final?text('Back to mission map','Görev haritasına dön'):text('Next mission','Sonraki görev')}">${icon('arrow')}</button></div>`);
   const stopConfetti = mountVictoryCelebration(document.querySelector('dialog[open]'), {
     reducedMotion: reducedRobotMotion
   });
   audio.play('complete');
   disposeVictory = () => { stopConfetti(); audio.cancel(); };
+  // The new stars and crystal are added before the child's eyes.
+  const shown = document.querySelector('dialog[open] .success-totals');
+  countUp(shown?.querySelector('.success-total-stars'), totalStars - fresh);
+  if (Number.isInteger(crystalsBefore)) countUp(shown?.querySelector('.success-total-crystals'), crystalsBefore);
 }
 // Android app only: versions and the last update result, so a teacher can see why a tablet is behind.
 function appendUpdatePanel() {

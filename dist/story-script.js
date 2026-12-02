@@ -7,6 +7,7 @@
 //
 // Speakers: kasif (the robot), nova (KEŞFET LAB's mission-control AI), you (the child's reply).
 
+import { factLines } from './planet-facts.js';
 export const LINES = {
   // Opening: KAŞİF wakes up and meets the child.
   'intro-1': { who: 'nova', en: 'KEŞFET LAB systems online. A new coding instructor has arrived!', tr: 'KEŞFET LAB sistemleri açık. Yeni bir kodlama eğitmeni geldi!' },
@@ -75,6 +76,10 @@ export const LINES = {
   'react-stuck': { who: 'kasif', mood: 'thinking', en: 'Hmm, I stopped before the goal.', tr: 'Hmm, hedefe varmadan durdum.' },
   'react-win-1': { who: 'kasif', mood: 'happy', en: 'We did it!', tr: 'Başardık!' },
   'react-win-2': { who: 'kasif', mood: 'happy', en: 'Woo-hoo! Mission complete!', tr: 'Yuppi! Görev tamam!' },
+  // Said beside the success box after a three-star win.
+  'react-win-3': { who: 'kasif', mood: 'happy', act: 'celebrate', en: 'Three stars! You are a real coder!', tr: 'Üç yıldız! Sen gerçek bir kodlayıcısın!' },
+  'react-win-4': { who: 'kasif', mood: 'happy', act: 'celebrate', en: 'Wow, perfect code! I am so proud of you!', tr: 'Vay, kusursuz kod! Seninle gurur duyuyorum!' },
+  'react-win-5': { who: 'kasif', mood: 'happy', act: 'celebrate', en: 'Yes! Another crystal for our collection!', tr: 'Evet! Koleksiyonumuza bir kristal daha!' },
   // Said when a mission ends with fewer than three stars: a cheeky nudge to try again.
   'react-retry-1': { who: 'kasif', mood: 'happy', en: 'We could have gotten more stars! Is that really your true potential?', tr: 'Daha fazla yıldız toplayabilirdik! Gerçek potansiyelin bu mu sence?' },
   'react-retry-2': { who: 'kasif', mood: 'happy', en: 'Not bad! But I know you can do even better. Shall we try again?', tr: 'Fena değil! Ama daha da iyisini yapabileceğini biliyorum. Tekrar deneyelim mi?' },
@@ -82,6 +87,8 @@ export const LINES = {
   'react-retry-4': { who: 'kasif', mood: 'happy', en: 'We made it! But I bet we can do it even better. Let’s find the best way together!', tr: 'Başardık! Ama bahse girerim daha da iyisini yapabiliriz. En iyi yolu birlikte bulalım!' },
   'react-retry-5': { who: 'kasif', mood: 'happy', en: 'Three shiny stars are waiting for us! One more try?', tr: 'Üç parlak yıldız bizi bekliyor! Bir kez daha deneyelim mi?' }
 };
+// A space fact about the planet after every mission (planet-facts.js).
+Object.assign(LINES, factLines());
 
 const BACKDROPS = {
   lab: '/assets/chapter-one-robot-base.webp',
@@ -121,7 +128,7 @@ export const REACTIONS = {
   crystal: ['react-crystal-1', 'react-crystal-2'],
   bump: ['react-bump-1', 'react-bump-2'],
   stuck: ['react-stuck'],
-  win: ['react-win-1', 'react-win-2'],
+  win: ['react-win-1', 'react-win-2', 'react-win-3', 'react-win-4', 'react-win-5'],
   retry: ['react-retry-1', 'react-retry-2', 'react-retry-3', 'react-retry-4', 'react-retry-5']
 };
 

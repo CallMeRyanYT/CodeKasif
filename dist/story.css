@@ -259,3 +259,17 @@ dialog.game-dialog.three-star-dialog{text-align:center;width:min(480px,calc(100v
 .three-star-coach .three-star-nudge{font-weight:800;color:#ffe07a;margin:0 0 6px}
 .three-star-coach .three-star-nudge:only-child{margin:0}
 .success-nudge{margin:10px 0 12px}
+/* KAŞİF pops up at the bottom left beside a success or try-again box and says his line. */
+dialog .mission-companion.dialog-companion{position:fixed;left:clamp(8px,2vw,32px);bottom:calc(var(--guide-width)*-.38);top:auto;width:var(--guide-width);z-index:2;pointer-events:none;animation:companion-pop .7s cubic-bezier(.3,1.45,.5,1) .15s both;text-align:left}
+@keyframes companion-pop{from{transform:translateY(70%);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:760px),(max-height:520px){dialog .mission-companion.dialog-companion{--guide-width:min(260px,46vw)}}
+@media(prefers-reduced-motion:reduce){dialog .mission-companion.dialog-companion{animation:none}}
+/* Totals count up with a "+N" that floats away. */
+.success-totals>span{position:relative}
+.success-totals .count-plus{position:absolute;right:-6px;top:-12px;padding:2px 9px;border-radius:999px;background:#ffd23f;color:#4a2a00;font:900 18px/1.2 Outfit,system-ui,sans-serif;box-shadow:0 3px 0 #b77d00;animation:count-plus 1.6s ease-out .45s both;pointer-events:none}
+.success-total-crystals .count-plus{background:#6fe3ff;color:#003a4f;box-shadow:0 3px 0 #1d8fb0}
+@keyframes count-plus{0%{transform:translateY(8px) scale(.4);opacity:0}18%{transform:translateY(0) scale(1.15);opacity:1}70%{transform:translateY(-6px) scale(1);opacity:1}100%{transform:translateY(-26px) scale(.9);opacity:0}}
+.success-totals .is-counting b{transition:transform .2s}
+.success-totals .is-counted b{animation:count-done .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes count-done{50%{transform:scale(1.18)}}
+.success-totals .count-value{font-style:normal}
