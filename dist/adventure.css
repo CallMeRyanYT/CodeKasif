@@ -355,10 +355,46 @@ html[data-scenery-motion=off] .map-traveler img{animation:none}
 .mars-trail-edge{stroke:#8a3a1c99;stroke-width:34px}
 .mars-trail-road{stroke:#f6d3a1;stroke-width:26px}
 .mars-trail-tracks{stroke:#c9824f;stroke-width:3px;stroke-dasharray:2 9}
-/* The ice map is shown whole on landscape screens (PC and tablets): fitted to the
-   height under the icon strip and centred, never cropped. Any space left at the
-   sides shows a soft, pre-blurred copy of the same map (no CSS blur: tablets). */
+/* The ice map fills landscape screens (PC and tablets) with no side bars. It is
+   centred on the road (missions sit between 18% and 77% of the map height), so the
+   crop at the top and bottom never hides a mission. Only on very wide screens
+   (wider than about 2.1:1) is it capped, and a pre-blurred copy fills the sides. */
 @media(orientation:landscape){
-  .adventure-map .map-layout-fitted .all-missions.chapter-map-0.ice-map{top:calc(var(--map-bar) + (100svh - var(--map-bar)) / 2);transform:translate(-50%,-50%);width:min(100vw,(100svh - var(--map-bar)) * 1.5)!important}
+  .adventure-map .map-layout-fitted .all-missions.chapter-map-0.ice-map{top:calc(var(--map-bar) + (100svh - var(--map-bar)) / 2);transform:translate(-50%,-48%);width:min(max(100vw,(100svh - var(--map-bar)) * 1.5),(100svh - var(--map-bar)) * 2.12)!important}
   .adventure-map:has(.all-missions.ice-map){background:#0b1f3a url('/assets/ice-map-blur.webp') center/cover no-repeat!important}
 }
+
+/* The fact robot on every world map: top left, under the icon strip, where no
+   mission sits on any map. Tap: the next fact pops in. */
+.map-fact{position:fixed;z-index:4;left:clamp(10px,1.6vw,24px);top:calc(var(--map-bar,64px) + 12px);display:flex;align-items:flex-start;gap:8px;max-width:min(360px,44vw);padding:0;border:0;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.map-fact-robot{flex:none;width:clamp(70px,8vw,110px);height:auto;filter:drop-shadow(0 6px 10px #0009);animation:map-fact-bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.map-fact-bubble{position:relative;display:grid;gap:4px;margin-top:6px;padding:10px 14px 9px;border-radius:16px;background:#061c3ef2;border:2px solid #27dfff;box-shadow:0 8px 22px #0008,inset 0 0 14px #27dfff22;font-size:clamp(13px,1.15vw,16px);line-height:1.3}
+.map-fact-bubble::before{content:"";position:absolute;left:-9px;top:18px;border:8px solid transparent;border-right-color:#27dfff;border-left:0}
+.map-fact-bubble b{color:#ffd23f;font-size:.78em;letter-spacing:.08em;text-transform:uppercase}
+.map-fact-bubble small{color:#9fe9ff;font-size:.74em;opacity:.85}
+.map-fact:hover .map-fact-bubble,.map-fact:focus-visible .map-fact-bubble{border-color:#ffd23f}
+.map-fact:active .map-fact-robot{transform:scale(.94)}
+.map-fact.is-new .map-fact-text{animation:map-fact-new .45s ease-out}
+.map-fact.is-new .map-fact-robot{animation:map-fact-hop .5s ease-out,map-fact-bob 3.2s ease-in-out .5s infinite}
+@keyframes map-fact-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes map-fact-hop{0%{transform:translateY(0)}35%{transform:translateY(-12px) rotate(-6deg)}70%{transform:translateY(0) rotate(3deg)}100%{transform:none}}
+@keyframes map-fact-new{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(orientation:portrait){.map-fact{max-width:min(320px,70vw)}}
+@media(prefers-reduced-motion:reduce){.map-fact-robot,.map-fact.is-new .map-fact-robot,.map-fact.is-new .map-fact-text{animation:none}}
+
+/* Drifting weather on the world maps (adventure.js weather()). Each layer is twice
+   the map width with a repeating tile, so sliding it by half loops seamlessly. Only
+   transform is animated: the compositor moves it without repainting the map. */
+.map-weather{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.map-weather .wx{position:absolute;top:0;left:0;width:200%;height:100%;background-repeat:repeat-x;background-size:50% 100%;will-change:transform;animation:wx-drift 80s linear infinite}
+.map-weather .wx-b{animation-duration:115s;animation-direction:reverse}
+.weather-neptune .wx-a{background-image:radial-gradient(ellipse 40% 17% at 45% 55%,#e4f3ffa6,#e4f3ffa6 22%,transparent 75%),radial-gradient(ellipse 30% 14% at 62% 20%,#d6ecff99,#d6ecff99 22%,transparent 75%),radial-gradient(ellipse 36% 12% at 42% 92%,#e4f3ff8c,#e4f3ff8c 22%,transparent 75%)}
+.weather-neptune .wx-b{background-image:radial-gradient(ellipse 38% 16% at 55% 38%,#e8f5ff8c,#e8f5ff8c 22%,transparent 75%),radial-gradient(ellipse 32% 14% at 36% 72%,#d6ecff99,#d6ecff99 22%,transparent 75%),radial-gradient(ellipse 28% 12% at 66% 6%,#cfe8ff80,#cfe8ff80 22%,transparent 75%)}
+.weather-mars .wx-a{background-image:radial-gradient(ellipse 40% 16% at 45% 52%,#ffd9b080,#ffd9b080 22%,transparent 75%),radial-gradient(ellipse 30% 13% at 62% 82%,#ffcf9f80,#ffcf9f80 22%,transparent 75%),radial-gradient(ellipse 34% 12% at 40% 20%,#ffc89470,#ffc89470 22%,transparent 75%)}
+.weather-mars .wx-b{background-image:radial-gradient(ellipse 36% 14% at 58% 88%,#ffcb9a73,#ffcb9a73 22%,transparent 75%),radial-gradient(ellipse 38% 14% at 40% 38%,#ffdab47a,#ffdab47a 22%,transparent 75%),radial-gradient(ellipse 26% 11% at 70% 64%,#ffc28c66,#ffc28c66 22%,transparent 75%)}
+.weather-mars .wx-a{animation-duration:55s}.weather-mars .wx-b{animation-duration:75s}
+.weather-earth .wx-a{background-image:radial-gradient(ellipse 18% 5% at 25% 12%,#ffffffb3,transparent 70%),radial-gradient(ellipse 14% 4% at 70% 7%,#ffffff99,transparent 70%),radial-gradient(ellipse 16% 5% at 55% 92%,#ffffff80,transparent 70%)}
+.weather-earth .wx-b{background-image:radial-gradient(ellipse 15% 4% at 40% 20%,#ffffff8c,transparent 70%),radial-gradient(ellipse 18% 5% at 85% 88%,#ffffff73,transparent 70%),radial-gradient(ellipse 12% 4% at 10% 75%,#ffffff66,transparent 70%)}
+@keyframes wx-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+html[data-scenery-motion=off] .map-weather .wx{animation:none}
+@media(prefers-reduced-motion:reduce){.map-weather .wx{animation:none}}

@@ -64,6 +64,14 @@ export const LINES = {
   'f-4': { who: 'kasif', mood: 'happy', act: 'celebrate', en: 'Liftoff! See you on the next adventure, teacher!', tr: 'Kalkış! Bir sonraki macerada görüşürüz öğretmenim!' },
 
 
+  // The rocket trip to the next world, once every crystal is collected (rocket-trip.js).
+  'trip-board-mars': { who: 'kasif', mood: 'happy', act: 'celebrate', en: 'All the crystals are in! Next stop: Mars!', tr: 'Bütün kristaller tamam! Sıradaki durak: Mars!' },
+  'trip-board-neptune': { who: 'kasif', mood: 'happy', act: 'celebrate', en: 'All the crystals are in! Next stop: Neptune!', tr: 'Bütün kristaller tamam! Sıradaki durak: Neptün!' },
+  'trip-space-mars': { who: 'kasif', mood: 'surprised', en: 'Look at all the stars! Mars, here we come!', tr: 'Şu yıldızlara bak! Mars, geliyoruz!' },
+  'trip-space-neptune': { who: 'kasif', mood: 'surprised', en: 'Neptune is very far away. Hold on tight!', tr: 'Neptün çok uzakta. Sıkı tutun!' },
+  'trip-land-mars': { who: 'kasif', mood: 'happy', act: 'hop', en: 'Touchdown! Hello, Mars!', tr: 'İniş tamam! Merhaba Mars!' },
+  'trip-land-neptune': { who: 'kasif', mood: 'happy', act: 'hop', en: 'Touchdown! Hello, icy Neptune!', tr: 'İniş tamam! Merhaba buz gibi Neptün!' },
+
   // Short reactions while a program runs.
   // World 2: said before Mars mission 2's tip, where the Repeat block is introduced.
   'mars-hello': { who: 'kasif', mood: 'happy', act: 'celebrate', en: 'We made it to Mars! The roads here are much longer, so I learned a new trick: I can repeat a move!', tr: 'Mars’a vardık! Buradaki yollar çok daha uzun, o yüzden yeni bir numara öğrendim: bir hareketi tekrarlayabiliyorum!' },

@@ -4,6 +4,32 @@ import { chapterMissionCount } from './chapter-config.js';
 import { hasCertificate } from './certificate.js';
 import { MARS_MAZES } from './mars-missions.js';
 import { ICE_MAZES } from './ice-missions.js';
+import { PLANETS, PLANET_FACTS } from './planet-facts.js';
+
+// A quiet KAŞİF in the top-left corner of every world map (no mission sits there on
+// any of the three maps) shows a space fact about the world's planet. Each tap shows
+// the next one. He does not speak: the text is enough on a map children browse.
+let mapFactTurn = Math.floor(Math.random() * 15);
+const factFor = (chapter, lang, turn) => {
+  const list = PLANET_FACTS[PLANETS[chapter]] || [];
+  return list.length ? list[((turn % list.length) + list.length) % list.length][lang === 'tr' ? 1 : 0] : '';
+};
+export function mapFactMarkup(chapter, lang) {
+  if (!PLANETS[chapter]) return '';
+  const label = lang === 'tr' ? 'Biliyor muydun?' : 'Did you know?';
+  const hint = lang === 'tr' ? 'Yeni bilgi için dokun' : 'Tap for another fact';
+  return `<button class="map-fact" data-action="map-fact" data-chapter="${chapter}" data-fact-lang="${lang}" aria-live="polite" aria-label="${label} ${escape(factFor(chapter, lang, mapFactTurn))} · ${hint}"><img class="map-fact-robot" src="/assets/level-one-robot.webp" alt="" draggable="false"><span class="map-fact-bubble"><b>${label}</b><span class="map-fact-text">${escape(factFor(chapter, lang, mapFactTurn))}</span><small>${hint} ›</small></span></button>`;
+}
+/** Tap on the map robot: the next fact, in place (no re-render of the map). */
+export function nextMapFact(button) {
+  if (!button) return;
+  mapFactTurn += 1;
+  const lang = button.dataset.factLang, fact = factFor(Number(button.dataset.chapter), lang, mapFactTurn);
+  const text = button.querySelector('.map-fact-text');
+  if (text) text.textContent = fact;
+  button.setAttribute('aria-label', `${lang === 'tr' ? 'Biliyor muydun?' : 'Did you know?'} ${fact}`);
+  button.classList.remove('is-new'); void button.offsetWidth; button.classList.add('is-new');
+}
 
 // World 2's fifteen missions follow a rover trail across the desert of the wide
 // Mars map (mars-map.webp, 3:2): from the base dome (bottom left) over the bridge
@@ -45,14 +71,18 @@ function buildingSigns(chapter, map = false) {
   return `<svg class="${map?'map-building-signs':'building-signs'}" viewBox="0 0 ${map?'1024 1536':'512 1024'}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${finish}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${chapter===1?'#efdfc9':'#f0f0e9'}" stop-opacity=".72"/><stop offset="1" stop-color="${chapter===1?'#ba9c7e':'#b8c5c5'}" stop-opacity=".48"/></linearGradient></defs><g transform="translate(${x} ${y}) rotate(${angle}) skewX(-5)"><path d="M-5 ${-size-3} Q${width/2} ${-size+1} ${width+5} ${-size-3} L${width+5} 4 Q${width/2} 7 -5 4Z" fill="url(#${finish})"/><path d="M-5 4 Q${width/2} 7 ${width+5} 4" fill="none" stroke="#55696b" stroke-opacity=".2" stroke-width=".6"/><text x="0" y="0" textLength="${width}" lengthAdjust="spacingAndGlyphs" font-family="Arial,sans-serif" font-weight="700" font-size="${size}"><tspan fill="#293d40">Keşfet</tspan><tspan fill="#d36517"> lab</tspan></text></g></svg>`;
 }
 
+// Drifting weather over each map: Earth's cloud wisps, Mars dust, Neptune's icy fog.
+// Two big soft layers per map, painted once from CSS gradients and only slid sideways
+// (GPU transform), so tablets never repaint the map the way falling snow did.
+const weather = chapter => `<div class="map-weather weather-${['earth', 'mars', 'neptune'][chapter]}" aria-hidden="true"><i class="wx wx-a"></i><i class="wx wx-b"></i></div>`;
 function livingScenery(chapter=0, card=false) {
   if(card)return `<canvas class="chapter-animation" data-illustration="chapter" data-chapter="${chapter}" data-src="/assets/chapter-islands.webp" aria-hidden="true"></canvas>`;
   // Chapter 2 is Mars: no terrestrial wildlife or flowing-water effects.
-  if (chapter === 1) return "";
+  if (chapter === 1) return weather(1);
   // The ice map is still: falling snow kept tablets redrawing the whole map.
-  if (chapter === 2) return '';
+  if (chapter === 2) return weather(2);
   // The wide Explorer map: its rivers and waterfalls flow, and birds fly over it.
-  return `<canvas class="water-texture" data-illustration="water" data-water="wide" data-src="/assets/journey-map.webp" data-mask="/assets/journey-map-water-mask.png" aria-hidden="true"></canvas><canvas class="bird-layer" data-illustration="birds" aria-hidden="true"></canvas>`;
+  return weather(0) + `<canvas class="water-texture" data-illustration="water" data-water="wide" data-src="/assets/journey-map.webp" data-mask="/assets/journey-map-water-mask.png" aria-hidden="true"></canvas><canvas class="bird-layer" data-illustration="birds" aria-hidden="true"></canvas>`;
 }
 
 export function adventureMenu({ page, chapter, world, lang, progress, sound, theme, unlockAll, motion = true }) {
@@ -79,7 +109,7 @@ export function adventureMenu({ page, chapter, world, lang, progress, sound, the
     const segment = LEVELS.slice(0, missionCount);
     // Stars and crystals, top right where the logo used to be.
     hud = `<div class="map-hud" aria-label="${t(`${stars} of ${maxStars} stars, ${crystals} of ${missionCount} crystals`, `${maxStars} yıldızdan ${stars}, ${missionCount} kristalden ${crystals}`)}"><span class="map-hud-item"><img src="/assets/icons/star.svg" alt=""><b>${stars}</b><small>/${maxStars}</small></span><span class="map-hud-item"><img src="/assets/icons/crystal.svg" alt=""><b>${crystals}</b><small>/${missionCount}</small></span>${chapter <= 2 && hasCertificate(progress.stars) ? `<button class="map-hud-item map-certificate" data-action="certificate" data-chapter="${chapter}" aria-label="${t('Your certificate', 'Sertifikan')}"><img src="/assets/icons/star.svg" alt="">${t('Certificate', 'Sertifika')}</button>` : ''}</div>`;
-    content = `<header class="map-heading"><button class="space-back" data-action="chapters">‹ ${t('Back', 'Geri')}</button><div><span class="space-eyebrow">${names[chapter]} · ${t(`${missionCount} MISSIONS · ${worldCount} WORLDS`, `${missionCount} GÖREV · ${worldCount} DÜNYA`)}</span><h1>${t('Your adventure map', 'Macera haritan')}</h1></div></header><div class="map-layout${chapter <= 2 ? ' map-layout-fitted' : ''}"><aside class="map-sidebar" hidden>${brand}<strong class="space-score">★ ${stars} / ${maxStars}</strong><div class="mission-brief"><span class="space-eyebrow">${t('LEVEL', 'SEVİYE')} ${chapter + 1}</span><h2>${names[chapter]}</h2><p>${l(w.story)}</p><ul><li>★ ${t(`${missionCount} missions`, `${missionCount} görev`)}</li><li>♟ ${l(CHAPTERS[chapter].age)}</li><li>⚑ ${t('One big adventure', 'Büyük bir macera')}</li></ul>${chapter ? `<small>${t('Preview: this age path currently shares the Explorer missions, with extra turning commands.', 'Önizleme: bu yaş yolu şu anda ek dönüş komutlarıyla Kâşif görevlerini kullanır.')}</small>` : ''}</div><button class="space-button blue" data-action="story">▣ ${t('Read the story', 'Hikâyeyi oku')}</button></aside><section class="journey-map all-missions chapter-map-${chapter}${chapter === 1 ? ' chapter-map-0 mars-map' : chapter === 2 ? ' chapter-map-0 ice-map' : ''}" aria-label="${t('Mission map', 'Görev haritası')}"><div class="map-scenery" aria-hidden="true"><img src="${['/assets/journey-map.webp','/assets/mars-map.webp','/assets/ice-map.webp'][chapter]}" alt=""></div>${livingScenery(chapter)}${chapter === 0 ? '' : chapter === 1 ? `<svg class="mars-trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="mars-trail-edge" d="${trailPath(MARS_ROUTE)}"/><path class="mars-trail-road" d="${trailPath(MARS_ROUTE)}"/><path class="mars-trail-tracks" d="${trailPath(MARS_ROUTE)}"/></svg>` : chapter === 2 ? '' : buildingSigns(chapter,true)}<svg class="ridge-stairs" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M84 27 Q88 23 81 20 Q72 18 62 17 L55 14"/></svg>${segment.map((mission, n) => { const index = n; const earned = progress.stars[index]; const open = unlockAll || index === 0 || progress.stars[index - 1] > 0; const finale = chapter <= 2 && n === segment.length - 1; return `<button class="mission-node ${earned ? 'earned' : ''}${finale ? ' node-finale' : ''}" style="--x:${positions[n][0]}%;--y:${positions[n][1]}%" data-level="${index}" ${open ? '' : 'disabled'} aria-label="${t('Mission', 'Görev')} ${mission.id}: ${l(missionNames(mission, chapter))} · ${earned}/3 ${t('stars','yıldız')}"><span class="node-orb">${open ? mission.id : '🔒'}</span><span class="node-stars" aria-hidden="true">${[1,2,3].map(s => `<i class="${s <= earned ? 'lit' : ''}">★</i>`).join('')}</span><span class="node-title">${l(missionNames(mission, chapter))}</span></button>`; }).join('')}${chapter <= 2 ? '<div class="map-traveler" hidden aria-hidden="true"><img src="/assets/level-one-robot.webp" alt="" draggable="false"></div>' : ''}<p class="map-caption">${t('Pick a mission. Build a route. Make a discovery.', 'Bir görev seç. Bir rota oluştur. Yeni şeyler keşfet.')}</p></section></div>`;
+    content = `<header class="map-heading"><button class="space-back" data-action="chapters">‹ ${t('Back', 'Geri')}</button><div><span class="space-eyebrow">${names[chapter]} · ${t(`${missionCount} MISSIONS · ${worldCount} WORLDS`, `${missionCount} GÖREV · ${worldCount} DÜNYA`)}</span><h1>${t('Your adventure map', 'Macera haritan')}</h1></div></header><div class="map-layout${chapter <= 2 ? ' map-layout-fitted' : ''}"><aside class="map-sidebar" hidden>${brand}<strong class="space-score">★ ${stars} / ${maxStars}</strong><div class="mission-brief"><span class="space-eyebrow">${t('LEVEL', 'SEVİYE')} ${chapter + 1}</span><h2>${names[chapter]}</h2><p>${l(w.story)}</p><ul><li>★ ${t(`${missionCount} missions`, `${missionCount} görev`)}</li><li>♟ ${l(CHAPTERS[chapter].age)}</li><li>⚑ ${t('One big adventure', 'Büyük bir macera')}</li></ul>${chapter ? `<small>${t('Preview: this age path currently shares the Explorer missions, with extra turning commands.', 'Önizleme: bu yaş yolu şu anda ek dönüş komutlarıyla Kâşif görevlerini kullanır.')}</small>` : ''}</div><button class="space-button blue" data-action="story">▣ ${t('Read the story', 'Hikâyeyi oku')}</button></aside><section class="journey-map all-missions chapter-map-${chapter}${chapter === 1 ? ' chapter-map-0 mars-map' : chapter === 2 ? ' chapter-map-0 ice-map' : ''}" aria-label="${t('Mission map', 'Görev haritası')}"><div class="map-scenery" aria-hidden="true"><img src="${['/assets/journey-map.webp','/assets/mars-map.webp','/assets/ice-map.webp'][chapter]}" alt=""></div>${livingScenery(chapter)}${chapter === 0 ? '' : chapter === 1 ? `<svg class="mars-trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="mars-trail-edge" d="${trailPath(MARS_ROUTE)}"/><path class="mars-trail-road" d="${trailPath(MARS_ROUTE)}"/><path class="mars-trail-tracks" d="${trailPath(MARS_ROUTE)}"/></svg>` : chapter === 2 ? '' : buildingSigns(chapter,true)}<svg class="ridge-stairs" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M84 27 Q88 23 81 20 Q72 18 62 17 L55 14"/></svg>${segment.map((mission, n) => { const index = n; const earned = progress.stars[index]; const open = unlockAll || index === 0 || progress.stars[index - 1] > 0; const finale = chapter <= 2 && n === segment.length - 1; return `<button class="mission-node ${earned ? 'earned' : ''}${finale ? ' node-finale' : ''}" style="--x:${positions[n][0]}%;--y:${positions[n][1]}%" data-level="${index}" ${open ? '' : 'disabled'} aria-label="${t('Mission', 'Görev')} ${mission.id}: ${l(missionNames(mission, chapter))} · ${earned}/3 ${t('stars','yıldız')}"><span class="node-orb">${open ? mission.id : '🔒'}</span><span class="node-stars" aria-hidden="true">${[1,2,3].map(s => `<i class="${s <= earned ? 'lit' : ''}">★</i>`).join('')}</span><span class="node-title">${l(missionNames(mission, chapter))}</span></button>`; }).join('')}${chapter <= 2 ? '<div class="map-traveler" hidden aria-hidden="true"><img src="/assets/level-one-robot.webp" alt="" draggable="false"></div>' : ''}<p class="map-caption">${t('Pick a mission. Build a route. Make a discovery.', 'Bir görev seç. Bir rota oluştur. Yeni şeyler keşfet.')}</p></section></div>${chapter <= 2 ? mapFactMarkup(chapter, lang) : ''}`;
   }
   return `<main class="adventure-shell adventure-${page}"><div class="adventure-top">${page === 'home' ? '' : '<button class="space-back" data-action="home">⌂ '+t('Main menu','Ana menü')+'</button>'}${hud}${controls}</div>${content}</main>`;
 }

@@ -24,8 +24,14 @@ export function enterFullscreen(doc = document) {
   if (!request || fullscreenElement(doc)) return Promise.resolve(false);
   try {
     const result = request.call(el, { navigationUI: 'hide' });
-    return Promise.resolve(result).then(() => true, () => false);
+    // Turning the tablet must not turn the game: once fullscreen, keep it landscape
+    // (the Android app does the same with screenOrientation="sensorLandscape").
+    return Promise.resolve(result).then(() => { lockLandscape(); return true; }, () => false);
   } catch { return Promise.resolve(false); }
+}
+/** Keeps the game landscape (either way up). Browsers allow it only in fullscreen. */
+export function lockLandscape(win = globalThis) {
+  try { return Promise.resolve(win.screen?.orientation?.lock?.('landscape')).catch(() => {}); } catch { return Promise.resolve(); }
 }
 export function exitFullscreen(doc = document) {
   const exit = doc.exitFullscreen || doc.webkitExitFullscreen;
