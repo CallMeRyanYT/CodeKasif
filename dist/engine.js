@@ -246,6 +246,10 @@ export function simulate(level, program) {
   return state;
 }
 
+/** The first three missions of every world teach the basics: they count only with all three stars. */
+export const THREE_STAR_MISSIONS = 3;
+export const requiresThreeStars = missionIndex => Number.isInteger(missionIndex) && missionIndex >= 0 && missionIndex < THREE_STAR_MISSIONS;
+
 export function scoreRun(level, state, physicalBlocks) {
   if (!state.won || state.error) return 0;
   const total = level.grid.join('').split('C').length - 1;
