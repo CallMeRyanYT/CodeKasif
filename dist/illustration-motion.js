@@ -228,15 +228,17 @@ export function mountIllustrations(root) {
     const home = kind === 'robot', chapter = kind === 'chapter' ? Number(canvas.dataset.chapter) : null;
     const src = home ? '/assets/spaceport-menu.webp' : canvas.dataset.src;
     const extra = home ? load('/assets/spaceport-arm-plate.webp')
-      : chapter > 0 ? load('/assets/chapter-dish-plate.webp')
+      : chapter === 1 ? load('/assets/chapter-dish-plate.webp')
       : chapter === 0 ? load('/assets/chapter-one-card-water-mask.png')
       : canvas.dataset.mask ? load(canvas.dataset.mask) : Promise.resolve(null);
     Promise.all([load(src), extra]).then(([img, plate]) => {
       if (stopped) return;
-      if (chapter !== null) { img = chapterSprite(img, chapter); if (chapter > 0 && plate) plate = chapterSprite(plate, chapter); }
+      if (chapter !== null) { img = chapterSprite(img, chapter); if (chapter === 1 && plate) plate = chapterSprite(plate, chapter); }
       const entry = { canvas, ctx: canvas.getContext('2d'), img, plate, home, chapter };
       if (home) Object.assign(entry, wavingArm(img, plate));
-      else if (chapter > 0) entry.dish = satelliteLayer(img, chapter);
+      else if (chapter === 1) entry.dish = satelliteLayer(img, chapter);
+      // Neptune's card (world 3) is a still picture.
+      else if (chapter === 2) entry.still = true;
       else if (chapter === 0) entry.regions = waterRegions(plate, CARD_WATER);
       else if (plate) entry.regions = waterRegions(plate, canvas.dataset.water === 'wide' ? MAP_WATER_WIDE : MAP_WATER);
       else { canvas.hidden = true; return; }
@@ -298,6 +300,8 @@ export function mountIllustrations(root) {
           });
           canvas.dataset.starTime = time.toFixed(2);
         }
+      } else if (e.still) {
+        if (!e.drawn) c.drawImage(img, 0, 0);
       } else if (e.chapter > 0) {
         // Only the satellite dish moves; the rest of the card keeps its first paint.
         if (!e.drawn) c.drawImage(img, 0, 0);

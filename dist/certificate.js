@@ -27,12 +27,12 @@ export function certificateDate(date = new Date(), lang = 'en') {
 /** The certificate's words in one language, shared by the screen and the PDF. */
 export function certificateText({ lang = 'en', missions = 15, world = 0 } = {}) {
   const t = (en, tr) => lang === 'tr' ? tr : en;
-  // World 3 (ice): the Code Master certificate.
+  // World 3 (icy Neptune): the Code Master certificate.
   if (world === 2) return {
-    eyebrow: t('ICE MISSION CERTIFICATE', 'BUZ GÖREVİ SERTİFİKASI'),
+    eyebrow: t('NEPTUNE MISSION CERTIFICATE', 'NEPTÜN GÖREVİ SERTİFİKASI'),
     title: t('Code Master', 'Kod Ustası'),
     givenTo: t('This certificate is proudly given to', 'Bu sertifika gururla verilir:'),
-    reason: t(`for finishing all ${missions} ice missions, using Repeat like a real code master and opening the gate of the Polar Station!`, `${missions} buz görevinin hepsini bitirdiği, Tekrarla’yı gerçek bir kod ustası gibi kullandığı ve Kutup İstasyonu’nun kapısını açtığı için!`),
+    reason: t(`for finishing all ${missions} missions on icy Neptune, using Repeat like a real code master and opening the gate of the Neptune Station!`, `Buzlu Neptün’deki ${missions} görevin hepsini bitirdiği, Tekrarla’yı gerçek bir kod ustası gibi kullandığı ve Neptün İstasyonu’nun kapısını açtığı için!`),
     dateLabel: t('Date', 'Tarih'),
     signLabel: t('Your robot friend', 'Robot arkadaşın'),
     namePlaceholder: t('Write your name', 'Adını yaz'),

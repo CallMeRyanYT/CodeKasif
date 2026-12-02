@@ -1,4 +1,4 @@
-// World 3 (KOD USTASI / Code Master): fifteen ice missions on the 8×8 board.
+// World 3 (KOD USTASI / Code Master): fifteen missions on icy Neptune, on the 8×8 board.
 // KAŞİF keeps Forward, Turn left and Turn right from Mars and learns Repeat:
 // mission 1 teaches it (one block inside Repeat, then +), and the roads get long
 // enough that only Repeats keep programs short. Later missions repeat whole
@@ -11,7 +11,7 @@ const repeat = (count, ...body) => ({ type: 'repeat', count, body });
 
 export const ICE_MAZES = {
   1: { start: [3, 1], heading: 'right', route: 'R5', names: ['Repeat It!', 'Tekrarla!'] },
-  2: { start: [6, 0], heading: 'right', route: 'R6 U5', names: ['Ice Highway', 'Buz Otoyolu'] },
+  2: { start: [6, 0], heading: 'right', route: 'R6 U5', names: ['Neptune Highway', 'Neptün Otoyolu'] },
   3: { start: [0, 6], heading: 'down', route: 'D6 L5', names: ['Glacier Corner', 'Buzul Köşesi'] },
   4: { start: [6, 0], heading: 'right', route: 'R3 U4 R4', names: ['Frozen Ridge', 'Donmuş Sırt'] },
   5: { start: [1, 1], heading: 'right', route: 'R5 D4 L5', names: ['U-Turn Lake', 'U Dönüşü Gölü'] },
@@ -29,7 +29,7 @@ export const ICE_MAZES = {
   12: { start: [4, 0], heading: 'right', route: 'R2 U3 k D3 R3 x R2', backtrack: true, names: ['Key in the Ice', 'Buzdaki Anahtar'] },
   13: { start: [7, 0], heading: 'right', route: 'R4 U4 R3 U3', decoys: [[7, 5], [2, 4], [1, 4], [4, 7]], names: ['Dead Ends', 'Çıkmaz Yollar'] },
   14: { start: [0, 0], heading: 'right', route: 'R7 D7 L7 U5 R5 D3', names: ['Ice Spiral', 'Buz Sarmalı'] },
-  15: { start: [7, 0], heading: 'up', route: 'U3 R3 U3 k D3 R3 x R1 U4', backtrack: true, decoys: [[3, 0], [5, 4]], names: ['Polar Station', 'Kutup İstasyonu'] }
+  15: { start: [7, 0], heading: 'up', route: 'U3 R3 U3 k D3 R3 x R1 U4', backtrack: true, decoys: [[3, 0], [5, 4]], names: ['Neptune Station', 'Neptün İstasyonu'] }
 };
 
 const TIPS = {
@@ -47,7 +47,7 @@ const TIPS = {
   12: ['A locked gate! The key waits in a dead end. Fetch it, turn round, and come back.', 'Kilitli bir kapı! Anahtar bir çıkmazın sonunda. Onu al, arkanı dön ve geri gel.'],
   13: ['Dead ends everywhere! Repeat exactly enough, not one tile too many.', 'Her yerde çıkmaz yollar! Tam yetecek kadar tekrarla, bir kare bile fazla değil.'],
   14: ['The ice spiral gets shorter as you go in. Count every side before you build.', 'Buz sarmalı içeri girdikçe kısalıyor. Kodlamadan önce her kenarı say.'],
-  15: ['Polar Station! Find the key, open the gate and reach the crystal, with as few blocks as you can.', 'Kutup İstasyonu! Anahtarı bul, kapıyı aç ve kristale ulaş, hem de olabildiğince az blokla.']
+  15: ['Neptune Station! Find the key, open the gate and reach the crystal, with as few blocks as you can.', 'Neptün İstasyonu! Anahtarı bul, kapıyı aç ve kristale ulaş, hem de olabildiğince az blokla.']
 };
 
 /** KAŞİF's tip for an ice mission: what to look for, never the answer. */

@@ -232,18 +232,18 @@ function showStory() {
 }
 function openChapters() { view = 'menu'; menuPage = 'chapters'; render(); window.scrollTo({ top: 0, behavior: 'instant' }); }
 // A new adventure starts with the explorer's name, which goes on the certificate.
-// Asked once per start of the app when no name is saved; it can be skipped.
-let nameAsked = false;
+// It is needed: until a name is saved, PLAY asks for it (there is no Skip).
 function askNameFirst(next) {
-  if (nameAsked || readCertificateName()) return false;
-  nameAsked = true;
-  showDialog(`<span class="eyebrow">${text('NEW ADVENTURE', 'YENİ MACERA')}</span><h2>${text('What’s your name, explorer?', 'Adın ne, kâşif?')}</h2><p>${text('KAŞİF will write it on your certificate.', 'KAŞİF adını sertifikana yazacak.')}</p><form class="name-form"><input type="text" maxlength="40" autocomplete="off" spellcheck="false" data-explorer-name placeholder="${text('Your name', 'Adın')}" aria-label="${text('Your name', 'Adın')}"><button type="submit" class="primary dialog-primary">${text('Let’s go!', 'Haydi başlayalım!')}</button><button type="button" class="text-button" data-name-skip>${text('Skip', 'Atla')}</button></form>`);
+  if (readCertificateName()) return false;
+  showDialog(`<span class="eyebrow">${text('NEW ADVENTURE', 'YENİ MACERA')}</span><h2>${text('What’s your name, explorer?', 'Adın ne, kâşif?')}</h2><p>${text('KAŞİF will write it on your certificate.', 'KAŞİF adını sertifikana yazacak.')}</p><form class="name-form"><input type="text" maxlength="40" required autocomplete="off" spellcheck="false" data-explorer-name placeholder="${text('Your name', 'Adın')}" aria-label="${text('Your name', 'Adın')}"><button type="submit" class="primary dialog-primary" disabled>${text('Let’s go!', 'Haydi başlayalım!')}</button></form>`);
   const dialog = document.querySelector('dialog[open]');
   dialog?.classList.add('name-dialog');
   const input = dialog?.querySelector('[data-explorer-name]');
   const go = () => { closeDialog(); next(); };
-  dialog?.querySelector('.name-form').addEventListener('submit', event => { event.preventDefault(); saveCertificateName(input.value); go(); });
-  dialog?.querySelector('[data-name-skip]').addEventListener('click', go);
+  const start = dialog?.querySelector('.name-form [type=submit]');
+  // "Let's go!" wakes up once a name (not just spaces) is written.
+  input?.addEventListener('input', () => { if (start) start.disabled = !input.value.trim(); });
+  dialog?.querySelector('.name-form').addEventListener('submit', event => { event.preventDefault(); if (!saveCertificateName(input.value)) return; go(); });
   setTimeout(() => input?.focus(), 60);
   return true;
 }
@@ -569,7 +569,7 @@ function runDemo() {
   runProgram(true);
 }
 function closeDialog() { clearVictory(); const dialog = document.querySelector('dialog'); if (dialog) { dialog.close(); dialog.remove(); queueMicrotask(updateCoach); } if (dialogReturnFocus?.isConnected) dialogReturnFocus.focus({ preventScroll: true }); dialogReturnFocus = null; }
-function showDialog(content) { closeDialog(); dialogReturnFocus = document.activeElement; const dialog = document.createElement('dialog'); dialog.className = 'game-dialog'; dialog.innerHTML = content; const heading = dialog.querySelector('h2'); if (heading) { heading.id = 'dialog-title'; dialog.setAttribute('aria-labelledby', 'dialog-title'); } document.body.append(dialog); dialog.addEventListener('click', e => { if (e.target === dialog) closeDialog(); const action = e.target.closest('[data-dialog]')?.dataset.dialog; if (action === 'play-story-video') { playStoryVideo(); return; } if (action === 'certificate') { showCertificate(activeChapter); return; } if (action === 'reset-progress') { progress = normalizeProgress(null); marsProgress = normalizeProgress(null); save(MARS_PROGRESS_KEY, marsProgress); iceProgress = normalizeProgress(null); save(ICE_PROGRESS_KEY, iceProgress); resetSeen(); resetPositions(); saveCertificateName(''); nameAsked = false; save('kesfet-code-progress-v2', progress); closeDialog(); render(); } if (action === 'close') closeDialog(); if (action === 'next') openLevel(levelIndex + 1); if (action === 'menu') openMenu(); if (action === 'home') openHome(); if (action === 'again') { closeDialog(); assisted = false; resetRobot({ preserveProgram: true }); } }); dialog.addEventListener('cancel', e => { e.preventDefault(); closeDialog(); }); dialog.showModal(); updateCoach(); }
+function showDialog(content) { closeDialog(); dialogReturnFocus = document.activeElement; const dialog = document.createElement('dialog'); dialog.className = 'game-dialog'; dialog.innerHTML = content; const heading = dialog.querySelector('h2'); if (heading) { heading.id = 'dialog-title'; dialog.setAttribute('aria-labelledby', 'dialog-title'); } document.body.append(dialog); dialog.addEventListener('click', e => { if (e.target === dialog) closeDialog(); const action = e.target.closest('[data-dialog]')?.dataset.dialog; if (action === 'play-story-video') { playStoryVideo(); return; } if (action === 'certificate') { showCertificate(activeChapter); return; } if (action === 'reset-progress') { progress = normalizeProgress(null); marsProgress = normalizeProgress(null); save(MARS_PROGRESS_KEY, marsProgress); iceProgress = normalizeProgress(null); save(ICE_PROGRESS_KEY, iceProgress); resetSeen(); resetPositions(); saveCertificateName(''); save('kesfet-code-progress-v2', progress); closeDialog(); render(); } if (action === 'close') closeDialog(); if (action === 'next') openLevel(levelIndex + 1); if (action === 'menu') openMenu(); if (action === 'home') openHome(); if (action === 'again') { closeDialog(); assisted = false; resetRobot({ preserveProgram: true }); } }); dialog.addEventListener('cancel', e => { e.preventDefault(); closeDialog(); }); dialog.showModal(); updateCoach(); }
 function showSuccess(score, previous = 0) {
   const final = levelIndex === chapterMissionCount(activeChapter) - 1;
   // Stars already earned on this mission stay marked as collected; only new ones are won again.

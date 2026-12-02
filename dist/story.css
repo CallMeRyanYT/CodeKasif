@@ -205,6 +205,7 @@ dialog.game-dialog.name-dialog{width:min(460px,calc(100vw - 32px))}
 .name-form input:focus{border-color:#f0c75e;box-shadow:0 0 0 4px #f0c75e33}
 .name-form input::placeholder{color:#f0c75e88}
 .name-form .primary{margin:0}
+.name-form .primary:disabled{opacity:.45;filter:grayscale(.5);cursor:not-allowed}
 .certificate-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:14px}
 .certificate-actions .certificate-done{margin:0}
 .certificate-pdf{padding:12px 22px;border:0;border-radius:14px;background:linear-gradient(#ffd75e,#f0a312);color:#4a2400;font:800 18px/1 Outfit,system-ui,sans-serif;box-shadow:0 4px 0 #a8650a;cursor:pointer}

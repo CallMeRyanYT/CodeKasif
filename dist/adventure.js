@@ -36,6 +36,8 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&a
 export const EXPLORER_ROUTE = [[13,67.4],[19,64.2],[24.8,60.3],[28,52.6],[33.9,49.5],[40,50.6],[46.4,50.9],[52.5,49],[57.2,43.3],[63.3,41],[69.5,38.4],[75.3,35.3],[80.1,29.8],[85.8,26.1],[82.4,20]];
 
 function buildingSigns(chapter, map = false) {
+  // Neptune's island (world 3) has no sign to tidy.
+  if (chapter === 2 && !map) return '';
   const sign = map ? [81,1268,100,-6,15]
     : [[224,308,84,-1,13],[203,374,88,-2,13],[175,348,111,1,14]][chapter];
   const [x,y,width,angle,size] = sign;
