@@ -184,8 +184,16 @@ html[data-theme=light] .play-page.puzzle-mode .puzzle-canvas{background-color:#f
 html[data-theme=dark] .puzzle-dragging-stack .puzzle-toolbox{background:#3a2226;border-color:#c86a5d}
 /* KAŞİF stands on the bottom edge of the screen with his wheels showing. */
 @media(orientation:landscape){.puzzle-mode .mission-companion{bottom:0}}
-/* The mission bar sits lower, closer to the board, instead of against the top edge. */
-@media(orientation:landscape){.play-page.puzzle-mode{padding-top:clamp(14px,5vh,48px)}}
+/* Wide screens: no empty band at the top. The header row is only as tall as the
+   Home / sound / language buttons, so the code panel and the board start right below
+   them and grow taller. The logo hangs into the empty top of the left column, and the
+   mission bar is placed above the board by alignMissionRoad. */
+@media(min-width:761px) and (orientation:landscape){
+  .play-page.puzzle-mode{padding-top:10px;grid-template-rows:52px minmax(0,1fr);gap:8px}
+  .puzzle-mode .play-header{height:52px;align-items:start}
+  .puzzle-mode .play-header>.play-tools{align-self:start}
+  .puzzle-mode .play-header>.play-brand{align-self:start;position:relative;z-index:2}
+}
 
 /* Scratch-style Repeat: the orange top ("Repeat [−] 3 [+]"), the cards inside
    drawn in the C, and the orange bottom with a ↻. */

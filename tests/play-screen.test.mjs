@@ -14,6 +14,12 @@ test('Start over sits right of the block counter and clears the program, even mi
   assert.ok(JSON.parse(read('i18n/keys.json')).includes('Start over'));
 });
 
+test('Wide screens have no empty band at the top: the code panel starts right below the buttons', () => {
+  const css = read('dist/puzzle-workspace.css');
+  assert.ok(css.includes('.play-page.puzzle-mode{padding-top:10px;grid-template-rows:52px minmax(0,1fr);gap:8px}'));
+  assert.ok(!css.includes('padding-top:clamp(14px,5vh,48px)'), 'the old gap above the board is gone');
+});
+
 test('The mouse cannot select text on the game, but typing fields stay selectable', () => {
   const css = read('dist/tablet.css');
   const always = css.indexOf('body{-webkit-user-select:none;user-select:none}');
