@@ -186,3 +186,8 @@ html[data-view=game],html[data-view=game] body,html[data-view=game] #app{height:
 .play-page .direction-count output{display:block;min-width:15px;text-align:center;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
 .play-page .has-direction-count>.block-delete{right:-5px;top:-6px}
 .play-page .program-item.executing>.direction-count{transform:translateY(-3px)}
+
+/* Playing: the logo sits in the top-left corner on its own, without the old box. */
+.play-page .play-brand:has(.game-logo){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;height:auto;overflow:visible}
+.play-page .play-brand .game-logo>img{filter:drop-shadow(0 4px 6px #0008)}
+@media(min-width:1100px){.play-page .play-header:has(.game-logo){grid-template-columns:210px minmax(0,1fr) auto}.play-page .play-brand:has(.game-logo){width:206px}}

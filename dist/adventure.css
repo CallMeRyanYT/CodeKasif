@@ -398,3 +398,10 @@ html[data-scenery-motion=off] .map-traveler img{animation:none}
 @keyframes wx-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 html[data-scenery-motion=off] .map-weather .wx{animation:none}
 @media(prefers-reduced-motion:reduce){.map-weather .wx{animation:none}}
+
+/* The CODE KAŞİF logo (brand.js): a transparent sticker, 3:1. */
+.game-logo{display:block;width:100%;line-height:0}
+.game-logo>img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px #0009)}
+.adventure-brand:has(.game-logo){filter:none}
+.home-content .adventure-brand:has(.game-logo){width:clamp(300px,min(46vw,62vh),620px);margin:0 auto}
+.map-sidebar .game-logo{width:180px}

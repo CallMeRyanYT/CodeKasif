@@ -67,3 +67,13 @@ test('Turning the tablet does not turn the game', () => {
   assert.match(read('dist/manifest.webmanifest'), /"orientation": "landscape"/);
   assert.match(read('dist/tablet.js'), /orientation\?\.lock\?\.\('landscape'\)/);
 });
+
+test('The CODE KAŞİF logo is the game brand, and the robot is the app icon', async () => {
+  const { brandMarkup } = await import('../dist/brand.js');
+  assert.match(brandMarkup(), /code-kasif-logo\.webp/);
+  for (const file of ['dist/assets/code-kasif-logo.webp', 'dist/assets/app-icon-192.png', 'dist/assets/app-icon-512.png', 'dist/assets/favicon-64.png'])
+    assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), file);
+  for (const d of ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi']) for (const f of ['ic_launcher', 'ic_launcher_round', 'ic_launcher_foreground'])
+    assert.ok(existsSync(new URL(`../android/app/src/main/res/mipmap-${d}/${f}.png`, import.meta.url)), `${d}/${f}`);
+  assert.match(read('dist/index.html'), /favicon-64\.png/);
+});
