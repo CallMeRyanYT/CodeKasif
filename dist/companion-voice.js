@@ -13,7 +13,7 @@ export function hashText(text) {
   return hash.toString(16).padStart(8, '0');
 }
 /** Voice file for a mission tip; tips change with the levels, so files follow the text. */
-export const tipVoicePath = (text, lang) => `/assets/voice/${lang === 'tr' ? 'tr' : 'en'}/tip-${hashText(text)}.mp3`;
+export const tipVoicePath = (text, lang) => `/assets/voice/${lang === 'tr' || lang === 'ro' ? lang : 'en'}/tip-${hashText(text)}.mp3`;
 
 // The voice files are already sped up when generated (scripts/voices.mjs);
 // live time-stretching on tablets made speech choppy, so lines play at 1×.
@@ -83,7 +83,8 @@ export class CompanionVoice {
         }
       }, { once: true });
       audio.addEventListener('ended', () => finish(), { once: true });
-      audio.addEventListener('error', () => { meter = null; }, { once: true });
+      // No voice file yet (a line still waiting to be voiced): show it for its reading time.
+      audio.addEventListener('error', () => { meter = null; clearTimeout(timer); timer = setTimeout(finish, Math.max(0, duration - (this.now() - started))); }, { once: true });
       meter = voiceMeter(audio);
       audio.play().catch(() => { meter = null; });
       timer = setTimeout(finish, duration + 4000);

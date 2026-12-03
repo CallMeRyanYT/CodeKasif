@@ -1,16 +1,4 @@
 {
- "Did you know?": {
-  "tr": "Biliyor muydun?",
-  "files": [
-   "adventure.js"
-  ]
- },
- "Tap for another fact": {
-  "tr": "Yeni bilgi için dokun",
-  "files": [
-   "adventure.js"
-  ]
- },
  "EXPLORER": {
   "tr": "KAŞİF",
   "files": [
@@ -390,37 +378,6 @@
  },
  "The story video is coming soon!": {
   "tr": "Hikâye videosu çok yakında!",
-  "files": [
-   "app.js"
-  ]
- },
- "NEW ADVENTURE": {
-  "tr": "YENİ MACERA",
-  "files": [
-   "app.js"
-  ]
- },
- "What’s your name, explorer?": {
-  "tr": "Adın ne, kâşif?",
-  "files": [
-   "app.js"
-  ]
- },
- "KAŞİF will write it on your certificate.": {
-  "tr": "KAŞİF adını sertifikana yazacak.",
-  "files": [
-   "app.js"
-  ]
- },
- "Your name": {
-  "tr": "Adın",
-  "files": [
-   "app.js",
-   "certificate.js"
-  ]
- },
- "Let’s go!": {
-  "tr": "Haydi başlayalım!",
   "files": [
    "app.js"
   ]
@@ -1288,6 +1245,12 @@
  },
  "Write your name": {
   "tr": "Adını yaz",
+  "files": [
+   "certificate.js"
+  ]
+ },
+ "Your name": {
+  "tr": "Adın",
   "files": [
    "certificate.js"
   ]

@@ -1,5 +1,6 @@
 // The game's languages. English and Turkish are written inline in the code as
-// (English, Türkçe) pairs and are the only languages with KAŞİF's recorded voice.
+// (English, Türkçe) pairs. KAŞİF's recorded voice exists for the languages marked
+// voice: true (Romanian gets it once its voice files are made: scripts/voices.mjs).
 // Every other language is a dictionary in /lang/<code>.json keyed by the English
 // text (scripts/i18n-extract.mjs lists them all). A text not yet translated shows
 // in English rather than not at all.
@@ -16,17 +17,20 @@ export const LANGUAGES = [
   { code: 'fr', name: 'Français' },
   { code: 'it', name: 'Italiano' },
   { code: 'pt', name: 'Português' },
+  { code: 'ro', name: 'Română' },
   { code: 'ru', name: 'Русский' },
   { code: 'az', name: 'Azərbaycanca' },
   { code: 'ar', name: 'العربية', rtl: true },
   { code: 'zh', name: '简体中文' }
 ];
 
-const LOCALES = { en: 'en-GB', tr: 'tr-TR', de: 'de-DE', es: 'es-ES', fr: 'fr-FR', it: 'it-IT', pt: 'pt-PT', ru: 'ru-RU', az: 'az-AZ', ar: 'ar', zh: 'zh-CN' };
+const LOCALES = { en: 'en-GB', tr: 'tr-TR', de: 'de-DE', es: 'es-ES', fr: 'fr-FR', it: 'it-IT', pt: 'pt-PT', ro: 'ro-RO', ru: 'ru-RU', az: 'az-AZ', ar: 'ar', zh: 'zh-CN' };
 
 export const isLanguage = code => LANGUAGES.some(language => language.code === code);
-/** KAŞİF's recorded voice exists only in English and Turkish. */
-export const hasVoice = code => code === 'en' || code === 'tr';
+/** Languages written inline in the code as (English, Türkçe) pairs: no dictionary to load. */
+const INLINE = new Set(['en', 'tr']);
+/** Whether KAŞİF's recorded voice exists in this language. */
+export const hasVoice = code => Boolean(LANGUAGES.find(language => language.code === code)?.voice);
 export const isRtl = code => Boolean(LANGUAGES.find(language => language.code === code)?.rtl);
 export const localeOf = code => LOCALES[code] || 'en-GB';
 export const languageName = code => LANGUAGES.find(language => language.code === code)?.name || 'English';
@@ -42,7 +46,7 @@ export function setDictionary(code, dictionary) {
 
 /** Loads a language's dictionary once; English and Turkish need none. */
 export async function loadLanguage(code, fetcher = globalThis.fetch) {
-  if (!isLanguage(code) || hasVoice(code) || dictionaries.has(code)) return;
+  if (!isLanguage(code) || INLINE.has(code) || dictionaries.has(code)) return;
   try {
     const response = await fetcher(`/lang/${code}.json`);
     setDictionary(code, response.ok ? await response.json() : {});

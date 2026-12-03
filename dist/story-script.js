@@ -140,4 +140,5 @@ export const REACTIONS = {
   retry: ['react-retry-1', 'react-retry-2', 'react-retry-3', 'react-retry-4', 'react-retry-5']
 };
 
-export const voicePath = (id, lang) => `/assets/voice/${lang === 'tr' ? 'tr' : 'en'}/${id}.mp3`;
+const VOICE_FOLDERS = ['en', 'tr', 'ro'];
+export const voicePath = (id, lang) => `/assets/voice/${VOICE_FOLDERS.includes(lang) ? lang : 'en'}/${id}.mp3`;

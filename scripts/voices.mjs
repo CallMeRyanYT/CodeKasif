@@ -30,6 +30,16 @@ import { chapterMission } from '../dist/opening-missions.js';
 import { chapterMissionCount } from '../dist/chapter-config.js';
 import { missionTip } from '../dist/mission-companion.js';
 import { hashText } from '../dist/companion-voice.js';
+import { setDictionary, localize } from '../dist/i18n.js';
+import { factText } from '../dist/planet-facts.js';
+
+// Spoken languages. English and Turkish are written in the code; Romanian's words come
+// from its dictionary (dist/lang/ro.json), so the voice says exactly what the bubble shows.
+// --langs ro: only these languages.
+const LANGS = (() => { const i = process.argv.indexOf('--langs'); return i >= 0 ? process.argv[i + 1].split(',') : ['en', 'tr', 'ro']; })();
+setDictionary('ro', JSON.parse(readFileSync('dist/lang/ro.json', 'utf8')));
+const lineText = (id, line, lang) => lang === 'en' || lang === 'tr' ? line[lang]
+  : id.startsWith('fact-') ? factText(id, lang) : line.en && localize(line.en, line.tr, lang);
 
 // --sample --voice <id>: try a voice on a few lines (with --ids); the files go to
 // voice-samples/<voice>/ and the game's voices are left alone.
@@ -47,7 +57,7 @@ for (const file of ['.env.local', '.env']) if (existsSync(file)) process.loadEnv
 
 const ELEVEN_KEY = process.env.ELEVENLABS_API_KEY || '';
 const PROVIDER = option('--provider') || (ELEVEN_KEY ? 'elevenlabs' : 'windows');
-const LANG = { en: 'en-US', tr: 'tr-TR' };
+const LANG = { en: 'en-US', tr: 'tr-TR', ro: 'ro-RO' };
 
 // Windows voices: a pitch shift and effects give the plain system voices character.
 const WINDOWS = {
@@ -132,8 +142,14 @@ for (const [chapter, base] of [0, 1, 2].flatMap(chapter => LEVELS.slice(0, chapt
   lines[`tip-${hashText(en)}`] = { ...(lines[`tip-${hashText(en)}`] || { who: 'kasif' }), en };
   lines[`tip-${hashText(tr)}`] = { ...(lines[`tip-${hashText(tr)}`] || { who: 'kasif' }), tr };
   tips.add(`en/tip-${hashText(en)}`); tips.add(`tr/tip-${hashText(tr)}`);
+  // Romanian: KAŞİF reads tips aloud only in Earth missions 1–2 (elsewhere he tells facts).
+  if (chapter === 0 && mission.id <= 2) {
+    const ro = missionTip(mission, chapter, 'ro');
+    lines[`tip-${hashText(ro)}`] = { ...(lines[`tip-${hashText(ro)}`] || { who: 'kasif' }), ro };
+    tips.add(`ro/tip-${hashText(ro)}`);
+  }
 }
-if (!dryRun && !SAMPLE) for (const lang of ['en', 'tr']) {
+if (!dryRun && !SAMPLE) for (const lang of LANGS) {
   if (!existsSync(join(OUT, lang))) continue;
   for (const file of readdirSync(join(OUT, lang))) {
     const key = `${lang}/${file.replace(/\.mp3$/, '')}`;
@@ -155,10 +171,10 @@ const setupFor = (who, lang) => PROVIDER === 'elevenlabs'
 const jobs = [];
 for (const [id, line] of Object.entries(lines)) {
   if (line.who === 'you' || (only && line.who !== only) || (ids && !ids.includes(id))) continue;
-  for (const lang of ['en', 'tr']) {
+  for (const lang of LANGS) {
     const key = `${lang}/${id}`;
     if (manifest.recorded?.includes(key) || manifest.recorded?.includes(id)) continue;
-    const text = line[lang];
+    const text = id.startsWith('tip-') ? line[lang] : lineText(id, line, lang);
     if (!text) continue;
     const setup = setupFor(line.who, lang);
     // Windows lines keep their original signature, so existing files stay valid.

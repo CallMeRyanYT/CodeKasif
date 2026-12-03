@@ -188,30 +188,26 @@ function speakMissionOpening() {
     if (id) entries.push(spoken(id));
     markSeen(pendingLine); pendingLine = null;
   }
-  const tip = missionTip(level(), activeChapter, lang);
-  entries.push({ text: tip, src: hasVoice(lang) ? tipVoicePath(tip, lang) : null, mood: 'happy' });
+  if (missionFactId) entries.push(spoken(missionFactId));
+  else {
+    const tip = missionTip(level(), activeChapter, lang);
+    entries.push({ text: tip, src: hasVoice(lang) ? tipVoicePath(tip, lang) : null, mood: 'happy' });
+  }
   companion.say(entries);
-  scheduleMissionFact();
 }
-// While the child builds, KAŞİF tells a space fact about the planet this world is on
-// (one per mission), then his bubble goes back to the mission tip. He waits until he
-// is quiet, nothing is running and no box is open, so the fact never cuts in. Facts
-// already told are remembered, so none comes twice until a planet's facts run out.
-const MISSION_FACT_DELAY = 14000;
+// Earth missions 1–2 teach how to play, so there KAŞİF says what to do. In every other
+// mission he does not explain the puzzle: he tells a fact about the planet this world is
+// on, and his bubble keeps it. Facts already told are remembered, so none comes twice
+// until a planet's facts run out.
 const TOLD_FACTS = 'kesfet-code-told-facts';
-let missionFactTimer = 0;
-function scheduleMissionFact() {
-  clearTimeout(missionFactTimer);
-  const chapter = activeChapter, index = levelIndex, missionId = level().id;
-  const tryFact = () => {
-    if (view !== 'game' || activeChapter !== chapter || levelIndex !== index) return;
-    if (running || companion.busy || document.querySelector('dialog[open]')) { missionFactTimer = setTimeout(tryFact, 3000); return; }
-    const told = read(TOLD_FACTS, []), id = nextFactId(chapter, missionId, told);
-    if (!LINES[id]) return;
-    save(TOLD_FACTS, markFactTold(told, id));
-    companion.say([spoken(id)], { interrupt: false });
-  };
-  missionFactTimer = setTimeout(tryFact, MISSION_FACT_DELAY);
+const teachingMission = () => activeChapter === 0 && level().id <= 2;
+let missionFactId = null;
+function chooseMissionFact() {
+  if (teachingMission()) return null;
+  const told = read(TOLD_FACTS, []), id = nextFactId(activeChapter, level().id, told);
+  if (!LINES[id]) return null;
+  save(TOLD_FACTS, markFactTold(told, id));
+  return id;
 }
 const level = () => chapterMission(LEVELS[levelIndex], activeChapter);
 const firstMission = () => isFirstMission(activeChapter, level().id);
@@ -395,7 +391,7 @@ function missionObjective(mission) {
 
 function renderGame() {
   const mission = level();
-  return `<main class="play-page puzzle-mode play-chapter-${activeChapter} play-world-${mission.world}${twoDimensional() ? ' two-d-mission' : ''}${firstMission() ? ' first-mission' : ''}${openingMission() ? ' opening-mission' : ''}"><header class="play-header"><div class="play-brand">${brandMarkup()}</div>${missionRoadMarkup({ currentMission: mission.id, stars: progressOf(activeChapter).stars, lang, total: chapterMissionCount(activeChapter), chapter: activeChapter })}<div class="play-tools"><button class="level-home" data-action="menu" aria-label="${text('Home: mission board', 'Ana sayfa: görev haritası')}" title="${text('Back to mission board', 'Görev haritasına dön')}">${icon('home')}<span>${text('Home', 'Ana sayfa')}</span></button>${mission.quiz ? '' : `<button data-action="${firstMission() ? 'guide' : 'hint'}" aria-expanded="${firstMission() ? !!currentGuideStep() : hintOpen}">${icon('help')}<span>${text('Hint', 'İpucu')}</span></button>`}<button data-action="sound" aria-label="${text(sound ? 'Turn sound off' : 'Turn sound on', sound ? 'Sesi kapat' : 'Sesi aç')}" aria-pressed="${sound}">${soundIcon()}</button>${languagePickerMarkup(lang, { compact: true })}</div></header><div class="play-layout">${mission.quiz ? quizPanel() : workspace()}<section class="play-stage" aria-label="${text('Adventure board', 'Macera tahtası')}">${boardHTML()}<p id="robot-feedback" class="mission-feedback puzzle-feedback" role="status" hidden></p></section>${missionCompanionMarkup(mission, activeChapter, lang)}</div>${hintOpen ? `<aside class="puzzle-hint"><button class="puzzle-hint-close" data-action="hint" aria-label="${text('Close hint', 'İpucunu kapat')}">×</button><h2>${text('A route to try', 'Deneyebileceğin bir rota')}</h2><p>${esc(targetRouteLabel())}</p><button class="secondary" data-action="demo" ${disabled()}>${icon('play')}${text('Show me', 'Bana göster')}</button></aside>` : ''}</main>`;
+  return `<main class="play-page puzzle-mode play-chapter-${activeChapter} play-world-${mission.world}${twoDimensional() ? ' two-d-mission' : ''}${firstMission() ? ' first-mission' : ''}${openingMission() ? ' opening-mission' : ''}"><header class="play-header"><div class="play-brand">${brandMarkup()}</div>${missionRoadMarkup({ currentMission: mission.id, stars: progressOf(activeChapter).stars, lang, total: chapterMissionCount(activeChapter), chapter: activeChapter })}<div class="play-tools"><button class="level-home" data-action="menu" aria-label="${text('Home: mission board', 'Ana sayfa: görev haritası')}" title="${text('Back to mission board', 'Görev haritasına dön')}">${icon('home')}<span>${text('Home', 'Ana sayfa')}</span></button><button data-action="sound" aria-label="${text(sound ? 'Turn sound off' : 'Turn sound on', sound ? 'Sesi kapat' : 'Sesi aç')}" aria-pressed="${sound}">${soundIcon()}</button>${languagePickerMarkup(lang, { compact: true })}</div></header><div class="play-layout">${mission.quiz ? quizPanel() : workspace()}<section class="play-stage" aria-label="${text('Adventure board', 'Macera tahtası')}">${boardHTML()}<p id="robot-feedback" class="mission-feedback puzzle-feedback" role="status" hidden></p></section>${missionCompanionMarkup(mission, activeChapter, lang, missionFactId ? factText(missionFactId, lang) : null)}</div>${hintOpen ? `<aside class="puzzle-hint"><button class="puzzle-hint-close" data-action="hint" aria-label="${text('Close hint', 'İpucunu kapat')}">×</button><h2>${text('A route to try', 'Deneyebileceğin bir rota')}</h2><p>${esc(targetRouteLabel())}</p><button class="secondary" data-action="demo" ${disabled()}>${icon('play')}${text('Show me', 'Bana göster')}</button></aside>` : ''}</main>`;
 }
 function render({ preserveCanvas = true } = {}) {
   const oldCanvas = app.querySelector('.puzzle-canvas');
@@ -459,7 +455,7 @@ function updateBoard(animate = false, direction) {
   if (hud && view === 'game') hud.querySelector('.mission-hud')?.replaceWith(document.createRange().createContextualFragment(objectiveHud()));
 }
 function cancelRun() { clearVictory(); runId++; running = false; motionBudget.setRunning(false); activeBlock = -1; stepCursor = 0; audio.cancel(); activeBoard().cancelAnimation?.(state); }
-function openLevel(index, chapter = activeChapter) { if (!Number.isInteger(index) || index < 0 || index >= chapterMissionCount(chapter) || !canOpenLevel(index, chapter)) return; cancelRun(); closeDialog(); view = 'game'; levelIndex = index; activeChapter = chapter; guideDismissed = false; resetPuzzle(); repeatCount = 1; state = initialState(level()); hintOpen = false; assisted = false; feedback = 'ready'; render({ preserveCanvas: false }); window.scrollTo({ top: 0, behavior: 'instant' }); setTimeout(speakMissionOpening, 500); }
+function openLevel(index, chapter = activeChapter) { if (!Number.isInteger(index) || index < 0 || index >= chapterMissionCount(chapter) || !canOpenLevel(index, chapter)) return; cancelRun(); closeDialog(); view = 'game'; levelIndex = index; activeChapter = chapter; guideDismissed = false; resetPuzzle(); repeatCount = 1; state = initialState(level()); hintOpen = false; assisted = false; feedback = 'ready'; missionFactId = chooseMissionFact(); render({ preserveCanvas: false }); window.scrollTo({ top: 0, behavior: 'instant' }); setTimeout(speakMissionOpening, 500); }
 function openAdventureMap(chapter = activeChapter, world = Math.floor(levelIndex / 5)) {
   companion.stop(); cancelRun(); closeDialog(); selectedChapter = activeChapter = chapter; mapWorld = world;
   menuPage = 'map'; view = 'menu'; render();

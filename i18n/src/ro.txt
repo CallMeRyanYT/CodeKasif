@@ -1,0 +1,557 @@
+0	Știai?
+1	Atinge pentru altă curiozitate
+2	EXPLORATOR
+3	INVENTATOR
+4	MAESTRU AL CODULUI
+5	Oprește sunetul
+6	Pornește sunetul
+7	Pași mici. Descoperiri extraordinare.
+8	Aventura de programare CodeKAŞİF
+9	JOACĂ
+10	ÎNCEPE DIN NOU
+11	Vezi povestea
+12	Programează un viitor mai bun.
+13	Alege nivelul
+14	NIVELUL
+15	START
+16	„Ideile mici de azi construiesc lumea minunată de mâine.”
+17	{0} din {1} stele, {2} din {3} cristale
+18	Diploma ta
+19	Diplomă
+20	Înapoi
+21	{0} MISIUNI · {1} LUMI
+22	Harta aventurii tale
+23	{0} misiuni
+24	O mare aventură
+25	Previzualizare: acest traseu pentru vârsta ta folosește deocamdată misiunile Exploratorului, cu comenzi de rotire în plus.
+26	Citește povestea
+27	Harta misiunilor
+28	Misiune
+29	Alege o misiune. Construiește un traseu. Fă o descoperire.
+30	Meniul principal
+31	KAŞİF se actualizează…
+32	Se încarcă aventuri noi. Te rog să aștepți.
+33	Joacă acum, actualizează mai târziu
+34	Închide
+35	O versiune nouă a aplicației este gata. Te rog să o instalezi (întreabă-ți profesorul).
+36	Descarcă
+37	Actualizarea a eșuat: {0}
+38	Apasă Start!
+39	Întoarce-l pe KAŞİF spre drum: atinge Rotește stânga
+40	Drumul cotește: atinge Rotește dreapta
+41	Acum atinge Înainte
+42	Încă o dată Înainte
+43	Atinge Repetă
+44	Pune Înainte aici
+45	Atinge + ({0})
+46	Atinge ca să vezi harta!
+47	Atinge ca să-ți primești diploma!
+48	Înapoi la hartă
+49	Atinge pentru a continua
+50	Atinge JOACĂ!
+51	Începe aici!
+52	Atinge misiunea {0}
+53	Navigare principală
+54	Centrul de control
+55	Cum se joacă
+56	Experimentează. Descoperă. Creează.
+57	Puzzle de aventură 2D
+58	KAŞİF este un roboțel construit la KEŞFET LAB și visează să zboare până pe Marte! Dar racheta nu are energie. Pe drum, prin păduri, râuri și peșteri de cristal, sunt de găsit 15 cristale de energie: câte unul în fiecare misiune. Învață-l pe KAŞİF să programeze, adună toate cele 15 cristale, umple racheta și decolați spre Marte!
+59	Povestea lui KAŞİF
+60	Pornește povestea
+61	Filmul cu povestea vine în curând!
+62	AVENTURĂ NOUĂ
+63	Cum te cheamă, exploratorule?
+64	KAŞİF îți va scrie numele pe diplomă.
+65	Numele tău
+66	Să mergem!
+67	Salvează ca PDF
+68	Se face PDF-ul…
+69	Diploma KAŞİF
+70	Instalează cea mai nouă aplicație (v1.0.3) ca să salvezi PDF-uri
+71	Salvat! Uită-te la descărcări
+72	Salvat!
+73	PDF-ul nu a putut fi salvat
+74	Începi o aventură nouă?
+75	Așa se șterg stelele și rezultatele misiunilor salvate în acest browser. Poți alege în continuare orice capitol.
+76	Șterge progresul meu
+77	Păstrează aventura mea
+78	Trage blocurile aici ca să le ștergi
+79	BLOCURI
+80	Adaugă
+81	Lasă aici ca să ștergi
+82	Țintă pentru 3 stele: {0} blocuri de cod. 1–4 blocuri în plus: 2 stele. 5 sau mai multe în plus: 1 stea.
+83	{0} blocuri legate; ținta este {1} pentru 3 stele.
+84	{0} repetări
+85	Micșorează numărul {0}, blocul {1}
+86	Repetări
+87	Mărește numărul {0}, blocul {1}
+88	{0} de {1} ori
+89	De câte ori
+90	Mai puțin
+91	Mai mult
+92	Sfârșitul lui Repetă
+93	Pune un bloc aici
+94	Șterge Repetă
+95	Gata: blocurile noi merg sub Repetă
+96	Șterge blocul
+97	Care set de blocuri este cel bun?
+98	Trimite
+99	Spațiu de lucru pentru programare. Leagă blocurile sub Start ca să ruleze.
+100	Oprește programul
+101	Pornește programul
+102	Stop
+103	Start
+104	Program legat
+105	Blocuri neconectate, nu rulează
+106	Prinde un bloc aici
+107	Rulează doar blocurile legate de Start.
+108	Gata, exploratorule? Construiește un traseu pentru KAŞİF.
+109	KAŞİF îți urmează algoritmul…
+110	Merge spre pătratul următor…
+111	Buton apăsat! KAŞİF sărbătorește.
+112	KAŞİF se întoarce spre traseu.
+113	Pauză — apasă blocul galben Start ca să pornești din nou.
+114	Un obstacol! KAŞİF se clatină înapoi, apoi se ridică. Încearcă altă direcție.
+115	Fără energie! KAŞİF a adormit. Ajungi la baterie ca să se reîncarce.
+116	Aici nu e niciun cristal. Mergi pe un cristal, apoi ia-l.
+117	Ușa este încuiată. Găsește mai întâi cheia ei.
+118	Ușa aceasta are nevoie de altă cheie sau de alt obiect.
+119	Urmează ordinea misiunii ca să continui.
+120	Cristal adunat! KAŞİF strălucește de bucurie.
+121	Reîncărcare completă — mergi mai departe!
+122	Cheie luată. O ușă potrivită se poate deschide acum.
+123	Piesa rachetei e în siguranță!
+124	Fragment din codul de lansare adunat.
+125	Destinație atinsă. KAŞİF verifică obiectivele finale.
+126	KEŞFET-1 este gata. Adaugă LANSEAZĂ ca să termini.
+127	Decolare! KAŞİF lansează KEŞFET-1.
+128	Aproape — urmează obiectivele misiunii.
+129	Aproape! Ia toate cele 3 stele ca să termini misiunea.
+130	Misiune îndeplinită — KAŞİF este mândru de tine!
+131	Urmărește exemplul, apoi încearcă propriul tău traseu.
+132	Programul tău e plin — scoate o comandă ca să adaugi alta.
+133	Încearcă să schimbi comanda aceea și rulează din nou.
+134	Pune cel puțin un bloc în fiecare Repetă (un Repetă nu poate intra în alt Repetă).
+135	Mergi o dată Înainte ca să ajungi la placa de încărcare.
+136	Condu-l pe KAŞİF la ieșire.
+137	Oprește-te pe fiecare cristal și folosește Ia cristalul.
+138	Reîncarcă-te la o baterie pe drum.
+139	Ia cheile potrivite înainte să deschizi ușile.
+140	Urmează ordinea cristal, cheie, ușă și baterie, apoi lansează la rachetă.
+141	Adună piesele de rachetă și fragmentele de cod necesare înainte să ajungi la ieșire.
+142	Acasă: tabla misiunilor
+143	Înapoi la tabla misiunilor
+144	Acasă
+145	Indiciu
+146	Tabla aventurii
+147	Închide indiciul
+148	Un traseu de încercat
+149	Arată-mi
+150	Tabla de aventură 2D
+151	{0}. KAŞİF pe rândul {1}, coloana {2}; energie {3}
+152	Demonstrație gata — acum încearcă propriul tău traseu.
+153	KAŞİF a ajuns la țintă, dar au rămas cristale în urmă. Adună toate cristalele de pe drum!
+154	KAŞİF a reușit, dar cu {0} blocuri. Un Repetă poate face la fel cu doar {1}. Găsești drumul mai scurt?
+155	KAŞİF a reușit, dar cu {0} blocuri. Se poate face cu doar {1}. Găsești drumul mai scurt?
+156	{0} din 3 stele
+157	APROAPE GATA!
+158	Ia toate cele 3 stele ca să termini misiunea
+159	Încearcă din nou
+160	Zboară spre Marte!
+161	Zboară spre Neptun!
+162	Ai adunat deja aceste stele
+163	+{0} stele noi!
+164	Înapoi la harta misiunilor
+165	MISIUNE ÎNDEPLINITĂ
+166	KEŞFET-1 este gata de zbor în spațiu!
+167	Capitol terminat, exploratorule!
+168	Treabă grozavă, exploratorule
+169	Ia-ți diploma!
+170	Misiunea următoare
+171	Actualizat
+172	Se verifică…
+173	Se descarcă…
+174	Se instalează…
+175	Se instalează data viitoare când deschizi aplicația
+176	Instalează noua versiune a aplicației
+177	Fără internet
+178	Actualizarea a eșuat
+179	Aplicație și actualizări
+180	Aplicație
+181	Joc
+182	Caută actualizări
+183	Repetă
+184	Înainte
+185	Dreapta robotului
+186	Înapoi
+187	Stânga robotului
+188	Rotește dreapta
+189	Rotește stânga
+190	Ia cristalul
+191	Apasă butonul
+192	Lansează
+193	Sus
+194	Jos
+195	Stânga
+196	Dreapta
+197	Intră
+198	DIPLOMA MISIUNII NEPTUN
+199	Maestru al codului
+200	Această diplomă este acordată cu mândrie pentru
+201	care a terminat toate cele {0} misiuni pe Neptunul înghețat, folosind Repetă ca un adevărat maestru al codului și deschizând poarta Stației Neptun!
+202	Data
+203	Prietenul tău robot
+204	Scrie-ți numele
+205	DIPLOMA MISIUNII MARTE
+206	Inventator programator
+207	care a terminat toate cele {0} misiuni de pe Marte, conducându-l pe KAŞİF prin fiecare viraj ca un adevărat programator și alegând codul potrivit la rampa de lansare!
+208	DIPLOMĂ DE MERIT
+209	Explorator programator
+210	care a terminat toate cele {0} misiuni ale Exploratorului, adunând cristalele de energie și lansând racheta lui KAŞİF spre Marte!
+211	K
+212	D
+213	turnRight
+214	Super! Acum apasă blocul galben Start.
+215	Închide sfatul
+216	Trage {0} sub Start și potrivește-l la locul lui. Poți și să atingi blocul.
+217	Repetă!
+218	Autostrada Neptun
+219	Colțul ghețarului
+220	Creasta înghețată
+221	Lacul în U
+222	Scările de gheață
+223	Viraj greșit?
+224	Drumul șarpelui
+225	Pași mari
+226	Malul lacului înghețat
+227	Valuri de chiciură
+228	Cheia din gheață
+229	Fundături
+230	Spirala de gheață
+231	Stația Neptun
+232	Un drum lung și drept! Pune un bloc în Repetă și atinge + până ajunge.
+233	Două porțiuni lungi și drepte și un viraj. Lasă câte un Repetă să facă fiecare porțiune dreaptă!
+234	KAŞİF se uită iar spre tine. Numără pătratele, apoi imaginează-ți că ești în locul lui la colț.
+235	Peste creasta înghețată: trei porțiuni drepte, deci câte Repetă îți trebuie?
+236	În jurul lacului: drumul cotește de două ori în aceeași parte.
+237	Scări de gheață! Aceleași câteva mișcări se repetă iar și iar. Pune tot modelul acela într-un singur Repetă.
+238	Atenție, unele drumuri nu duc nicăieri. Numără exact cât de departe mergi înainte să te întorci.
+239	Drumul șarpelui e foarte lung. Fiecare porțiune lungă și dreaptă merită propriul Repetă.
+240	Pași mari de gheață! Găsește mișcările unui pas și repetă tot pasul.
+241	Mergi în jurul lacului înghețat. Fiecare latură arată la fel, așa că un singur Repetă poate face cea mai mare parte a muncii!
+242	Valurile de chiciură urcă și coboară iar și iar. Fii atent în ce parte merge fiecare viraj!
+243	O poartă încuiată! Cheia așteaptă într-o fundătură. Ia-o, întoarce-te și vino înapoi.
+244	Fundături peste tot! Repetă exact cât trebuie, nici măcar un pătrat în plus.
+245	Spirala de gheață devine mai scurtă cu cât intri mai adânc. Numără fiecare latură înainte să construiești.
+246	Stația Neptun! Găsește cheia, deschide poarta și ajungi la cristal, cu cât mai puține blocuri poți.
+247	fără voce, doar text
+248	KAŞİF vorbește doar în engleză și turcă. În celelalte limbi, cuvintele lui apar ca text.
+249	Limbă
+250	Robotul se trezește
+251	Laboratorul KEŞFET
+252	KEŞFET LAB l-a construit pe KAŞİF! „Pot să mă mișc, dar nu știu încotro să merg. Îmi poți programa drumul?” Devino primul profesor de programare al lui KAŞİF.
+253	Uimitor! Acum mă pot mișca. Dar nu orice drum e drept!
+254	Învățăm direcțiile
+255	Zona de antrenament
+256	Alege comenzile sus, dreapta, jos sau stânga ca să traversezi zona de antrenament.
+257	Acum îmi găsesc drumul! Suntem gata pentru o aventură adevărată!
+258	Valea Descoperirilor
+259	Ușile laboratorului se deschid spre o vale cu stânci și cristale ascunse. Plănuiește un traseu sigur, apoi îmbunătățește-l ca să aduni fiecare cristal.
+260	Orice descoperire începe cu un plan. Hai să ne încărcăm pentru provocarea următoare!
+261	Centrul de energie
+262	Acum fiecare mutare într-o direcție consumă o unitate de energie. Schimbarea direcției e gratuită. Bateriile îl reîncarcă pe KAŞİF o dată pe rulare; cristalele sunt comori, nu combustibil.
+263	Opririle la baterii și traseele atente ne țin în mișcare. Urmează baza roboților!
+264	Baza roboților
+265	Ușile încuiate apără baza. Ia fiecare cheie potrivită înainte să intri pe ușa ei, apoi combină tot ce ai învățat.
+266	Baza e deschisă! KEŞFET-1 își așteaptă exploratorul la centrul de lansare.
+267	Misiunea KEŞFET-1
+268	Centrul de lansare
+269	Recuperează piesele navei și codul de lansare K–Ş–F. Algoritmul tău final îl va duce pe KAŞİF la KEŞFET-1!
+270	KAŞİF… mă auzi? Avem nevoie de ajutorul tău… Nivelul 2: Inventator deblocat!
+271	Nivelul 1 – EXPLORATOR
+272	4–7 ani
+273	Direcții, secvențe, algoritmi
+274	Nivelul 2 – INVENTATOR
+275	7–10 ani
+276	Viraje, secvențe, depanare
+277	Traseu pentru cei mai mari: blocuri Înainte + Rotire
+278	Nivelul 3 – MAESTRU AL CODULUI
+279	10–12+ ani
+280	Bucle, repetare, modele
+281	Trezește-te, KAŞİF!
+282	Alege Dreapta o dată ca să ajungi la placa de încărcare.
+283	Prima călătorie
+284	Pune două comenzi Dreapta în ordine.
+285	Coridorul lung
+286	Urmează o secvență de patru comenzi Dreapta.
+287	Cristalul de energie
+288	Mergi pe primul tău cristal, apoi folosește Ia cristalul înainte de ieșire.
+289	Evadarea din laborator
+290	Adună două cristale și termină antrenamentul din laborator.
+291	Traseul din dreapta
+292	Alege dreapta, apoi jos, ca să urmezi traseul în formă de L.
+293	Traseul din stânga
+294	Alege sus, apoi dreapta, ca să ajungi pe drumul de deasupra lui KAŞİF.
+295	După colț
+296	Combină comenzile sus, dreapta, jos și stânga.
+297	Drumul cristalelor
+298	Alege direcțiile potrivite ca să ajungi la ambele cristale și să le aduni.
+299	Traseul de antrenament
+300	Găsește-ți drumul prin primul labirint de antrenament.
+301	E o stâncă în calea mea!
+302	Alege direcții care ocolesc stânca ce blochează drumul direct.
+303	Două drumuri
+304	Cercetează ambele drumuri: unul se termină la un zid de stâncă.
+305	Nu uita cristalul
+306	Ieșirea e aproape, dar o misiune perfectă face ocolul pe la cristal.
+307	Labirintul de stânci
+308	Plănuiește fiecare colț înainte să rulezi algoritmul labirintului.
+309	Cristalele de energie pierdute
+310	Descoperă trei cristale și apasă consola traseului când ajungi la ea.
+311	Rămân fără energie!
+312	Fiecare mutare într-o direcție costă o unitate de energie; schimbarea direcției nu costă nimic.
+313	Stația de încărcare
+314	Ajungi întâi la baterie: încărcarea de la început nu ajunge până la cristal.
+315	Care drum e mai scurt?
+316	Alege drumul scurt; cel lung are nevoie de mai mult de cinci unități de energie.
+317	Cristal sau energie?
+318	O ieșire directă aduce o stea. Găsește bateria ca să aduni și cristalul.
+319	Plănuiește opririle la baterii prin centrul de energie plin de cristale.
+320	Ușa încuiată
+321	Ia cheia de aur; ușa ei se deschide când intri în ea.
+322	Găsește cheia
+323	Ia cheia de sub tine înainte să te apropii de ușa încuiată.
+324	Drumul greșit
+325	Cheia e pe un coridor lateral. Plănuiește-ți întoarcerea la ușă.
+326	Două chei
+327	Ia cheia de aur și cheia albastră ca să descui ușile lor.
+328	Evadarea din baza roboților
+329	Combină cristale, o cheie, o ușă încuiată și opriri la baterii.
+330	Piesa de rachetă
+331	Recuperează piesa navei înainte s-o duci la bază.
+332	Piesă de rachetă
+333	Modulul de energie
+334	Folosește două opriri la baterii ca să recuperezi și să duci modulul de energie.
+335	Modul de energie
+336	Modulul de navigație
+337	Explorează harta mai mare și întoarce-te cu modulul de navigație.
+338	Modul de navigație
+339	Găsește codul de lansare
+340	Adună toate cele trei fragmente de cod K–Ş–F ca să deblochezi Centrul de lansare.
+341	KEŞFET-1: Misiunea de lansare
+342	Cristal → cheie → ușă → baterie → KEŞFET-1. La rachetă, folosește LANSEAZĂ!
+343	Primii pași
+344	Prin canion
+345	Primul viraj
+346	Colțul canionului
+347	Dreapta robotului
+348	Peste creastă
+349	Întoarcerea
+350	Valea în U
+351	Scările craterului
+352	Creasta în zigzag
+353	Baza în spirală
+354	Rampa de lansare
+355	KAŞİF se uită deja spre cristal. Câte blocuri Înainte îl duc până acolo?
+356	Vezi încotro se uită KAŞİF? Numără pătratele până la cristal, apoi mergi înainte!
+357	KAŞİF merge doar încotro se uită. Întoarce-l spre drum, apoi mergi înainte!
+358	Drumul cotește la canion. Mergi înainte până la colț, apoi întoarce-te ca să urmezi drumul.
+359	De data asta KAŞİF se uită spre tine! Imaginează-ți că stai în locul lui înainte să-l întorci.
+360	Peste creastă! Drumul acesta cotește într-o parte și apoi în cealaltă.
+361	Vai, KAŞİF se uită în partea greșită! Câte rotiri îi trebuie ca să se uite în partea cealaltă?
+362	Valea în U: drumul cotește de două ori în aceeași parte.
+363	Atenție, unele drumuri nu duc nicăieri. Găsește-l pe cel care chiar ajunge la cristal.
+364	Scările craterului! Un pătrat, o rotire, un pătrat, o rotire… Fii atent în ce parte merge fiecare rotire.
+365	Pași mari de data asta! Fiecare pas înseamnă câteva pătrate înainte și o rotire.
+366	Fundături peste tot! Întoarce-te exact unde cotește drumul, nici un pătrat mai târziu.
+367	Creasta în zigzag urcă peste vârf și se întoarce iar. Imaginează-ți că ești KAŞİF la fiecare cotitură.
+368	Baza e o spirală. Laturile devin mai scurte cu cât intri, așa că numără fiecare latură!
+369	Ultima misiune! Citește fiecare set de blocuri și urmărește-l cu degetul. Doar unul îl duce pe KAŞİF la cristal.
+370	Hai să explorăm împreună! Uită-te la drumul de iarbă și construiește un program care mă ajută să ajung la ținta misiunii.
+371	Sfatul de misiune al lui KAŞİF
+372	Gata de prima noastră călătorie? Adaugă un bloc Înainte, apoi apasă Start ca să mă ajuți să ajung la placa de încărcare!
+373	Placa de încărcare e puțin mai departe! Adaugă un bloc Înainte, apoi folosește + ca să alegi 2 pași. Apasă Start ca să mă ajuți să ajung la ea.
+374	Coridorul acesta e mai lung! Numără pătratele de iarbă, apoi folosește blocuri Înainte ca să mă duci până la placa de încărcare.
+375	Primul nostru cristal de energie! Du-mă pe el și folosește Ia cristalul. Apoi mergi mai departe până ajungem la ieșire.
+376	Hai să terminăm antrenamentul din laborator! Oprește-te pe ambele cristale de energie și folosește Ia cristalul pe fiecare, înainte să mă duci la ieșire.
+377	Drumul nostru de antrenament are un colț! Urmează pătratele de iarbă după cotitură și ajută-mă să ajung la ieșire fără să ies de pe drum.
+378	Ieșirea e pe drumul de deasupra mea! Caută colțul și plănuiește un traseu care rămâne pe pătratele de iarbă.
+379	De data asta sunt mai multe colțuri! Urmărește drumul de iarbă cu ochii, apoi pune blocurile de direcție în ordine ca să ajungem la ieșire.
+380	Două cristale de energie așteaptă pe drumul acesta șerpuit! Folosește Ia cristalul când stau pe fiecare, apoi du-mă la ieșire.
+381	Hai să terminăm labirintul de antrenament! Găsește cristalul de energie, folosește Ia cristalul pe pătratul lui și urmează drumul până la ieșire.
+382	O stâncă blochează drumul direct! Găsește o cale sigură s-o ocolești pe drumul de iarbă și ajută-mă să ajung la ieșire.
+383	Care drum duce la ieșire? Verifică unde se termină fiecare drum înainte să începi, ca să nu rămân blocat la un zid de stâncă!
+384	Ieșirea e aproape, dar hai să luăm și cristalul de energie! Mergi pe drumul lui și folosește Ia cristalul înainte să ne terminăm călătoria.
+385	Labirintul ăsta de stânci are nevoie de un plan atent! Urmează fiecare colț de pe drumul de iarbă și construiește un program care mă duce la ieșire.
+386	Hai să găsim toate cele trei cristale de energie! Folosește Ia cristalul pe fiecare și încearcă Apasă butonul cât stau pe consola traseului.
+387	Energia mea e limitată acum! Fiecare mutare consumă o unitate de energie. Numără drumul și ajută-mă să ajung la ieșire înainte să rămân fără energie.
+388	Am nevoie de reîncărcare! Mergi pe baterie înainte să rămân fără energie, folosește Ia cristalul pe cristal, apoi ajungi la ieșire.
+389	Care traseu îmi economisește energia? Compară drumurile și alege-l pe cel mai scurt, ca să am destulă energie să ajung la ieșire.
+390	Putem lua și cristalul acasă? Găsește o oprire la baterie, folosește Ia cristalul pe cristal și păstrează destulă energie pentru ieșire.
+391	Centrul de energie are cristale și stații de încărcare! Plănuiește vizitele la baterii, folosește Ia cristalul pe fiecare cristal și ajungi la ieșire.
+392	O ușă încuiată păzește ieșirea! Mergi întâi pe cheia de aur. Apoi pot deschide ușa potrivită mergând în ea.
+393	Ne trebuie cheia înainte de ușa aceea încuiată! Explorează drumul lateral, ia cheia mergând pe ea, apoi întoarce-te pe traseul spre ieșire.
+394	Cheia se ascunde pe un coridor lateral! Plănuiește drumul până acolo și înapoi, apoi du-mă prin ușa ei până la ieșire.
+395	Două chei, două uși potrivite! Ia cheia de aur și pe cea albastră înainte de ușile lor și ajută-mă să trec prin bază.
+396	Hai să evadăm din baza roboților! Folosește Ia cristalul pe cristale, găsește cheia înainte de ușa ei și reîncarcă-te la baterii pe drum.
+397	KEŞFET-1 are nevoie de piesa de rachetă! Mergi pe piesă ca s-o iei, apoi du-o la ieșire înainte să rămân fără energie.
+398	Hai să recuperăm modulul de energie pentru KEŞFET-1! Mergi pe el ca să-l iei și treci pe la baterii ca să-l ducem în siguranță.
+399	Modulul de navigație e undeva pe harta asta! Găsește-l, reîncarcă-te la baterii și adu modulul la ieșire, ca KEŞFET-1 să poată naviga.
+400	Ne trebuie toate cele trei fragmente de cod K–Ş–F! Mergi pe fiecare literă, reîncarcă-te când e nevoie, apoi adu codul de lansare complet la ieșire.
+401	E timpul lansării! Folosește Ia cristalul, apoi treci pe la cheie, pe la ușa ei și pe la baterie, în ordinea asta. La KEŞFET-1, folosește Lansează!
+402	Ajută-mă să ajung la cristalul strălucitor! Uită-te unde e, adaugă blocuri sub Start, apoi apasă Start.
+403	Unde e cristalul acum? Uită-te atent, apoi construiește un drum până la el.
+404	Cristalul s-a mutat iar! În ce parte trebuie să merg?
+405	Un drum mai lung! Numără pătratele de iarbă dintre mine și cristal.
+406	Drumul face un colț! Urmărește mai întâi iarba cu degetul.
+407	Încă un colț! Unde își schimbă iarba direcția?
+408	Drumul face zigzag! Plănuiește-l bucată cu bucată.
+409	Încă un zigzag! Fii atent unde își schimbă iarba direcția.
+410	Ceva blochează drumul scurt! Poți găsi o cale să-l ocolești?
+411	Un drum lung și șerpuit! Numără pătratele de iarbă din fiecare porțiune înainte să construiești.
+412	Caută calea de ocolire a obstacolului ca să ajungi la țintă.
+413	Iar e ceva în cale! Care parte e liberă?
+414	Uau, drumul ăsta e lung! Numără atent: fiecare pătrat are nevoie de un bloc.
+415	Numără pătratele din fiecare porțiune a drumului. Atenție la pătratul în plus de la colț!
+416	Racheta așteaptă! Numără pașii din fiecare porțiune și nu merge prea departe.
+417	Călătoria ta prin misiuni
+418	Misiunea {0} / {1}
+419	{0} / {1} terminate
+420	terminată, {0} {1}
+421	neterminată
+422	Misiunea {0}, {1}, misiunea curentă
+423	Misiunea {0}, {1}
+424	Du-l pe KAŞİF pe iarbă până la țintă: {0}.
+425	Pământul este singura planetă despre care știm că are viață.
+426	Cam șapte zecimi din Pământ sunt acoperite de apă.
+427	Pământul se rotește o dată pe zi, și de aceea avem zi și noapte!
+428	Pământului îi trebuie 365 de zile, un an întreg, ca să înconjoare Soarele!
+429	Luna este la aproximativ 384 de mii de kilometri de Pământ.
+430	Lumina Soarelui are nevoie de aproximativ 8 minute ca să ajungă pe Pământ.
+431	Muntele Everest este cel mai înalt munte de pe Pământ: are aproape 9 kilometri!
+432	Oceanul Pacific este mai mare decât tot uscatul Pământului pus la un loc!
+433	Doar cam o cincime din aerul pe care îl respirăm este oxigen; cea mai mare parte e azot!
+434	Pământul are aproximativ patru miliarde și jumătate de ani!
+435	Pământul gonește în jurul Soarelui cu aproximativ 30 de kilometri pe secundă!
+436	Pământul se poartă ca un magnet uriaș, de aceea busola arată mereu spre nord!
+437	Pământul este cea mai mare dintre cele patru planete stâncoase.
+438	Pământul este a treia planetă de la Soare.
+439	În Soare ar încăpea aproximativ un milion de Pământuri!
+440	Marte arată roșu pentru că praful lui e plin de rugină.
+441	Marte are doar cam jumătate din lățimea Pământului.
+442	O zi pe Marte e puțin mai lungă decât a noastră: cam 24 de ore și 40 de minute.
+443	Un an pe Marte durează 687 de zile pământești, aproape doi ani de-ai noștri!
+444	Olympus Mons de pe Marte este cel mai mare vulcan din Sistemul Solar!
+445	Marte are doi sateliți mititei, numiți Phobos și Deimos.
+446	În medie, Marte este la aproximativ 225 de milioane de kilometri de Pământ.
+447	O rachetă zboară cam șapte luni de pe Pământ până pe Marte.
+448	Pe Marte ai cântări doar cam o treime din cât cântărești pe Pământ!
+449	Pe Marte e foarte frig: în medie, cam minus 60 de grade!
+450	Roboții-rover precum Curiosity și Perseverance se plimbă pe Marte, la fel ca mine!
+451	Furtunile de praf de pe Marte pot crește atât de mult încât acoperă toată planeta.
+452	Canionul uriaș de pe Marte, Valles Marineris, are cam 4 mii de kilometri lungime!
+453	Pe Marte, apusurile de soare par albastre!
+454	Marte are calote de gheață la polul nord și la polul sud.
+455	Neptun este cea mai îndepărtată planetă de Soare.
+456	Neptun se află la aproximativ patru miliarde și jumătate de kilometri de Soare.
+457	Un an pe Neptun durează cam 165 de ani pământești!
+458	Neptun are cele mai rapide vânturi din Sistemul Solar: peste 2 mii de kilometri pe oră!
+459	Neptun este un gigant de gheață fără sol solid pe care să stai!
+460	Neptun pare albastru din cauza unui gaz numit metan.
+461	În Neptun ar încăpea aproximativ 57 de Pământuri!
+462	O zi pe Neptun durează doar cam 16 ore.
+463	Neptun are în jurul lui inele subțiri și întunecate.
+464	Cel mai mare satelit al lui Neptun, Triton, îl înconjoară în sens invers!
+465	Triton este unul dintre cele mai reci locuri pe care le cunoaștem: cam minus 235 de grade!
+466	Neptun a fost găsit cu ajutorul matematicii înainte să-l vadă cineva printr-un telescop!
+467	O singură navă spațială a vizitat vreodată Neptun: Voyager 2, în 1989.
+468	Lumina Soarelui ajunge pe Neptun în aproximativ patru ore.
+469	Neptun are mai mult de o duzină de sateliți!
+470	Știai?
+471	Sari peste
+472	Decolare!
+473	Pământ
+474	Neptun
+475	KAŞİF se trezește
+476	Antrenament terminat
+477	Racheta se trezește
+478	Va urma: Nivelul 2 — INVENTATOR
+479	Sistemele KEŞFET LAB sunt pornite. A sosit un nou profesor de programare!
+480	Bzzt… bip! Alo? Oh! Bună! Tu ești noul meu profesor?
+481	Da! Eu sunt profesorul tău.
+482	Bună, KAŞİF! Hai să mergem!
+483	Ura! Am cel mai bun profesor din tot laboratorul!
+484	Uiii! Îmi place energia ta!
+485	Îmi pot mișca șenilele… dar nu știu încotro să merg!
+486	Racheta KEŞFET-1 are nevoie de cristale de energie ca să decoleze. Sunt împrăștiate până la rampa de lansare.
+487	Atunci învață-mă să programez, pas cu pas, și le aducem acasă!
+488	M-am mișcat! Primul meu pas. Mulțumesc, profesore!
+489	Sus, jos, stânga, dreapta… îmi învăț direcțiile!
+490	Un cod este o listă de pași. Scriem liste împreună!
+491	Șenilele mele devin mai puternice după fiecare misiune!
+492	Aer curat! Mă rog… aer curat pentru senzorii mei.
+493	Atâtea indicatoare! Noroc că tu știi drumul.
+494	Ai văzut? Am luat colțul perfect!
+495	Mai multe cristale! O să-i placă rachetei.
+496	Uau, valea e uriașă! Uită-te la toate stâncile alea.
+497	Un zid de stânci! Codul tău a găsit drumul pe lângă el.
+498	Au mai rămas doar câteva cristale. Aud cum zumzăie racheta!
+499	Încă o misiune. Rampa de lansare e chiar în capătul drumului!
+500	Încă o misiune gata. Ești un profesor grozav!
+501	Pas cu pas, ne apropiem de rachetă!
+502	Circuitele mele bâzâie. Hai să mergem mai departe!
+503	Antrenament terminat! KAŞİF poate acum să urmeze un algoritm.
+504	Un al-go-ritm… Profesore, ce era asta?
+505	Pași în ordinea corectă!
+506	O gustare pentru roboți?
+507	Exact! Pași în ordinea corectă. Acum îmi amintesc!
+508	Ha ha! Roboții nu mănâncă gustări. Un algoritm înseamnă pași în ordinea corectă!
+509	Cinci cristale adunate. Următoarea oprire: curtea de antrenament!
+510	Hai să mergem afară să învățăm direcții noi!
+511	Energia cristalelor crește! Racheta KEŞFET-1 se trezește.
+512	Ultima noastră oprire e Valea Descoperirilor. Stânci, copaci și cristale ascunse!
+513	Putem reuși!
+514	Am puține emoții.
+515	Da! Suntem o echipă!
+516	Și eu! Dar mergem pas cu pas, împreună.
+517	Toate cristalele de energie au fost livrate. KEŞFET-1 este gata de lansare!
+518	Am reușit! M-ai învățat să programez până aici!
+519	Începe numărătoarea inversă!
+520	Trei… doi… unu…
+521	Decolare! Ne vedem la următoarea aventură, profesore!
+522	Toate cristalele sunt la locul lor! Următoarea oprire: Marte!
+523	Toate cristalele sunt la locul lor! Următoarea oprire: Neptun!
+524	Uită-te la toate stelele! Marte, venim!
+525	Neptun e foarte departe. Ține-te bine!
+526	Aterizare! Bună, Marte!
+527	Aterizare! Bună, Neptun înghețat!
+528	Am ajuns pe Marte! Drumurile de aici sunt mult mai lungi, așa că am învățat un truc nou: pot repeta o mișcare!
+529	Brr, am ajuns pe Neptun! E înghețat și albastru aici, iar drumurile sunt foarte lungi, așa că am învățat un truc nou: pot repeta mișcări!
+530	Am pornit!
+531	Cristal adunat!
+532	Strălucește!
+533	Hopa! E ceva în cale.
+534	Au! Hai să încercăm alt traseu.
+535	Hmm, m-am oprit înainte de țintă.
+536	Am reușit!
+537	Uhuu! Misiune îndeplinită!
+538	Trei stele! Ești un adevărat programator!
+539	Uau, cod perfect! Sunt atât de mândru de tine!
+540	Da! Încă un cristal pentru colecția noastră!
+541	Puteam lua mai multe stele! Asta e cu adevărat tot ce poți?
+542	Nu-i rău! Dar știu că poți și mai bine. Mai încercăm o dată?
+543	Hmm, încă lipsește o stea. Un adevărat programator nu renunță niciodată!
+544	Am reușit! Dar pun pariu că putem și mai bine. Hai să găsim împreună cea mai bună cale!
+545	Trei stele strălucitoare ne așteaptă! Mai încercăm o dată?
+546	Ieși din ecran complet
+547	Ecran complet
+548	stele
+549	cristale
+550	Marte
+551	bloc
+552	blocuri
+553	dată
+554	ori
+555	PROGRAM
+556	terminat

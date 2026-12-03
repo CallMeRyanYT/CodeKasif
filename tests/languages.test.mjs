@@ -11,8 +11,9 @@ const TEXT_ONLY = LANGUAGES.filter(language => !language.voice).map(language => 
 const dictionary = code => JSON.parse(read(`dist/lang/${code}.json`));
 for (const code of TEXT_ONLY) setDictionary(code, dictionary(code));
 
-test('The game has English, Turkish and nine text-only languages', () => {
-  assert.deepEqual(LANGUAGES.map(language => language.code), ['en', 'tr', 'de', 'es', 'fr', 'it', 'pt', 'ru', 'az', 'ar', 'zh']);
+test('The game has English, Turkish, Romanian and the text-only languages', () => {
+  assert.deepEqual(LANGUAGES.map(language => language.code), ['en', 'tr', 'de', 'es', 'fr', 'it', 'pt', 'ro', 'ru', 'az', 'ar', 'zh']);
+  assert.equal(languagePickerMarkup('ro').includes('Română'), true);
   assert.deepEqual(LANGUAGES.filter(language => language.voice).map(language => language.code), ['en', 'tr']);
   for (const code of TEXT_ONLY) assert.equal(hasVoice(code), false, code);
   assert.equal(isRtl('ar'), true);

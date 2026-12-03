@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { storyBeat, storyScene, pendingBeat, readSeen, markSeen, resetSeen, STORY_BOOK } from '../dist/story.js';
 import { LINES, SCENES, REACTIONS, voicePath } from '../dist/story-script.js';
 import { mouthShape, MOODS } from '../dist/talking-robot.js';
+import { LANGUAGES } from '../dist/i18n.js';
 import { updatePlan, compareVersions, downloadOptions, versionLabel } from '../dist/app-update.js';
 import { MIN_NATIVE_VERSION } from '../scripts/build-update.mjs';
 
@@ -64,7 +65,8 @@ test('Every scene and reaction refers to written lines in both languages, with v
     if (line.who === 'you') continue;
     // Earth facts are all voiced; Mars and Neptune facts 4–15 wait for the next ElevenLabs quota.
     if (/^fact-(mars|neptune)-(\d+)$/.test(id) && Number(id.split('-').pop()) > 3) continue;
-    for (const lang of ['en', 'tr']) assert.ok(existsSync(`dist${voicePath(id, lang)}`), `${lang} voice for ${id}`);
+    // Every language marked as voiced (Romanian once its files are made) needs every line.
+    for (const lang of LANGUAGES.filter(language => language.voice).map(language => language.code)) assert.ok(existsSync(`dist${voicePath(id, lang)}`), `${lang} voice for ${id}`);
   }
 });
 

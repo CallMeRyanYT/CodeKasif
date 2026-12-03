@@ -202,7 +202,8 @@ export function missionTip(mission, chapterIndex, lang = 'en') {
   return localizePair(pair, lang) || localizePair(mission.objective, lang) || localize('Let’s explore together! Look at the grass path and build a program that helps me reach our mission goal.', 'Birlikte keşfedelim! Çim yolunu incele ve beni görevimizin hedefine ulaştıracak bir program hazırla.', lang);
 }
 
-export function missionCompanionMarkup(mission, chapterIndex, lang = 'en') {
+/** KAŞİF beside the board. His bubble shows the mission tip, or `say` (a planet fact) instead. */
+export function missionCompanionMarkup(mission, chapterIndex, lang = 'en', say = null) {
   const guideLabel = localize('KAŞİF’s mission tip', 'KAŞİF’in görev ipucu', lang);
-  return `<aside class="mission-companion" aria-label="${escapeHTML(guideLabel)}"><div class="companion-bubble"><span class="companion-name">KAŞİF</span><p class="companion-tip">${escapeHTML(missionTip(mission, chapterIndex, lang))}</p></div><span class="companion-robot">${talkingRobotMarkup({ mood: 'happy', id: 'companion' })}</span></aside>`;
+  return `<aside class="mission-companion" aria-label="${escapeHTML(guideLabel)}"><div class="companion-bubble"><span class="companion-name">KAŞİF</span><p class="companion-tip">${escapeHTML(say || missionTip(mission, chapterIndex, lang))}</p></div><span class="companion-robot">${talkingRobotMarkup({ mood: 'happy', id: 'companion' })}</span></aside>`;
 }

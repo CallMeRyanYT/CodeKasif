@@ -45,14 +45,16 @@ test('Every crystal of Earth or Mars offers the flight; Neptune, the last world,
   assert.match(read('dist/index.html'), /rocket-trip\.css/);
 });
 
-test('KAŞİF tells the planet fact during the mission, not at the end', () => {
+test('Only Earth missions 1–2 explain what to do; every other mission opens with a planet fact', () => {
   const app = read('dist/app.js');
   const has = snippet => assert.ok(app.includes(snippet), snippet);
-  has('scheduleMissionFact();'); // planned when a mission opens
-  has('companion.say([spoken(id)], { interrupt: false })'); // waits its turn, never cuts in
-  has("if (running || companion.busy || document.querySelector('dialog[open]'))");
+  has("const teachingMission = () => activeChapter === 0 && level().id <= 2;");
+  has("missionFactId = chooseMissionFact(); render("); // picked when a mission opens
+  has('if (missionFactId) entries.push(spoken(missionFactId));'); // said instead of the tip
+  has('missionCompanionMarkup(mission, activeChapter, lang, missionFactId ? factText(missionFactId, lang) : null)'); // and kept in the bubble
   has('popUpCompanion(nudge || cheer);'); // the success box has only the cheer
   assert.doesNotMatch(app, /popUpCompanion\([^)]*factId/);
+  assert.doesNotMatch(app, /text\('Hint', 'İpucu'\)/, 'no Hint button');
 });
 
 test('A fact never comes twice until every fact of that planet has been told', () => {
