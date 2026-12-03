@@ -337,8 +337,6 @@ html[data-scenery-motion=off] .map-traveler img{animation:none}
   .adventure-map .map-layout-fitted{position:fixed;left:0;right:0;bottom:0;top:var(--map-bar);overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .adventure-map .map-layout-fitted .all-missions.chapter-map-0{position:relative!important;left:0;top:0;transform:none;justify-self:start;margin:0!important;height:100%!important;width:auto!important;aspect-ratio:3/2!important}
 }
-/* Show the top of the island (the rocket); any extra is trimmed from the bottom. */
-@media(orientation:landscape){.adventure-map .map-layout-fitted .all-missions.chapter-map-0{top:var(--map-bar);transform:translate(-50%,0)}}
 .map-certificate{cursor:pointer;font-size:clamp(14px,1.6vw,18px)!important;background:linear-gradient(#ffd75e,#f0a312)!important;color:#4a2400!important;border-color:#ffe9a3!important}
 /* World choice: the cards sit in the middle of the screen. */
 .adventure-chapters{display:flex;flex-direction:column;min-height:100svh;box-sizing:border-box}
@@ -355,13 +353,20 @@ html[data-scenery-motion=off] .map-traveler img{animation:none}
 .mars-trail-edge{stroke:#8a3a1c99;stroke-width:34px}
 .mars-trail-road{stroke:#f6d3a1;stroke-width:26px}
 .mars-trail-tracks{stroke:#c9824f;stroke-width:3px;stroke-dasharray:2 9}
-/* The ice map fills landscape screens (PC and tablets) with no side bars. It is
-   centred on the road (missions sit between 18% and 77% of the map height), so the
-   crop at the top and bottom never hides a mission. Only on very wide screens
-   (wider than about 2.1:1) is it capped, and a pre-blurred copy fills the sides. */
+/* Landscape (tablets, and laptops whether full screen or not): each world map is
+   centred on its road (--road: the road's middle, as a share of the map height) and
+   sized so all 15 missions fit between the icon strip and the bottom of the window.
+   A map wider than the screen is trimmed at the top and bottom only as far as its road
+   allows (--fit: the widest it may get, in screen heights); past that it stops growing
+   and a small pre-blurred copy of the map fills the sides. Never cut off a mission. */
 @media(orientation:landscape){
-  .adventure-map .map-layout-fitted .all-missions.chapter-map-0.ice-map{top:calc(var(--map-bar) + (100svh - var(--map-bar)) / 2);transform:translate(-50%,-48%);width:min(max(100vw,(100svh - var(--map-bar)) * 1.5),(100svh - var(--map-bar)) * 2.12)!important}
+  .adventure-map .map-layout-fitted .all-missions.chapter-map-0{--h:calc(100svh - var(--map-bar));--road:.43;--fit:2.42;--w:min(max(100vw,var(--h) * 1.5),var(--h) * var(--fit));top:calc(var(--map-bar) + clamp(var(--h) - var(--w) / 1.5,var(--h) / 2 - var(--w) / 1.5 * var(--road),0px));transform:translateX(-50%);width:var(--w)!important}
+  .adventure-map .map-layout-fitted .all-missions.chapter-map-0.mars-map{--road:.425;--fit:2.27}
+  .adventure-map .map-layout-fitted .all-missions.chapter-map-0.ice-map{--road:.46;--fit:2.12}
+  .adventure-map:has(.map-layout-fitted){background:#0b2a3a url('/assets/journey-map-blur.webp') center/cover no-repeat!important}
+  .adventure-map:has(.all-missions.mars-map){background:#2a0f08 url('/assets/mars-map-blur.webp') center/cover no-repeat!important}
   .adventure-map:has(.all-missions.ice-map){background:#0b1f3a url('/assets/ice-map-blur.webp') center/cover no-repeat!important}
+}
 }
 
 /* The fact robot on every world map: top left, under the icon strip, where no

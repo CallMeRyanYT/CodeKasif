@@ -1,5 +1,4 @@
 import { localize } from './i18n.js';
-const roadPositions = new Map();
 
 // Stars are saved per mission, so completed missions may be separated by gaps.
 export function missionRoadSteps({ currentMission = 1, stars = [], total = 30 } = {}) {
@@ -11,47 +10,21 @@ export function missionRoadSteps({ currentMission = 1, stars = [], total = 30 } 
   });
 }
 
-export function missionRoadMarkup({ currentMission = 1, stars = [], lang = 'en', total = 30, chapter = 0 } = {}) {
+const attribute = text => String(text ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+// A small pill of dots: every mission fits without scrolling, the current one is a
+// bigger circle with its number, and hovering a dot shows its number and name.
+export function missionRoadMarkup({ currentMission = 1, stars = [], lang = 'en', total = 30, chapter = 0, names = [] } = {}) {
   const steps = missionRoadSteps({ currentMission, stars, total });
   const current = steps.find(step => step.current).mission;
-  const completed = steps.filter(step => step.completed).length;
   const say = (en, tr) => localize(en, tr, lang);
   const title = say('Your mission journey', 'Görev yolculuğun');
-  const position = say(`Mission ${current} / ${steps.length}`, `Görev ${current} / ${steps.length}`);
-  const summary = say(`${completed} / ${steps.length} complete`, `${completed} / ${steps.length} tamamlandı`);
-  const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
-  return `<nav class="mission-road" aria-label="${title}" data-road-key="${Number.isInteger(chapter) ? chapter : 0}" data-current-mission="${current}"><div class="mission-road-heading"><span>${position}</span><strong>${summary}</strong></div><div class="mission-road-scroll"><ol class="mission-road-track">${steps.map(step => {
+  return `<nav class="mission-road" aria-label="${title}" data-road-key="${Number.isInteger(chapter) ? chapter : 0}" data-current-mission="${current}"><ol class="mission-road-track">${steps.map(step => {
     const partial = step.completed && step.stars < 3;
     const status = partial ? say(`completed, ${step.stars} ${step.stars === 1 ? 'star' : 'stars'}`, `tamamlandı, ${step.stars} yıldız`) : step.completed ? say('completed', 'tamamlandı') : say('not completed', 'tamamlanmadı');
     const label = step.current ? say(`Mission ${step.mission}, ${status}, current mission`, `Görev ${step.mission}, ${status}, şu anki görev`) : say(`Mission ${step.mission}, ${status}`, `Görev ${step.mission}, ${status}`);
-    return `<li class="mission-road-step${step.completed ? ' is-complete' : ''}${partial ? ' is-partial' : ''}${step.current ? ' is-current' : ''}"><button class="mission-road-node" data-level="${step.mission - 1}" aria-label="${label}"${step.current ? ' aria-current="step"' : ''}>${partial ? '<span aria-hidden="true">!</span>' : step.completed ? check : `<span aria-hidden="true">${step.mission}</span>`}</button>${step.completed ? `<span class="mission-road-number" aria-hidden="true">${step.mission}</span>` : ''}</li>`;
-  }).join('')}</ol></div></nav>`;
-}
-
-// Set only the local scroll position; scrollIntoView would also move the page.
-export function mountMissionRoad(host) {
-  const road = host?.matches?.('.mission-road') ? host : host?.querySelector?.('.mission-road');
-  const scroller = road?.querySelector('.mission-road-scroll');
-  if (!scroller) return () => {};
-  const key = road.dataset.roadKey;
-  const current = road.dataset.currentMission;
-  const remember = () => roadPositions.set(key, { current, left: scroller.scrollLeft });
-  const previous = roadPositions.get(key);
-  if (previous?.current === current) {
-    scroller.scrollLeft = previous.left;
-  } else {
-    const selected = road.querySelector('[aria-current="step"]');
-    if (selected) {
-      const item = selected.getBoundingClientRect();
-      const view = scroller.getBoundingClientRect();
-      const desired = scroller.scrollLeft + item.left - view.left - (scroller.clientWidth - item.width) / 2;
-      scroller.scrollLeft = Math.max(0, Math.min(scroller.scrollWidth - scroller.clientWidth, desired));
-    }
-  }
-  remember();
-  scroller.addEventListener('scroll', remember, { passive: true });
-  return () => {
-    remember();
-    scroller.removeEventListener('scroll', remember);
-  };
+    const name = typeof names?.[step.mission - 1] === 'string' ? names[step.mission - 1] : '';
+    const tip = attribute(name ? `${step.mission}. ${name}` : `${step.mission}.`);
+    return `<li class="mission-road-step${step.completed ? ' is-complete' : ''}${partial ? ' is-partial' : ''}${step.current ? ' is-current' : ''}"><button class="mission-road-node" data-level="${step.mission - 1}" data-tip="${tip}" aria-label="${label}"${step.current ? ' aria-current="step"' : ''}>${step.current ? `<span aria-hidden="true">${step.mission}</span>` : ''}</button></li>`;
+  }).join('')}</ol></nav>`;
 }

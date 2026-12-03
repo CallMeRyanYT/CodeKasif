@@ -423,18 +423,18 @@
 422	Misión {0}, {1}, misión actual
 423	Misión {0}, {1}
 424	Guía a KAŞİF por la hierba hasta la meta: {0}.
-425	La Tierra es el único planeta donde sabemos que hay vida.
-426	Unas siete décimas partes de la Tierra están cubiertas de agua.
+425	¡La Tierra es el planeta más denso del sistema solar!
+426	La Tierra es el quinto planeta más grande de los ocho.
 427	La Tierra gira sobre sí misma una vez al día: ¡así se forman el día y la noche!
 428	¡La Tierra tarda 365 días, un año entero, en dar una vuelta al Sol!
 429	La Luna está a unos 384 mil kilómetros de la Tierra.
 430	La luz del Sol tarda unos 8 minutos en llegar a la Tierra.
-431	El monte Everest es la montaña más alta de la Tierra: ¡casi 9 kilómetros de altura!
-432	¡El océano Pacífico es más grande que todas las tierras del planeta juntas!
-433	¡Solo una quinta parte del aire que respiramos es oxígeno; la mayor parte es nitrógeno!
+431	¡La Tierra tiene una sola luna, pero Saturno tiene más de cien!
+432	¡Venus es el planeta que más se acerca a la Tierra, y es casi del mismo tamaño!
+433	¡La Tierra está inclinada, y esa inclinación nos da las estaciones!
 434	¡La Tierra tiene unos cuatro mil quinientos millones de años!
 435	¡La Tierra viaja alrededor del Sol a unos 30 kilómetros por segundo!
-436	La Tierra es como un imán gigante: ¡por eso una brújula siempre señala al norte!
+436	¡Desde muy lejos en el espacio, la Tierra parece un punto azul pálido!
 437	La Tierra es el más grande de los cuatro planetas rocosos.
 438	La Tierra es el tercer planeta desde el Sol.
 439	¡Dentro del Sol cabrían alrededor de un millón de Tierras!
@@ -442,21 +442,21 @@
 441	Marte mide más o menos la mitad de ancho que la Tierra.
 442	Un día en Marte es un poco más largo que el nuestro: unas 24 horas y 40 minutos.
 443	¡Un año en Marte dura 687 días terrestres, casi dos de nuestros años!
-444	¡El Olympus Mons de Marte es el volcán más grande del sistema solar!
+444	Marte es el cuarto planeta desde el Sol.
 445	Marte tiene dos lunas diminutas: Fobos y Deimos.
 446	Marte está, de media, a unos 225 millones de kilómetros de la Tierra.
 447	Un cohete tarda unos siete meses en ir de la Tierra a Marte.
 448	¡En Marte pesarías solo un tercio de lo que pesas en la Tierra!
 449	En Marte hace muchísimo frío: ¡unos 60 grados bajo cero de media!
-450	Robots exploradores como Curiosity y Perseverance recorren Marte, ¡igual que yo!
-451	Las tormentas de polvo de Marte pueden hacerse tan grandes que cubren todo el planeta.
-452	¡El enorme cañón de Marte, Valles Marineris, mide unos 4 mil kilómetros de largo!
-453	¡Las puestas de sol en Marte se ven azules!
-454	Marte tiene casquetes de hielo en sus polos norte y sur.
+450	Marte es el segundo planeta más pequeño; solo Mercurio es más pequeño.
+451	Marte es el último de los cuatro planetas rocosos; después vienen los planetas gigantes.
+452	Entre Marte y Júpiter hay un cinturón lleno de rocas llamadas asteroides.
+453	La luz del Sol tarda unos 13 minutos en llegar a Marte.
+454	Marte y la Tierra se acercan al máximo más o menos cada dos años.
 455	Neptuno es el planeta más alejado del Sol.
 456	Neptuno está a unos cuatro mil quinientos millones de kilómetros del Sol.
 457	¡Un año en Neptuno dura unos 165 años terrestres!
-458	¡En Neptuno soplan los vientos más rápidos del sistema solar: más de 2 mil kilómetros por hora!
+458	Neptuno es el más pequeño de los cuatro planetas gigantes.
 459	¡Neptuno es un gigante de hielo sin suelo firme donde poder pisar!
 460	Neptuno se ve azul por un gas llamado metano.
 461	¡Dentro de Neptuno cabrían unas 57 Tierras!
@@ -555,3 +555,4 @@
 554	veces
 555	PROGRAMA
 556	completada
+557	Empezar de nuevo

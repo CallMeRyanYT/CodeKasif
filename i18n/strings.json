@@ -605,6 +605,12 @@
    "app.js"
   ]
  },
+ "Start over": {
+  "tr": "Baştan başla",
+  "files": [
+   "app.js"
+  ]
+ },
  "Puzzle programming workspace. Connect blocks below Start to run them.": {
   "tr": "Bulmaca kodlama alanı. Çalıştırmak için blokları Başla altına bağla.",
   "files": [
@@ -2530,18 +2536,6 @@
    "mission-road.js"
   ]
  },
- "Mission {x} / {x}": {
-  "tr": "Görev {x} / {x}",
-  "files": [
-   "mission-road.js"
-  ]
- },
- "{x} / {x} complete": {
-  "tr": "{x} / {x} tamamlandı",
-  "files": [
-   "mission-road.js"
-  ]
- },
  "completed, {x} {x}": {
   "tr": "tamamlandı, {x} yıldız",
   "files": [
@@ -2578,14 +2572,14 @@
    "opening-missions.js"
   ]
  },
- "Earth is the only planet we know of that has life on it.": {
-  "tr": "Dünya, üzerinde canlılar olduğunu bildiğimiz tek gezegen.",
+ "Earth is the densest planet in the Solar System!": {
+  "tr": "Dünya, Güneş Sistemi’nin en yoğun gezegeni!",
   "files": [
    "planet-facts.js"
   ]
  },
- "About seven tenths of Earth is covered by water.": {
-  "tr": "Dünya’nın yaklaşık onda yedisi suyla kaplı.",
+ "Earth is the fifth biggest of the eight planets.": {
+  "tr": "Dünya, sekiz gezegen arasında büyüklükte beşinci sırada.",
   "files": [
    "planet-facts.js"
   ]
@@ -2614,20 +2608,20 @@
    "planet-facts.js"
   ]
  },
- "Mount Everest is the tallest mountain on Earth: almost 9 kilometres high!": {
-  "tr": "Everest, Dünya’nın en yüksek dağı: neredeyse 9 kilometre!",
+ "Earth has just one moon, but Saturn has more than a hundred!": {
+  "tr": "Dünya’nın tek bir ayı var ama Satürn’ün yüzden fazla ayı var!",
   "files": [
    "planet-facts.js"
   ]
  },
- "The Pacific Ocean is bigger than all of Earth’s land put together!": {
-  "tr": "Pasifik Okyanusu, Dünya’daki bütün karaların toplamından daha büyük!",
+ "Venus comes closest to Earth, and it is almost the same size!": {
+  "tr": "Dünya’ya en çok yaklaşan gezegen Venüs ve neredeyse aynı büyüklükte!",
   "files": [
    "planet-facts.js"
   ]
  },
- "Only about one fifth of the air we breathe is oxygen; most of it is nitrogen!": {
-  "tr": "Soluduğumuz havanın sadece beşte biri oksijen, çoğu ise azot!",
+ "Earth is tilted, and that tilt gives us the seasons as we travel around the Sun!": {
+  "tr": "Dünya eğik durur; Güneş’in etrafında dolaşırken bu eğiklik bize mevsimleri verir!",
   "files": [
    "planet-facts.js"
   ]
@@ -2644,8 +2638,8 @@
    "planet-facts.js"
   ]
  },
- "Earth acts like a giant magnet, so a compass always points north!": {
-  "tr": "Dünya dev bir mıknatıs gibidir, bu yüzden pusula hep kuzeyi gösterir!",
+ "From far away in space, Earth looks like a pale blue dot!": {
+  "tr": "Uzayın çok uzağından bakınca Dünya soluk mavi bir nokta gibi görünür!",
   "files": [
    "planet-facts.js"
   ]
@@ -2692,8 +2686,8 @@
    "planet-facts.js"
   ]
  },
- "Olympus Mons on Mars is the biggest volcano in the Solar System!": {
-  "tr": "Mars’taki Olympus Dağı, Güneş Sistemi’nin en büyük yanardağı!",
+ "Mars is the fourth planet from the Sun.": {
+  "tr": "Mars, Güneş’e en yakın dördüncü gezegen.",
   "files": [
    "planet-facts.js"
   ]
@@ -2728,32 +2722,32 @@
    "planet-facts.js"
   ]
  },
- "Robot rovers like Curiosity and Perseverance drive around Mars, just like me!": {
-  "tr": "Curiosity ve Perseverance gibi gezgin robotlar Mars’ta dolaşıyor, tıpkı benim gibi!",
+ "Mars is the second smallest planet; only Mercury is smaller.": {
+  "tr": "Mars ikinci en küçük gezegen; ondan küçük olan yalnızca Merkür.",
   "files": [
    "planet-facts.js"
   ]
  },
- "Dust storms on Mars can grow so big that they cover the whole planet.": {
-  "tr": "Mars’taki toz fırtınaları bütün gezegeni kaplayacak kadar büyüyebilir.",
+ "Mars is the last of the four rocky planets; beyond it come the giant planets.": {
+  "tr": "Mars, dört kayalık gezegenin sonuncusu; ondan sonra dev gezegenler gelir.",
   "files": [
    "planet-facts.js"
   ]
  },
- "The giant canyon on Mars, Valles Marineris, is about 4 thousand kilometres long!": {
-  "tr": "Mars’taki dev kanyon Valles Marineris, yaklaşık 4 bin kilometre uzunluğunda!",
+ "Between Mars and Jupiter is a belt full of rocks called asteroids.": {
+  "tr": "Mars ile Jüpiter arasında asteroit denen kayalarla dolu bir kuşak var.",
   "files": [
    "planet-facts.js"
   ]
  },
- "Sunsets on Mars look blue!": {
-  "tr": "Mars’ta gün batımı mavi görünür!",
+ "Sunlight takes about 13 minutes to reach Mars.": {
+  "tr": "Güneş ışığı Mars’a yaklaşık 13 dakikada ulaşır.",
   "files": [
    "planet-facts.js"
   ]
  },
- "Mars has ice caps at its north and south poles.": {
-  "tr": "Mars’ın kuzey ve güney kutuplarında buz örtüleri var.",
+ "Mars and Earth come closest to each other about every two years.": {
+  "tr": "Mars ile Dünya yaklaşık iki yılda bir birbirine en çok yaklaşır.",
   "files": [
    "planet-facts.js"
   ]
@@ -2776,8 +2770,8 @@
    "planet-facts.js"
   ]
  },
- "Neptune has the fastest winds in the Solar System: more than 2 thousand kilometres an hour!": {
-  "tr": "Neptün’de Güneş Sistemi’nin en hızlı rüzgârları eser: saatte 2 bin kilometreden fazla!",
+ "Neptune is the smallest of the four giant planets.": {
+  "tr": "Neptün, dört dev gezegenin en küçüğü.",
   "files": [
    "planet-facts.js"
   ]

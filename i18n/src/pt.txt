@@ -423,18 +423,18 @@
 422	Missão {0}, {1}, missão atual
 423	Missão {0}, {1}
 424	Guia o KAŞİF pela relva até à meta: {0}.
-425	A Terra é o único planeta onde sabemos que existe vida.
-426	Cerca de sete décimas partes da Terra estão cobertas de água.
+425	A Terra é o planeta mais denso do Sistema Solar!
+426	A Terra é o quinto maior dos oito planetas.
 427	A Terra gira sobre si mesma uma vez por dia: é assim que temos o dia e a noite!
 428	A Terra demora 365 dias, um ano inteiro, a dar uma volta ao Sol!
 429	A Lua fica a cerca de 384 mil quilómetros da Terra.
 430	A luz do Sol demora cerca de 8 minutos a chegar à Terra.
-431	O monte Evereste é a montanha mais alta da Terra: quase 9 quilómetros de altura!
-432	O oceano Pacífico é maior do que todas as terras do planeta juntas!
-433	Só cerca de um quinto do ar que respiramos é oxigénio; a maior parte é azoto!
+431	A Terra tem só uma lua, mas Saturno tem mais de cem!
+432	Vénus é o planeta que mais se aproxima da Terra, e tem quase o mesmo tamanho!
+433	A Terra é inclinada, e essa inclinação dá-nos as estações do ano!
 434	A Terra tem cerca de quatro mil e quinhentos milhões de anos!
 435	A Terra viaja à volta do Sol a cerca de 30 quilómetros por segundo!
-436	A Terra é como um íman gigante: é por isso que a bússola aponta sempre para norte!
+436	Vista de muito longe no espaço, a Terra parece um pálido ponto azul!
 437	A Terra é o maior dos quatro planetas rochosos.
 438	A Terra é o terceiro planeta a contar do Sol.
 439	Cabiam cerca de um milhão de Terras dentro do Sol!
@@ -442,21 +442,21 @@
 441	Marte tem mais ou menos metade da largura da Terra.
 442	Um dia em Marte é um pouco mais longo do que o nosso: cerca de 24 horas e 40 minutos.
 443	Um ano em Marte dura 687 dias terrestres, quase dois dos nossos anos!
-444	O Olympus Mons, em Marte, é o maior vulcão do sistema solar!
+444	Marte é o quarto planeta a contar do Sol.
 445	Marte tem duas luas pequeninas: Fobos e Deimos.
 446	Em média, Marte fica a cerca de 225 milhões de quilómetros da Terra.
 447	Um foguetão demora cerca de sete meses a ir da Terra a Marte.
 448	Em Marte pesarias só cerca de um terço do que pesas na Terra!
 449	Em Marte faz muito frio: em média, cerca de 60 graus abaixo de zero!
-450	Robôs exploradores como o Curiosity e o Perseverance andam por Marte, tal como eu!
-451	As tempestades de poeira em Marte podem ficar tão grandes que cobrem o planeta inteiro.
-452	O enorme desfiladeiro de Marte, Valles Marineris, tem cerca de 4 mil quilómetros de comprimento!
-453	Os pores do sol em Marte são azuis!
-454	Marte tem calotes de gelo nos polos norte e sul.
+450	Marte é o segundo planeta mais pequeno; só Mercúrio é mais pequeno.
+451	Marte é o último dos quatro planetas rochosos; depois dele vêm os planetas gigantes.
+452	Entre Marte e Júpiter há uma cintura cheia de rochas chamadas asteroides.
+453	A luz do Sol demora cerca de 13 minutos a chegar a Marte.
+454	Marte e a Terra ficam mais perto um do outro mais ou menos de dois em dois anos.
 455	Neptuno é o planeta mais afastado do Sol.
 456	Neptuno fica a cerca de quatro mil e quinhentos milhões de quilómetros do Sol.
 457	Um ano em Neptuno dura cerca de 165 anos terrestres!
-458	Neptuno tem os ventos mais rápidos do sistema solar: mais de 2 mil quilómetros por hora!
+458	Neptuno é o mais pequeno dos quatro planetas gigantes.
 459	Neptuno é um gigante de gelo sem chão firme onde se possa estar de pé!
 460	Neptuno parece azul por causa de um gás chamado metano.
 461	Cabiam cerca de 57 Terras dentro de Neptuno!
@@ -555,3 +555,4 @@
 554	vezes
 555	PROGRAMA
 556	concluída
+557	Recomeçar

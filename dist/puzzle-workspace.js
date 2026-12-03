@@ -168,6 +168,8 @@ export function mountPuzzleInteractions(root, { getWorkspace, onDrop, renderGhos
   const clearVisual = () => {
     cancelAnimationFrame(frame); frame = 0;
     ghost?.remove(); cue?.remove(); ghost = cue = null;
+    // Any copy left from an earlier gesture goes too, so none can stay stuck on screen.
+    globalThis.document?.querySelectorAll?.('.puzzle-ghost,.puzzle-snap-target').forEach(node => node.remove());
     root.querySelectorAll('.puzzle-being-dragged,.puzzle-trash-active').forEach(node => node.classList.remove('puzzle-being-dragged', 'puzzle-trash-active'));
     root.classList.remove('puzzle-dragging', 'puzzle-dragging-stack');
   };
@@ -190,17 +192,24 @@ export function mountPuzzleInteractions(root, { getWorkspace, onDrop, renderGhos
       // Moved with a transform: the tablet's GPU slides it without a new layout.
       const { scaleX, scaleY } = coordinates();
       ghost.style.transform = `translate3d(${clientX - offset.x * scaleX}px,${clientY - offset.y * scaleY}px,0) scale(${scaleX},${scaleY})`;
+      ghost.style.visibility = '';
     }
     if (cue) { cue.hidden = destination?.kind !== 'connect'; if (!cue.hidden) { cue.style.left = `${destination.x}px`; cue.style.top = `${destination.y}px`; } }
     root.querySelector('[data-puzzle-trash]')?.classList.toggle('puzzle-trash-active', destination?.kind === 'trash');
     return destination;
   };
-  const makeVisual = source => {
+  // With a mouse, the browser's own drag (dragstart) can begin right after the pointer
+  // drag made its copy. The old copy is removed first; before, it was left behind in the
+  // top-left corner of the screen. The new copy starts under the finger, not at 0,0.
+  const makeVisual = (source, at = null, offset = null) => {
+    clearVisual();
     root.classList.add('puzzle-dragging');
     // Dragging a program block: the palette steps aside so the trash can is clear.
     if (source.kind === 'stack') root.classList.add('puzzle-dragging-stack');
     ghost = document.createElement('div'); ghost.className = 'puzzle-ghost'; ghost.setAttribute('aria-hidden', 'true');
     ghost.innerHTML = renderGhost(source); document.body.append(ghost);
+    if (at && offset) { const { scaleX, scaleY } = coordinates(); ghost.style.transform = `translate3d(${at.clientX - offset.x * scaleX}px,${at.clientY - offset.y * scaleY}px,0) scale(${scaleX},${scaleY})`; }
+    else ghost.style.visibility = 'hidden';
     cue = document.createElement('div'); cue.className = 'puzzle-snap-target'; cue.setAttribute('aria-hidden', 'true'); cue.hidden = true; plane.append(cue);
     if (source.kind === 'stack') {
       const carried = carriedLength(puzzleStackBlocks(getWorkspace(), source.stackId) || [], source.index);
@@ -236,7 +245,7 @@ export function mountPuzzleInteractions(root, { getWorkspace, onDrop, renderGhos
   cleanups.push(add(document, 'pointermove', event => {
     if (!pending || event.pointerId !== pending.pointerId) return;
     if (!active && Math.hypot(event.clientX - pending.clientX, event.clientY - pending.clientY) < 5) return;
-    if (!active) { active = { ...pending }; makeVisual(active.source); frame = requestAnimationFrame(autoscroll); }
+    if (!active) { active = { ...pending }; makeVisual(active.source, event, active.offset); frame = requestAnimationFrame(autoscroll); }
     // Touch screens send several moves per frame: keep the latest, draw it once per frame.
     active.clientX = event.clientX; active.clientY = event.clientY; active.moved = true;
     event.preventDefault();
@@ -266,7 +275,7 @@ export function mountPuzzleInteractions(root, { getWorkspace, onDrop, renderGhos
     const source = puzzleSourceFromElement(event.target);
     if (!source) return;
     nativeOffset = pending?.offset || grabOffset(event, event.target.closest('[data-add],[data-puzzle-index]'));
-    pending = null; nativeSource = source;
+    pending = active = null; nativeSource = source;
     event.dataTransfer?.setData('text/plain', 'kesfet-puzzle-block');
     if (event.dataTransfer) {
       event.dataTransfer.effectAllowed = 'move';
@@ -275,7 +284,7 @@ export function mountPuzzleInteractions(root, { getWorkspace, onDrop, renderGhos
         event.dataTransfer.setDragImage(transparent, 0, 0);
       }
     }
-    makeVisual(source);
+    makeVisual(source, event, nativeOffset);
   }));
   cleanups.push(add(root, 'dragover', event => {
     if (!nativeSource) return;

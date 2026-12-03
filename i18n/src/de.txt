@@ -423,18 +423,18 @@
 422	Mission {0}, {1}, aktuelle Mission
 423	Mission {0}, {1}
 424	Führe KAŞİF über das Gras zum Ziel: {0}.
-425	Die Erde ist der einzige Planet, von dem wir wissen, dass es dort Leben gibt.
-426	Etwa sieben Zehntel der Erde sind mit Wasser bedeckt.
+425	Die Erde ist der dichteste Planet im Sonnensystem!
+426	Die Erde ist der fünftgrößte der acht Planeten.
 427	Die Erde dreht sich einmal am Tag um sich selbst – so entstehen Tag und Nacht!
 428	Die Erde braucht 365 Tage, ein ganzes Jahr, um einmal um die Sonne zu reisen!
 429	Der Mond ist etwa 384 Tausend Kilometer von der Erde entfernt.
 430	Das Licht der Sonne braucht etwa 8 Minuten bis zur Erde.
-431	Der Mount Everest ist der höchste Berg der Erde: fast 9 Kilometer hoch!
-432	Der Pazifische Ozean ist größer als alle Landflächen der Erde zusammen!
-433	Nur etwa ein Fünftel der Luft, die wir atmen, ist Sauerstoff; das meiste ist Stickstoff!
+431	Die Erde hat nur einen Mond, aber Saturn hat mehr als hundert!
+432	Die Venus kommt der Erde am nächsten und ist fast genauso groß!
+433	Die Erde ist geneigt, und diese Neigung schenkt uns die Jahreszeiten!
 434	Die Erde ist etwa viereinhalb Milliarden Jahre alt!
 435	Die Erde rast mit etwa 30 Kilometern pro Sekunde um die Sonne!
-436	Die Erde ist wie ein riesiger Magnet, deshalb zeigt ein Kompass immer nach Norden!
+436	Von weit draußen im All sieht die Erde aus wie ein blassblauer Punkt!
 437	Die Erde ist der größte der vier Gesteinsplaneten.
 438	Die Erde ist der dritte Planet von der Sonne aus.
 439	Etwa eine Million Erden würden in die Sonne passen!
@@ -442,21 +442,21 @@
 441	Der Mars ist nur etwa halb so breit wie die Erde.
 442	Ein Tag auf dem Mars ist etwas länger als unserer: etwa 24 Stunden und 40 Minuten.
 443	Ein Jahr auf dem Mars dauert 687 Erdtage, fast zwei unserer Jahre!
-444	Der Olympus Mons auf dem Mars ist der größte Vulkan im Sonnensystem!
+444	Der Mars ist der vierte Planet von der Sonne aus.
 445	Der Mars hat zwei winzige Monde: Phobos und Deimos.
 446	Der Mars ist im Durchschnitt etwa 225 Millionen Kilometer von der Erde entfernt.
 447	Eine Rakete braucht etwa sieben Monate von der Erde zum Mars.
 448	Auf dem Mars würdest du nur etwa ein Drittel von dem wiegen, was du auf der Erde wiegst!
 449	Auf dem Mars ist es sehr kalt: im Durchschnitt etwa minus 60 Grad!
-450	Roboter-Rover wie Curiosity und Perseverance fahren auf dem Mars herum – genau wie ich!
-451	Staubstürme auf dem Mars können so groß werden, dass sie den ganzen Planeten bedecken.
-452	Der riesige Canyon auf dem Mars, Valles Marineris, ist etwa 4 Tausend Kilometer lang!
-453	Sonnenuntergänge auf dem Mars sehen blau aus!
-454	Der Mars hat Eiskappen an seinem Nord- und Südpol.
+450	Der Mars ist der zweitkleinste Planet; nur Merkur ist kleiner.
+451	Der Mars ist der letzte der vier Gesteinsplaneten; danach kommen die Riesenplaneten.
+452	Zwischen Mars und Jupiter liegt ein Gürtel voller Felsbrocken, die Asteroiden heißen.
+453	Das Sonnenlicht braucht etwa 13 Minuten bis zum Mars.
+454	Mars und Erde kommen sich etwa alle zwei Jahre am nächsten.
 455	Der Neptun ist der Planet, der am weitesten von der Sonne entfernt ist.
 456	Der Neptun ist etwa viereinhalb Milliarden Kilometer von der Sonne entfernt.
 457	Ein Jahr auf dem Neptun dauert etwa 165 Erdjahre!
-458	Auf dem Neptun wehen die schnellsten Winde im Sonnensystem: über 2 Tausend Kilometer pro Stunde!
+458	Neptun ist der kleinste der vier Riesenplaneten.
 459	Der Neptun ist ein Eisriese ohne festen Boden, auf dem man stehen könnte!
 460	Der Neptun sieht blau aus wegen eines Gases namens Methan.
 461	Etwa 57 Erden würden in den Neptun passen!
@@ -555,3 +555,4 @@
 554	Mal
 555	PROGRAMM
 556	geschafft
+557	Neu anfangen

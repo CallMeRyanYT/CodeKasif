@@ -423,18 +423,18 @@
 422	Tapşırıq {0}, {1}, cari tapşırıq
 423	Tapşırıq {0}, {1}
 424	KAŞİF-i ot boyunca hədəfə apar: {0}.
-425	Yer həyat olduğunu bildiyimiz yeganə planetdir.
-426	Yerin təxminən onda yeddisi su ilə örtülüdür.
+425	Yer Günəş sisteminin ən sıx planetidir!
+426	Yer səkkiz planet arasında böyüklüyünə görə beşincidir.
 427	Yer gündə bir dəfə öz oxu ətrafında fırlanır — gecə və gündüz belə yaranır!
 428	Yerin Günəşin ətrafında bir dəfə dolanması üçün 365 gün, tam bir il lazımdır!
 429	Ay Yerdən təxminən 384 min kilometr uzaqdadır.
 430	Günəşin işığı Yerə təxminən 8 dəqiqəyə çatır.
-431	Everest Yerin ən hündür dağıdır: hündürlüyü təxminən 9 kilometrdir!
-432	Sakit okean Yerdəki bütün qurunun birlikdə götürüldüyündən böyükdür!
-433	Nəfəs aldığımız havanın yalnız təxminən beşdə biri oksigendir; çoxu azotdur!
+431	Yerin cəmi bir peyki var, Saturnun isə yüzdən çox peyki var!
+432	Yerə ən çox yaxınlaşan planet Veneradır və o, demək olar ki, Yerlə eyni ölçüdədir!
+433	Yer əyilmiş vəziyyətdədir və bu əyilmə bizə fəsilləri verir!
 434	Yerin təxminən dörd yarım milyard yaşı var!
 435	Yer Günəşin ətrafında saniyədə təxminən 30 kilometr sürətlə qaçır!
-436	Yer nəhəng maqnit kimidir, ona görə kompas həmişə şimalı göstərir!
+436	Kosmosun çox uzağından baxanda Yer solğun mavi nöqtəyə bənzəyir!
 437	Yer dörd daşlı planetin ən böyüyüdür.
 438	Yer Günəşdən üçüncü planetdir.
 439	Günəşin içinə təxminən bir milyon Yer sığardı!
@@ -442,21 +442,21 @@
 441	Mars təxminən Yerin yarısı enindədir.
 442	Marsda bir gün bizimkindən bir az uzundur: təxminən 24 saat 40 dəqiqə.
 443	Marsda bir il 687 Yer günü çəkir — demək olar bizim iki ilimiz!
-444	Marsdakı Olimp dağı Günəş sisteminin ən böyük vulkanıdır!
+444	Mars Günəşdən dördüncü planetdir.
 445	Marsın iki balaca peyki var: Fobos və Deymos.
 446	Mars orta hesabla Yerdən təxminən 225 milyon kilometr uzaqdadır.
 447	Raket Yerdən Marsa təxminən yeddi aya uçur.
 448	Marsda Yerdəki çəkinin yalnız təxminən üçdə biri qədər çəkərdin!
 449	Marsda çox soyuqdur: orta hesabla təxminən mənfi 60 dərəcə!
-450	Curiosity və Perseverance kimi robot-roverlər Marsda gəzir — eynilə mənim kimi!
-451	Marsda toz fırtınaları elə böyüyə bilər ki, bütün planeti örtər.
-452	Marsın nəhəng kanyonu Valles Marineris təxminən 4 min kilometr uzunluğundadır!
-453	Marsda gün batımı mavi görünür!
-454	Marsın şimal və cənub qütblərində buz papaqları var.
+450	Mars ikinci ən kiçik planetdir; ondan kiçik yalnız Merkuridir.
+451	Mars dörd qayalı planetin sonuncusudur; ondan sonra nəhəng planetlər gəlir.
+452	Mars ilə Yupiter arasında asteroid adlanan qayalarla dolu bir qurşaq var.
+453	Günəş işığının Marsa çatması təxminən 13 dəqiqə çəkir.
+454	Mars və Yer təxminən iki ildən bir bir-birinə ən çox yaxınlaşır.
 455	Neptun Günəşdən ən uzaq planetdir.
 456	Neptun Günəşdən təxminən dörd yarım milyard kilometr uzaqdadır.
 457	Neptunda bir il təxminən 165 Yer ili çəkir!
-458	Neptunda Günəş sisteminin ən sürətli küləkləri əsir: saatda 2 min kilometrdən çox!
+458	Neptun dörd nəhəng planetin ən kiçiyidir.
 459	Neptun buz nəhəngidir, onda üstündə dayanmaq üçün bərk torpaq yoxdur!
 460	Neptun metan adlı qaza görə mavi görünür.
 461	Neptunun içinə təxminən 57 Yer sığardı!
@@ -555,3 +555,4 @@
 554	dəfə
 555	PROQRAM
 556	tamamlandı
+557	Yenidən başla

@@ -423,18 +423,18 @@
 422	Mission {0}, {1}, mission en cours
 423	Mission {0}, {1}
 424	Guide KAŞİF sur l’herbe jusqu’à l’objectif : {0}.
-425	La Terre est la seule planète où l’on sait qu’il y a de la vie.
-426	Environ sept dixièmes de la Terre sont couverts d’eau.
+425	La Terre est la planète la plus dense du système solaire !
+426	La Terre est la cinquième plus grande des huit planètes.
 427	La Terre tourne sur elle-même une fois par jour : c’est ce qui fait le jour et la nuit !
 428	La Terre met 365 jours, une année entière, pour faire le tour du Soleil !
 429	La Lune est à environ 384 mille kilomètres de la Terre.
 430	La lumière du Soleil met environ 8 minutes pour arriver sur Terre.
-431	L’Everest est la plus haute montagne de la Terre : presque 9 kilomètres de haut !
-432	L’océan Pacifique est plus grand que toutes les terres émergées réunies !
-433	Seulement un cinquième environ de l’air que nous respirons est de l’oxygène ; la plus grande partie est de l’azote !
+431	La Terre n’a qu’une seule lune, mais Saturne en a plus de cent !
+432	Vénus est la planète qui s’approche le plus de la Terre, et elle a presque la même taille !
+433	La Terre est penchée, et cette inclinaison nous donne les saisons !
 434	La Terre a environ quatre milliards et demi d’années !
 435	La Terre file autour du Soleil à environ 30 kilomètres par seconde !
-436	La Terre est comme un aimant géant, c’est pour ça qu’une boussole indique toujours le nord !
+436	Vue de très loin dans l’espace, la Terre ressemble à un petit point bleu pâle !
 437	La Terre est la plus grande des quatre planètes rocheuses.
 438	La Terre est la troisième planète à partir du Soleil.
 439	Environ un million de Terres tiendraient dans le Soleil !
@@ -442,21 +442,21 @@
 441	Mars est à peu près deux fois moins large que la Terre.
 442	Un jour sur Mars est un peu plus long que le nôtre : environ 24 heures et 40 minutes.
 443	Une année sur Mars dure 687 jours terrestres, presque deux de nos années !
-444	L’Olympus Mons, sur Mars, est le plus grand volcan du système solaire !
+444	Mars est la quatrième planète à partir du Soleil.
 445	Mars a deux toutes petites lunes : Phobos et Deimos.
 446	Mars est en moyenne à environ 225 millions de kilomètres de la Terre.
 447	Une fusée met environ sept mois pour aller de la Terre à Mars.
 448	Sur Mars, tu ne pèserais qu’environ un tiers de ton poids sur Terre !
 449	Il fait très froid sur Mars : environ moins 60 degrés en moyenne !
-450	Des robots explorateurs comme Curiosity et Perseverance roulent sur Mars, comme moi !
-451	Les tempêtes de poussière sur Mars peuvent devenir si grandes qu’elles couvrent toute la planète.
-452	L’immense canyon de Mars, Valles Marineris, mesure environ 4 mille kilomètres de long !
-453	Les couchers de soleil sur Mars sont bleus !
-454	Mars a des calottes de glace à ses pôles Nord et Sud.
+450	Mars est la deuxième plus petite planète ; seule Mercure est plus petite.
+451	Mars est la dernière des quatre planètes rocheuses ; après elle viennent les planètes géantes.
+452	Entre Mars et Jupiter se trouve une ceinture pleine de rochers appelés astéroïdes.
+453	La lumière du Soleil met environ 13 minutes pour atteindre Mars.
+454	Mars et la Terre se rapprochent le plus environ tous les deux ans.
 455	Neptune est la planète la plus éloignée du Soleil.
 456	Neptune est à environ quatre milliards et demi de kilomètres du Soleil.
 457	Une année sur Neptune dure environ 165 années terrestres !
-458	Neptune a les vents les plus rapides du système solaire : plus de 2 mille kilomètres à l’heure !
+458	Neptune est la plus petite des quatre planètes géantes.
 459	Neptune est une géante de glace sans sol solide où se tenir debout !
 460	Neptune paraît bleue à cause d’un gaz appelé méthane.
 461	Environ 57 Terres tiendraient dans Neptune !
@@ -555,3 +555,4 @@
 554	fois
 555	PROGRAMME
 556	réussie
+557	Recommencer

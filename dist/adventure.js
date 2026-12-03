@@ -22,7 +22,7 @@ export function trailPath(points) {
   }
   return d;
 }
-const missionNames = (mission, chapter) => (chapter === 1 && MARS_MAZES[mission.id]?.names) || (chapter === 2 && ICE_MAZES[mission.id]?.names) || mission.names;
+export const missionNames = (mission, chapter) => (chapter === 1 && MARS_MAZES[mission.id]?.names) || (chapter === 2 && ICE_MAZES[mission.id]?.names) || mission.names;
 
 // World 3's fifteen missions follow the painted snow road of the wide ice map
 // (ice-map.webp, 3:2): from the dome (bottom left) over the ice bridge, round the

@@ -21,9 +21,13 @@ html[data-device=desktop] .fullscreen-toggle:not(.is-on){min-height:44px;font-si
   .scene-tag,.camera-tools,.hud-chip,.play-page .mission-panel,.play-page .program-dock,.play-page .play-palette,html[data-theme=light] .play-page .camera-tools{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   html,body{overscroll-behavior:none}
   html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  body{-webkit-touch-callout:none}
   .mission-node,.mission-road-node,.space-button,.adventure-tools>button,.space-back{touch-action:manipulation}
 }
+/* A game, not a page: dragging the mouse never paints a blue selection over the board,
+   panels or mission bar. Only places where you type (the certificate name) stay selectable. */
+body{-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable]:not([contenteditable=false]){-webkit-user-select:text;user-select:text}
 /* Animated props get their own compositor layer, so sway and float never repaint the board. */
 .classroom-reference-board[data-motion=on] :is(.prop-bush,.reference-crystal-floating),.classroom-board[data-motion=on] .classroom-crystal-gem{will-change:transform}
 .journey-map{contain:layout paint}

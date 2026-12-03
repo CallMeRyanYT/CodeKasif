@@ -282,3 +282,14 @@ html[data-theme=dark] .puzzle-dragging-stack .puzzle-toolbox{background:#3a2226;
    plain shadow painted once (a CSS filter here was redrawn on every move). */
 .puzzle-ghost{left:0;top:0;filter:none;transform-origin:0 0;will-change:transform}
 .puzzle-ghost .puzzle-card>.puzzle-command{box-shadow:0 9px 14px #144b6140}
+/* Start over: clears every block from the program. It sits right of the counter in the
+   heading's free third column and wears the panel's own teal, so it blends in. */
+.puzzle-heading>.program-clear{grid-column:3;justify-self:end;display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;padding:6px 12px 5px;border:1px solid #4f8296;border-bottom:3px solid #0d2d3d;border-radius:9px;background:#1f4d63;color:#dff7ff;font:800 12px 'DM Sans',sans-serif;letter-spacing:.2px;white-space:nowrap;cursor:pointer;transition:background .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.puzzle-heading>.program-clear:hover{background:#28637d}
+.puzzle-heading>.program-clear:active{transform:translateY(2px);border-bottom-width:1px;margin-bottom:2px}
+.puzzle-heading>.program-clear:focus-visible{outline:2px solid #8fe3ff;outline-offset:2px}
+.program-clear-icon{font-size:15px;line-height:1;transition:transform .3s}
+.program-clear:hover .program-clear-icon{transform:rotate(-200deg)}
+.program-clear-label{overflow:hidden;text-overflow:ellipsis}
+/* Narrow editors keep just the arrow; the name stays in the tooltip and for screen readers. */
+@media(max-width:1100px){.program-clear-label{display:none}.puzzle-heading>.program-clear{padding:5px 9px 4px}}

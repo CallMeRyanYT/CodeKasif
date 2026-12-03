@@ -423,18 +423,18 @@
 422	Missione {0}, {1}, missione attuale
 423	Missione {0}, {1}
 424	Guida KAŞİF sull'erba fino al traguardo: {0}.
-425	La Terra è l'unico pianeta dove sappiamo che c'è la vita.
-426	Circa sette decimi della Terra sono coperti d'acqua.
+425	La Terra è il pianeta più denso del Sistema solare!
+426	La Terra è il quinto pianeta più grande degli otto.
 427	La Terra gira su se stessa una volta al giorno: è così che nascono il giorno e la notte!
 428	La Terra impiega 365 giorni, un anno intero, per fare il giro del Sole!
 429	La Luna è a circa 384 mila chilometri dalla Terra.
 430	La luce del Sole impiega circa 8 minuti per arrivare sulla Terra.
-431	L'Everest è la montagna più alta della Terra: alta quasi 9 chilometri!
-432	L'oceano Pacifico è più grande di tutte le terre emerse messe insieme!
-433	Solo circa un quinto dell'aria che respiriamo è ossigeno; la maggior parte è azoto!
+431	La Terra ha una sola luna, ma Saturno ne ha più di cento!
+432	Venere è il pianeta che si avvicina di più alla Terra, ed è grande quasi uguale!
+433	La Terra è inclinata, e questa inclinazione ci regala le stagioni!
 434	La Terra ha circa quattro miliardi e mezzo di anni!
 435	La Terra corre intorno al Sole a circa 30 chilometri al secondo!
-436	La Terra è come un'enorme calamita: per questo la bussola indica sempre il nord!
+436	Vista da molto lontano nello spazio, la Terra sembra un puntino azzurro pallido!
 437	La Terra è il più grande dei quattro pianeti rocciosi.
 438	La Terra è il terzo pianeta a partire dal Sole.
 439	Nel Sole entrerebbero circa un milione di Terre!
@@ -442,21 +442,21 @@
 441	Marte è largo più o meno la metà della Terra.
 442	Un giorno su Marte è un po' più lungo del nostro: circa 24 ore e 40 minuti.
 443	Un anno su Marte dura 687 giorni terrestri, quasi due dei nostri anni!
-444	L'Olympus Mons su Marte è il vulcano più grande del sistema solare!
+444	Marte è il quarto pianeta a partire dal Sole.
 445	Marte ha due lune piccolissime: Phobos e Deimos.
 446	In media Marte è a circa 225 milioni di chilometri dalla Terra.
 447	Un razzo impiega circa sette mesi per andare dalla Terra a Marte.
 448	Su Marte peseresti solo circa un terzo di quanto pesi sulla Terra!
 449	Su Marte fa freddissimo: in media circa 60 gradi sotto zero!
-450	Robot esploratori come Curiosity e Perseverance girano su Marte, proprio come me!
-451	Le tempeste di polvere su Marte possono diventare così grandi da coprire tutto il pianeta.
-452	L'enorme canyon di Marte, la Valles Marineris, è lungo circa 4 mila chilometri!
-453	I tramonti su Marte sono blu!
-454	Marte ha calotte di ghiaccio ai poli nord e sud.
+450	Marte è il secondo pianeta più piccolo; solo Mercurio è più piccolo.
+451	Marte è l’ultimo dei quattro pianeti rocciosi; dopo di lui arrivano i pianeti giganti.
+452	Tra Marte e Giove c’è una fascia piena di rocce chiamate asteroidi.
+453	La luce del Sole impiega circa 13 minuti per arrivare su Marte.
+454	Marte e la Terra si avvicinano di più circa ogni due anni.
 455	Nettuno è il pianeta più lontano dal Sole.
 456	Nettuno è a circa quattro miliardi e mezzo di chilometri dal Sole.
 457	Un anno su Nettuno dura circa 165 anni terrestri!
-458	Su Nettuno soffiano i venti più veloci del sistema solare: oltre 2 mila chilometri all'ora!
+458	Nettuno è il più piccolo dei quattro pianeti giganti.
 459	Nettuno è un gigante di ghiaccio senza un suolo solido su cui stare in piedi!
 460	Nettuno sembra blu per colpa di un gas chiamato metano.
 461	In Nettuno entrerebbero circa 57 Terre!
@@ -555,3 +555,4 @@
 554	volte
 555	PROGRAMMA
 556	completata
+557	Ricomincia
