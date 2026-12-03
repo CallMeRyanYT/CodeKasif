@@ -366,21 +366,6 @@ html[data-scenery-motion=off] .map-traveler img{animation:none}
 
 /* The fact robot on every world map: top left, under the icon strip, where no
    mission sits on any map. Tap: the next fact pops in. */
-.map-fact{position:fixed;z-index:4;left:clamp(10px,1.6vw,24px);top:calc(var(--map-bar,64px) + 12px);display:flex;align-items:flex-start;gap:8px;max-width:min(360px,44vw);padding:0;border:0;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.map-fact-robot{flex:none;width:clamp(70px,8vw,110px);height:auto;filter:drop-shadow(0 6px 10px #0009);animation:map-fact-bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
-.map-fact-bubble{position:relative;display:grid;gap:4px;margin-top:6px;padding:10px 14px 9px;border-radius:16px;background:#061c3ef2;border:2px solid #27dfff;box-shadow:0 8px 22px #0008,inset 0 0 14px #27dfff22;font-size:clamp(13px,1.15vw,16px);line-height:1.3}
-.map-fact-bubble::before{content:"";position:absolute;left:-9px;top:18px;border:8px solid transparent;border-right-color:#27dfff;border-left:0}
-.map-fact-bubble b{color:#ffd23f;font-size:.78em;letter-spacing:.08em;text-transform:uppercase}
-.map-fact-bubble small{color:#9fe9ff;font-size:.74em;opacity:.85}
-.map-fact:hover .map-fact-bubble,.map-fact:focus-visible .map-fact-bubble{border-color:#ffd23f}
-.map-fact:active .map-fact-robot{transform:scale(.94)}
-.map-fact.is-new .map-fact-text{animation:map-fact-new .45s ease-out}
-.map-fact.is-new .map-fact-robot{animation:map-fact-hop .5s ease-out,map-fact-bob 3.2s ease-in-out .5s infinite}
-@keyframes map-fact-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes map-fact-hop{0%{transform:translateY(0)}35%{transform:translateY(-12px) rotate(-6deg)}70%{transform:translateY(0) rotate(3deg)}100%{transform:none}}
-@keyframes map-fact-new{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(orientation:portrait){.map-fact{max-width:min(320px,70vw)}}
-@media(prefers-reduced-motion:reduce){.map-fact-robot,.map-fact.is-new .map-fact-robot,.map-fact.is-new .map-fact-text{animation:none}}
 
 /* Drifting weather on the world maps (adventure.js weather()). Each layer is twice
    the map width with a repeating tile, so sliding it by half loops seamlessly. Only

@@ -29,7 +29,7 @@ let disposeGuide = () => {}, guideDismissed = false;
 let disposeRoad = () => {};
 let reducedRobotMotion = false;
 import { icon } from './icons.js';
-import { adventureMenu, nextMapFact } from './adventure.js';
+import { adventureMenu } from './adventure.js';
 import { WORLDS } from './levels.js';
 import { SoundEffects } from './sounds.js';
 import { mountVictoryCelebration } from './victory-celebration.js';
@@ -191,6 +191,22 @@ function speakMissionOpening() {
   const tip = missionTip(level(), activeChapter, lang);
   entries.push({ text: tip, src: hasVoice(lang) ? tipVoicePath(tip, lang) : null, mood: 'happy' });
   companion.say(entries);
+  scheduleMissionFact();
+}
+// While the child builds, KAŞİF tells a space fact about the planet this world is on
+// (one per mission), then his bubble goes back to the mission tip. He waits until he
+// is quiet, nothing is running and no box is open, so the fact never cuts in.
+const MISSION_FACT_DELAY = 14000;
+let missionFactTimer = 0;
+function scheduleMissionFact() {
+  clearTimeout(missionFactTimer);
+  const chapter = activeChapter, index = levelIndex, id = factId(chapter, level().id);
+  const tryFact = () => {
+    if (view !== 'game' || activeChapter !== chapter || levelIndex !== index || !LINES[id]) return;
+    if (running || companion.busy || document.querySelector('dialog[open]')) { missionFactTimer = setTimeout(tryFact, 3000); return; }
+    companion.say([spoken(id)], { interrupt: false });
+  };
+  missionFactTimer = setTimeout(tryFact, MISSION_FACT_DELAY);
 }
 const level = () => chapterMission(LEVELS[levelIndex], activeChapter);
 const firstMission = () => isFirstMission(activeChapter, level().id);
@@ -565,8 +581,7 @@ async function runProgram(demo = false) {
     if (beat?.startsWith('mission-')) pendingLine = beat; else if (beat) markSeen(beat);
     companion.stop();
     render(); showSuccess(score, previousStars, nudge, before);
-    // Then a space fact about the planet this world is on.
-    popUpCompanion(nudge || cheer, spoken(factId(activeChapter, level().id)));
+    popUpCompanion(nudge || cheer);
   } else if (state.won && demo) {
     feedback = 'demo'; render(); announce(text('Demo complete — now try your own route.', 'Demo tamamlandı — şimdi kendi rotanı dene.'));
   } else {
@@ -724,7 +739,7 @@ if(target.hasAttribute('data-remove') && !running) {
   syncPuzzle(removePuzzleBlock(puzzleWorkspace, key.length === 1 ? CONNECTED_STACK : key[0], Number(key.at(-1))));
   editProgram(); return;
 }
-switch (target.dataset.action) { case 'guide': showFirstMissionGuide(); break; case 'dismiss-guide': guideDismissed = true; render(); break;  case 'robot-motion': reducedRobotMotion = !reducedRobotMotion; render(); break; case 'home': openHome(); break; case 'chapters': cancelRun(); if (target.classList.contains('start-adventure') && askNameFirst(openChapters)) break; openChapters(); break; case 'story': showStory(); break; case 'certificate': showCertificate(Number(target.dataset.chapter ?? selectedChapter)); break; case 'reset-progress': showResetProgress(); break; case 'menu': e.preventDefault(); openMenu(); break; case 'sound': sound = !sound; audio.setEnabled(sound); music.setEnabled(sound); save('kesfet-code-sound', sound); if (!sound) companion.stop(); render(); audio.play('on'); break; case 'run': runProgram(); break; case 'stop': cancelRun(); feedback = 'stopped'; render(); break; case 'reset': resetRobot(); break; case 'clear': if (!running) { resetPuzzle(); repeatCount = 1; assisted = false; editProgram(true); } break; case 'hint': hintOpen = !hintOpen; render(); break; case 'demo': runDemo(); break; case 'menu-demo': activeChapter = 0; openLevel(0, 0); runDemo(); break; case 'map-fact': nextMapFact(target); audio.play('on'); break; case 'lang-menu': toggleLanguageMenu(target); break; } });
+switch (target.dataset.action) { case 'guide': showFirstMissionGuide(); break; case 'dismiss-guide': guideDismissed = true; render(); break;  case 'robot-motion': reducedRobotMotion = !reducedRobotMotion; render(); break; case 'home': openHome(); break; case 'chapters': cancelRun(); if (target.classList.contains('start-adventure') && askNameFirst(openChapters)) break; openChapters(); break; case 'story': showStory(); break; case 'certificate': showCertificate(Number(target.dataset.chapter ?? selectedChapter)); break; case 'reset-progress': showResetProgress(); break; case 'menu': e.preventDefault(); openMenu(); break; case 'sound': sound = !sound; audio.setEnabled(sound); music.setEnabled(sound); save('kesfet-code-sound', sound); if (!sound) companion.stop(); render(); audio.play('on'); break; case 'run': runProgram(); break; case 'stop': cancelRun(); feedback = 'stopped'; render(); break; case 'reset': resetRobot(); break; case 'clear': if (!running) { resetPuzzle(); repeatCount = 1; assisted = false; editProgram(true); } break; case 'hint': hintOpen = !hintOpen; render(); break; case 'demo': runDemo(); break; case 'menu-demo': activeChapter = 0; openLevel(0, 0); runDemo(); break;  case 'lang-menu': toggleLanguageMenu(target); break; } });
 app.addEventListener('keydown', e => { if (view !== 'menu' || !['Enter', ' '].includes(e.key)) return; const chapter = e.target.closest('[data-action="chapter-select"]'); if (!chapter) return; e.preventDefault(); selectedChapter = Number(chapter.dataset.chapter); render(); });
 document.addEventListener('keydown', e => { if (view !== 'game' || running || document.querySelector('dialog[open]') || e.ctrlKey || e.altKey || e.metaKey || e.target.closest('select,input,textarea,button,a')) return; const direction = { ArrowUp: 'up', ArrowRight: 'right', ArrowDown: 'down', ArrowLeft: 'left' }[e.key]; if (direction) { e.preventDefault(); addBlock(direction); } if (e.code === 'Space') { e.preventDefault(); runProgram(); } });
 window.addEventListener('storage', e => { if (e.key === 'kesfet-code-progress-v2') { progress = normalizeProgress(read(e.key, null)); if (view === 'menu') render(); } if (e.key === MARS_PROGRESS_KEY) { marsProgress = normalizeProgress(read(e.key, null)); if (view === 'menu') render(); } if (e.key === ICE_PROGRESS_KEY) { iceProgress = normalizeProgress(read(e.key, null)); if (view === 'menu') render(); } });

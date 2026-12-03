@@ -22,5 +22,5 @@
 .lang-menu-note .lang-mute{width:18px;height:18px;margin-top:1px}
 
 /* Arabic: sentences read right to left; the board, blocks and map keep their layout. */
-html[data-rtl=true] :is(p,h1,h2,h3,li,small,strong,label,.companion-tip,.node-title,.map-fact-text,.lang-menu-note span){unicode-bidi:plaintext}
-html[data-rtl=true] :is(.companion-tip,.map-fact-bubble,.lang-menu-note,dialog p){text-align:start}
+html[data-rtl=true] :is(p,h1,h2,h3,li,small,strong,label,.companion-tip,.node-title,.lang-menu-note span){unicode-bidi:plaintext}
+html[data-rtl=true] :is(.companion-tip,.lang-menu-note,dialog p){text-align:start}

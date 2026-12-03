@@ -1,5 +1,5 @@
 import { localize, localizePair } from './i18n.js';
-// After each mission KAŞİF tells a short space fact about the planet he is on:
+// During each mission KAŞİF tells a short space fact about the planet he is on:
 // world 1 Earth, world 2 Mars, world 3 Neptune. One fact per mission, so every
 // mission has its own. Each fact is one short sentence after "Did you know?", voiced
 // (scripts/voices.mjs makes the audio from these lines, ids fact-<planet>-<n>).

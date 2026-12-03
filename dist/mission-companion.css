@@ -5,11 +5,11 @@
 .play-page .mission-panel{grid-column:3;grid-row:1}
 .play-page .coding-deck{grid-column:2/-1}
 .mission-companion{--guide-width:clamp(350px,30vw,480px);position:fixed;left:clamp(8px,2vw,32px);bottom:calc(var(--guide-width)*-.38);width:var(--guide-width);z-index:20;min-width:0;pointer-events:none}
-.companion-bubble{position:absolute;left:45%;bottom:calc(100% - 10px);width:clamp(240px,22vw,300px);padding:17px 18px 20px;border:2px solid #7acde6;border-radius:26px 26px 26px 8px;background:linear-gradient(145deg,#f4fcff,#ccecff);box-shadow:0 5px 0 #1d638626,0 10px 24px #102e4626;color:#124568}
+.companion-bubble{position:absolute;z-index:2;left:45%;bottom:calc(100% - 10px);width:clamp(240px,22vw,300px);padding:17px 18px 20px;border:2px solid #7acde6;border-radius:26px 26px 26px 8px;background:linear-gradient(145deg,#f4fcff,#ccecff);box-shadow:0 5px 0 #1d638626,0 10px 24px #102e4626;color:#124568}
 .companion-bubble:after{content:'';position:absolute;bottom:-14px;left:22%;width:22px;height:22px;background:#d9f1ff;border-right:2px solid #7acde6;border-bottom:2px solid #7acde6;transform:skewY(-25deg) rotate(30deg);border-radius:0 0 5px 0}
 .companion-name{display:block;font:800 11px 'DM Sans',sans-serif;letter-spacing:1.8px;color:#176582;margin-bottom:7px}
 .companion-tip{position:relative;z-index:1;margin:0;font:700 16px/1.45 'DM Sans',sans-serif;overflow-wrap:break-word}
-.companion-robot{display:block;width:100%;height:auto;aspect-ratio:1142/1377;object-fit:contain;filter:drop-shadow(0 9px 7px #341f1538);user-select:none;pointer-events:none}
+.companion-robot{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:1142/1377;object-fit:contain;filter:drop-shadow(0 9px 7px #341f1538);user-select:none;pointer-events:none}
 html[data-theme=dark] .companion-bubble{background:linear-gradient(145deg,#143f5d,#092b47);border-color:#5baacb;color:#effaff;box-shadow:0 5px 0 #031c3290,0 10px 24px #00152d40}
 html[data-theme=dark] .companion-name{color:#88d9f0}
 html[data-theme=dark] .companion-bubble:after{background:#103650;border-color:#5baacb}

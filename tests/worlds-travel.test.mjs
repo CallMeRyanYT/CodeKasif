@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { TRIP_PLANETS, TRIP_TIMELINE, rocketTripMarkup } from '../dist/rocket-trip.js';
-import { mapFactMarkup } from '../dist/adventure.js';
+import { adventureMenu } from '../dist/adventure.js';
+import { normalizeProgress } from '../dist/engine.js';
 import { PLANET_FACTS } from '../dist/planet-facts.js';
 import { LINES } from '../dist/story-script.js';
 
@@ -44,15 +45,28 @@ test('Every crystal of Earth or Mars offers the flight; Neptune, the last world,
   assert.match(read('dist/index.html'), /rocket-trip\.css/);
 });
 
-test('Every world map has a quiet KAŞİF with a planet fact, and taps show the next one', () => {
-  for (const [chapter, planet] of [[0, 'earth'], [1, 'mars'], [2, 'neptune']]) {
-    const html = mapFactMarkup(chapter, 'en');
-    assert.match(html, /data-action="map-fact"/);
-    assert.ok(PLANET_FACTS[planet].some(([en]) => html.includes(en.replace(/’/g, '’'))), `${planet} fact shown`);
+test('KAŞİF tells the planet fact during the mission, not at the end', () => {
+  const app = read('dist/app.js');
+  const has = snippet => assert.ok(app.includes(snippet), snippet);
+  has('scheduleMissionFact();'); // planned when a mission opens
+  has('companion.say([spoken(id)], { interrupt: false })'); // waits its turn, never cuts in
+  has("if (running || companion.busy || document.querySelector('dialog[open]'))");
+  has('popUpCompanion(nudge || cheer);'); // the success box has only the cheer
+  assert.doesNotMatch(app, /popUpCompanion\([^)]*factId/);
+});
+
+test('The maps have no extra robot standing on them', () => {
+  for (const chapter of [0, 1, 2]) {
+    const html = adventureMenu({ page: 'map', chapter, world: 0, lang: 'en', progress: normalizeProgress(null), sound: true, theme: 'dark', unlockAll: true });
+    assert.doesNotMatch(html, /map-fact/);
   }
-  assert.equal(mapFactMarkup(5, 'en'), '');
-  assert.match(mapFactMarkup(2, 'tr'), /Biliyor muydun\?/);
-  assert.match(read('dist/app.js'), /case 'map-fact': nextMapFact\(target\)/);
+  assert.doesNotMatch(read('dist/adventure.css'), /\.map-fact/);
+});
+
+test('KAŞİF’s speech bubble always draws above him, so his jumps never hide the words', () => {
+  const css = read('dist/mission-companion.css');
+  const z = selector => Number(css.match(new RegExp(`^\\${selector}\\{[^}]*z-index:(\\d+)`, 'm'))?.[1]);
+  assert.ok(z('.companion-bubble') > z('.companion-robot'));
 });
 
 test('Every map drifts gently (fog, dust, clouds) without repainting the picture', () => {
