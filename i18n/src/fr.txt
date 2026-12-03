@@ -1,0 +1,557 @@
+0	Le savais-tu ?
+1	Touche pour une autre info
+2	EXPLORATEUR
+3	INVENTEUR
+4	MAÎTRE DU CODE
+5	Son coupé
+6	Son activé
+7	Petits pas. Grandes découvertes.
+8	Aventure de code CodeKAŞİF
+9	JOUER
+10	RECOMMENCER
+11	Voir l’histoire
+12	Code un monde meilleur pour demain.
+13	Choisis ton niveau
+14	NIVEAU
+15	COMMENCER
+16	« Les petites idées d’aujourd’hui construisent le monde merveilleux de demain. »
+17	{0} étoiles sur {1}, {2} cristaux sur {3}
+18	Ton diplôme
+19	Diplôme
+20	Retour
+21	{0} MISSIONS · {1} MONDES
+22	Ta carte d’aventure
+23	{0} missions
+24	Une grande aventure
+25	Aperçu : ce parcours par âge utilise pour l’instant les missions Explorateur, avec des ordres de virage en plus.
+26	Lire l’histoire
+27	Carte des missions
+28	Mission
+29	Choisis une mission. Construis un itinéraire. Découvre quelque chose de nouveau.
+30	Menu principal
+31	Mise à jour de KAŞİF…
+32	Chargement de nouvelles aventures. Patiente un peu.
+33	Jouer maintenant, mettre à jour plus tard
+34	Fermer
+35	Une nouvelle version de l’appli est prête. Installe-la (demande à ton enseignant).
+36	Télécharger
+37	La mise à jour a échoué : {0}
+38	Appuie sur Départ !
+39	Tourne KAŞİF vers la route : touche Tourner à gauche
+40	La route tourne : touche Tourner à droite
+41	Maintenant, touche Avancer
+42	Encore Avancer
+43	Touche Répéter
+44	Mets Avancer ici dedans
+45	Touche + ({0})
+46	Touche pour voir ta carte !
+47	Touche pour recevoir ton diplôme !
+48	Retour à la carte
+49	Touche pour continuer
+50	Touche JOUER !
+51	Commence ici !
+52	Touche la mission {0}
+53	Navigation principale
+54	Centre des missions
+55	Comment jouer
+56	Essaie. Découvre. Crée.
+57	Puzzle d’aventure en 2D
+58	KAŞİF est un petit robot du KEŞFET LAB, et il rêve de voler jusqu’à Mars ! Mais la fusée n’a pas d’énergie. Sur le chemin, à travers forêts, rivières et grottes de cristal, il y a 15 cristaux d’énergie à trouver : un dans chaque mission. Apprends à coder à KAŞİF, ramasse les 15 cristaux, recharge la fusée et décolle vers Mars !
+59	L’histoire de KAŞİF
+60	Lancer l’histoire
+61	La vidéo de l’histoire arrive bientôt !
+62	NOUVELLE AVENTURE
+63	Comment t’appelles-tu, explorateur ?
+64	KAŞİF écrira ton nom sur ton diplôme.
+65	Ton prénom
+66	C’est parti !
+67	Enregistrer en PDF
+68	Création du PDF…
+69	Diplôme KAŞİF
+70	Installe la dernière appli (v1.0.3) pour enregistrer des PDF
+71	Enregistré ! Regarde dans tes Téléchargements
+72	Enregistré !
+73	Impossible d’enregistrer le PDF
+74	Commencer une nouvelle aventure ?
+75	Cela effacera tes étoiles et tes résultats de mission enregistrés dans ce navigateur. Tu pourras toujours choisir n’importe quel chapitre.
+76	Effacer ma progression
+77	Garder mon aventure
+78	Dépose des blocs ici pour les supprimer
+79	BLOCS
+80	Ajouter
+81	Lâche pour supprimer
+82	Objectif pour 3 étoiles : {0} blocs de code. 1 à 4 blocs en trop : 2 étoiles. 5 ou plus en trop : 1 étoile.
+83	{0} blocs reliés ; objectif {1} pour 3 étoiles.
+84	{0} répétitions
+85	Diminuer le nombre de {0}, bloc {1}
+86	Répétitions
+87	Augmenter le nombre de {0}, bloc {1}
+88	{0} {1} fois
+89	Combien de fois
+90	Moins de fois
+91	Plus de fois
+92	Fin de Répéter
+93	Dépose un bloc ici
+94	Retirer Répéter
+95	Terminé : les nouveaux blocs vont sous Répéter
+96	Retirer le bloc
+97	Quelle rangée de blocs est la bonne ?
+98	Valider
+99	Zone de code. Relie des blocs sous Départ pour qu’ils s’exécutent.
+100	Arrêter le programme
+101	Lancer le programme
+102	Stop
+103	Départ
+104	Programme relié
+105	Blocs détachés, ils ne s’exécuteront pas
+106	Emboîte le bloc ici
+107	Seuls les blocs reliés à Départ s’exécutent.
+108	Prêt, explorateur ? Construis un itinéraire pour KAŞİF.
+109	KAŞİF suit ton algorithme…
+110	En route vers la case suivante…
+111	Bouton appuyé ! KAŞİF fait la fête.
+112	KAŞİF se tourne vers l’itinéraire.
+113	Pause : appuie sur le bloc jaune Départ pour recommencer.
+114	Un obstacle ! KAŞİF bascule en arrière puis se relève. Essaie une autre direction.
+115	Plus d’énergie ! KAŞİF s’endort. Atteins la batterie pour recharger.
+116	Il n’y a pas de cristal ici. Va sur un cristal, puis ramasse-le.
+117	La porte est fermée à clé. Trouve d’abord sa clé.
+118	Cette porte a besoin d’une autre clé ou d’un autre objet.
+119	Respecte l’ordre de la mission.
+120	Cristal ramassé ! KAŞİF rayonne de joie.
+121	Rechargé, continue !
+122	Clé ramassée. Maintenant, la porte qui lui correspond peut s’ouvrir.
+123	Pièce de fusée récupérée !
+124	Morceau du code de lancement ramassé.
+125	Objectif atteint. KAŞİF vérifie les dernières tâches.
+126	KEŞFET-1 est prête. Ajoute DÉCOLLER pour terminer.
+127	Décollage ! KAŞİF lance KEŞFET-1.
+128	Presque ! Suis les objectifs de la mission.
+129	Presque ! Gagne les 3 étoiles pour réussir cette mission.
+130	Mission réussie ! KAŞİF est fier de toi.
+131	Regarde l’exemple, puis essaie ton propre itinéraire.
+132	Ton programme est plein : retire un ordre pour en ajouter un nouveau.
+133	Change cet ordre et réessaie.
+134	Mets au moins un bloc dans chaque Répéter (un Répéter ne peut pas aller dans un autre).
+135	Avance une fois pour atteindre la station de recharge.
+136	Guide KAŞİF jusqu’à la sortie.
+137	Va sur chaque cristal et utilise Ramasser le cristal.
+138	Recharge sur une batterie en chemin.
+139	Ramasse les bonnes clés avant d’ouvrir les portes.
+140	Suis l’ordre cristal, clé, porte, batterie, puis décolle à la fusée.
+141	Ramasse les pièces de fusée et les morceaux de code nécessaires avant d’atteindre la sortie.
+142	Accueil : tableau des missions
+143	Retour au tableau des missions
+144	Départ
+145	Indice
+146	Plateau d’aventure
+147	Fermer l’indice
+148	Un itinéraire à essayer
+149	Montre-moi
+150	Plateau d’aventure 2D
+151	{0}. KAŞİF ligne {1}, colonne {2} ; énergie {3}
+152	Exemple terminé : à toi d’essayer ton itinéraire.
+153	KAŞİF a atteint l’objectif, mais il a laissé des cristaux derrière lui. Ramasse chaque cristal en chemin !
+154	KAŞİF a réussi, mais avec {0} blocs. Un Répéter le fait avec seulement {1}. Trouveras-tu le chemin le plus court ?
+155	KAŞİF a réussi, mais avec {0} blocs. On peut le faire avec seulement {1}. Trouveras-tu le chemin le plus court ?
+156	{0} étoiles sur 3
+157	PRESQUE !
+158	Gagne les 3 étoiles pour réussir cette mission
+159	Réessayer
+160	Envole-toi vers Mars !
+161	Envole-toi vers Neptune !
+162	Tu avais déjà ces étoiles
+163	+{0} nouvelles étoiles !
+164	Retour à la carte des missions
+165	MISSION RÉUSSIE
+166	KEŞFET-1 est prête pour l’espace !
+167	Chapitre réussi, explorateur !
+168	Bravo, explorateur
+169	Reçois ton diplôme !
+170	Mission suivante
+171	À jour
+172	Vérification…
+173	Téléchargement…
+174	Installation…
+175	S’installera à la prochaine ouverture de l’appli
+176	Installe la nouvelle version de l’appli
+177	Pas d’internet
+178	La mise à jour a échoué
+179	Appli et mises à jour
+180	Appli
+181	Jeu
+182	Rechercher des mises à jour
+183	Répéter
+184	Avancer
+185	À droite du robot
+186	Reculer
+187	À gauche du robot
+188	Tourner à droite
+189	Tourner à gauche
+190	Ramasser le cristal
+191	Appuyer sur le bouton
+192	Décoller
+193	Haut
+194	Bas
+195	Gauche
+196	Droite
+197	Entrer
+198	DIPLÔME DE MISSION SUR NEPTUNE
+199	Maître du code
+200	Ce diplôme est fièrement décerné à
+201	pour les {0} missions sur la glaciale Neptune, pour avoir utilisé Répéter comme un vrai maître du code et ouvert la porte de la station Neptune !
+202	Date
+203	Ton ami robot
+204	Écris ton nom
+205	DIPLÔME DE MISSION SUR MARS
+206	Codeur inventeur
+207	pour les {0} missions sur Mars, pour avoir guidé KAŞİF dans chaque virage comme un vrai codeur et trouvé le bon code sur l’aire de lancement !
+208	DIPLÔME DE RÉUSSITE EXCEPTIONNELLE
+209	Codeur explorateur
+210	pour les {0} missions Explorateur, pour avoir ramassé les cristaux d’énergie et lancé la fusée de KAŞİF vers Mars !
+211	K
+212	D
+213	turnRight
+214	Super ! Maintenant, appuie sur le bloc jaune Départ.
+215	Fermer l’indice
+216	Fais glisser {0} sous Départ et laisse-le s’emboîter. Tu peux aussi toucher le bloc.
+217	Répète-le !
+218	Autoroute de Neptune
+219	Coin du glacier
+220	Crête de glace
+221	Lac du demi-tour
+222	Escalier de glace
+223	Mauvais virage ?
+224	Route du serpent
+225	Grandes marches
+226	Au bord du lac gelé
+227	Vagues de givre
+228	Clé dans la glace
+229	Impasses
+230	Spirale de glace
+231	Station Neptune
+232	Une longue route toute droite ! Mets un bloc dans Répéter et touche + jusqu’à ce que ça suffise.
+233	Deux longues lignes droites et un virage. Donne un Répéter à chaque ligne droite !
+234	KAŞİF te regarde de nouveau. Compte les cases et imagine que tu es à sa place au coin.
+235	Sur la crête de glace : trois lignes droites. Combien de Répéter te faut-il ?
+236	Autour du lac : la route tourne deux fois du même côté.
+237	Escalier de glace ! Les mêmes mouvements reviennent encore et encore. Mets tout le motif dans un Répéter.
+238	Attention, certains chemins ne mènent nulle part. Compte bien jusqu’où aller avant de tourner.
+239	La route du serpent est très longue. Chaque longue ligne droite a son propre Répéter.
+240	Grandes marches de glace ! Trouve les mouvements d’une marche et répète la marche entière.
+241	Fais le tour du lac gelé. Chaque côté est pareil, alors un Répéter fait presque tout !
+242	Les vagues de givre montent et descendent sans arrêt. Regarde bien de quel côté va chaque virage !
+243	Une porte fermée ! La clé attend dans une impasse. Prends-la, fais demi-tour et reviens.
+244	Des impasses partout ! Répète exactement le bon nombre de fois, pas une case de trop.
+245	La spirale de glace raccourcit vers l’intérieur. Compte chaque côté avant de construire.
+246	Station Neptune ! Trouve la clé, ouvre la porte et atteins le cristal, avec le moins de blocs possible.
+247	pas de voix, texte seulement
+248	KAŞİF ne parle qu’anglais et turc. Dans les autres langues, ses paroles s’affichent en texte.
+249	Langue
+250	Le robot se réveille
+251	Laboratoire KEŞFET
+252	Le KEŞFET LAB a construit KAŞİF ! « Je peux bouger, mais je ne sais pas où aller. Peux-tu coder mon chemin ? » Deviens le premier professeur de code de KAŞİF.
+253	Génial ! Maintenant je peux bouger. Mais tous les chemins ne sont pas droits !
+254	Apprendre les directions
+255	Zone d’entraînement
+256	Choisis les ordres haut, droite, bas ou gauche pour traverser la zone d’entraînement.
+257	Maintenant je sais trouver mon chemin ! Nous sommes prêts pour une vraie aventure !
+258	Vallée de l’Explorateur
+259	Les portes du labo s’ouvrent sur une vallée pleine de rochers et de cristaux cachés. Prévois un itinéraire sûr, puis améliore-le pour ramasser chaque cristal.
+260	Toute découverte commence par un plan. Faisons le plein d’énergie pour la prochaine tâche !
+261	Centre d’énergie
+262	Chaque mouvement coûte maintenant une énergie. Changer de direction est gratuit. Les batteries rechargent KAŞİF une fois par essai ; les cristaux sont des trésors, pas du carburant.
+263	Les arrêts aux batteries et les itinéraires bien pensés nous font avancer. Prochaine étape : la Base Robot !
+264	Base Robot
+265	Des portes fermées protègent la base. Ramasse chaque bonne clé avant d’entrer par sa porte, et utilise tout ce que tu as appris.
+266	La base est ouverte ! KEŞFET-1 a besoin de son explorateur au Centre de lancement.
+267	La mission KEŞFET-1
+268	Centre de lancement
+269	Récupère les pièces du vaisseau et le code de lancement K–Ş–F. Ton dernier algorithme emmène KAŞİF jusqu’à KEŞFET-1 !
+270	KAŞİF… tu m’entends ? Nous avons besoin de ton aide… Niveau 2 : Inventeur débloqué !
+271	Niveau 1 – EXPLORATEUR
+272	4–7 ans
+273	Directions, séquences, algorithmes
+274	Niveau 2 – INVENTEUR
+275	7–10 ans
+276	Virages, séquences, trouver les erreurs
+277	Parcours des plus grands : blocs avancer et tourner
+278	Niveau 3 – MAÎTRE DU CODE
+279	10–12+ ans
+280	Boucles, répétition, motifs
+281	Réveille-toi, KAŞİF !
+282	Choisis Droite une fois pour atteindre la station de recharge.
+283	Le premier voyage
+284	Mets deux ordres Droite dans le bon ordre.
+285	Le long couloir
+286	Suis une rangée de quatre ordres Droite.
+287	Le cristal d’énergie
+288	Va sur ton premier cristal et utilise Ramasser le cristal avant la sortie.
+289	S’échapper du labo
+290	Ramasse deux cristaux et termine l’entraînement du labo.
+291	Route de droite
+292	Choisis droite puis bas pour suivre la route en forme de L.
+293	Route de gauche
+294	Choisis haut puis droite pour rejoindre le chemin au-dessus de KAŞİF.
+295	Au coin de la rue
+296	Combine les ordres haut, droite, bas et gauche.
+297	Chemin des cristaux
+298	Choisis les directions pour atteindre les deux cristaux et les ramasser.
+299	Parcours d’entraînement
+300	Trouve ton chemin dans le premier labyrinthe d’entraînement.
+301	Il y a un rocher sur le chemin !
+302	Choisis des directions pour contourner le rocher qui bloque le chemin direct.
+303	Deux chemins
+304	Regarde les deux chemins : l’un se termine contre une paroi rocheuse.
+305	N’oublie pas le cristal
+306	La sortie est proche, mais pour une mission parfaite, fais le détour par le cristal.
+307	Labyrinthe de rochers
+308	Prévois chaque coin avant de lancer ton algorithme de labyrinthe.
+309	Les cristaux d’énergie perdus
+310	Trouve trois cristaux et appuie sur la console de route quand tu l’atteins.
+311	Je n’ai bientôt plus d’énergie !
+312	Chaque mouvement coûte une énergie ; changer de direction ne coûte rien.
+313	Station de recharge
+314	Atteins d’abord la batterie : ta charge de départ ne suffit pas pour aller jusqu’au cristal.
+315	Quel chemin est le plus court ?
+316	Choisis le chemin court ; le long demande plus de cinq énergies.
+317	Cristal ou énergie ?
+318	Une sortie directe donne une étoile. Trouve la batterie pour ramasser aussi le cristal.
+319	Prévois des arrêts aux batteries à travers le Centre d’énergie plein de cristaux.
+320	La porte fermée
+321	Ramasse la clé dorée ; sa porte s’ouvre quand tu entres dedans.
+322	Trouve la clé
+323	Prends la clé en dessous de toi avant d’aller à la porte fermée.
+324	Le mauvais chemin
+325	La clé est dans un couloir latéral. Prévois ton retour jusqu’à la porte.
+326	Deux clés
+327	Ramasse la clé dorée et la clé bleue pour ouvrir leurs portes.
+328	S’échapper de la Base Robot
+329	Combine cristaux, une clé, une porte fermée et des arrêts aux batteries.
+330	La pièce de fusée
+331	Prends la pièce du vaisseau et apporte-la à la base.
+332	Pièce de fusée
+333	Module d’énergie
+334	Utilise deux arrêts aux batteries pour récupérer et livrer le module d’énergie.
+335	Module d’énergie
+336	Module de navigation
+337	Explore la grande carte et reviens avec le module de navigation.
+338	Module de navigation
+339	Trouve le code de lancement
+340	Ramasse les trois morceaux du code K–Ş–F pour débloquer le Centre de lancement.
+341	KEŞFET-1 : mission de lancement
+342	Cristal → clé → porte → batterie → KEŞFET-1. Utilise DÉCOLLER à la fusée !
+343	Premiers pas
+344	Descente dans le canyon
+345	Le premier virage
+346	Coin du canyon
+347	À droite du robot
+348	Sur la crête
+349	Demi-tour
+350	Vallée du demi-tour
+351	Escalier du cratère
+352	Crête en zigzag
+353	Base en spirale
+354	Aire de lancement
+355	KAŞİF regarde déjà vers le cristal. Combien de blocs Avancer l’y emmènent ?
+356	Tu vois de quel côté regarde KAŞİF ? Compte les cases jusqu’au cristal, puis avance !
+357	KAŞİF n’avance que dans la direction où il regarde. Tourne-le vers la route, puis avance !
+358	Au canyon, la route tourne. Avance jusqu’au coin, puis tourne pour suivre la route.
+359	Cette fois, KAŞİF te regarde ! Imagine que tu es à sa place avant de le tourner.
+360	Sur la crête ! Cette route tourne d’abord d’un côté, puis de l’autre.
+361	Oh non, KAŞİF regarde du mauvais côté ! Combien de virages lui faut-il pour regarder de l’autre côté ?
+362	Vallée du demi-tour : la route tourne deux fois du même côté.
+363	Attention, certains chemins ne mènent nulle part. Trouve celui qui va vraiment jusqu’au cristal.
+364	Escalier du cratère ! Une case, tourne, une case, tourne… Regarde bien de quel côté va chaque virage.
+365	Cette fois, de grandes marches ! Chaque marche, c’est quelques cases tout droit et un virage.
+366	Des impasses partout ! Tourne exactement là où tourne la route, pas une case trop tard.
+367	La crête en zigzag passe par le sommet et revient. À chaque virage, imagine que tu es KAŞİF.
+368	La base est une spirale. Vers l’intérieur, les côtés raccourcissent, alors compte chaque côté !
+369	Dernière mission ! Lis chaque rangée de blocs et suis-la du doigt. Une seule emmène KAŞİF jusqu’au cristal.
+370	Explorons ensemble ! Regarde le chemin d’herbe et construis un programme qui m’emmène jusqu’à notre objectif.
+371	L’indice de mission de KAŞİF
+372	Prêt pour notre premier voyage ? Ajoute un bloc Avancer, puis appuie sur Départ pour que j’atteigne la station de recharge !
+373	La station de recharge est un peu plus loin ! Ajoute un bloc Avancer et choisis deux pas avec +. Appuie sur Départ pour que je l’atteigne.
+374	Ce couloir est plus long ! Compte les cases d’herbe, puis guide-moi avec des blocs Avancer jusqu’à la station de recharge.
+375	Notre premier cristal d’énergie ! Emmène-moi dessus et utilise Ramasser le cristal. Ensuite, on continue jusqu’à la sortie.
+376	Terminons l’entraînement du labo ! Arrête-toi sur les deux cristaux d’énergie et utilise Ramasser le cristal sur chacun avant de m’emmener à la sortie.
+377	Notre chemin d’entraînement a un coin ! Suis les cases d’herbe dans le virage et aide-moi à atteindre la sortie sans quitter le chemin.
+378	La sortie est sur le chemin au-dessus de moi ! Cherche le coin et prévois un itinéraire qui reste sur les cases d’herbe.
+379	Cette fois, il y a plusieurs coins ! Suis le chemin d’herbe des yeux, puis mets les blocs de direction dans le bon ordre.
+380	Deux cristaux d’énergie attendent sur ce chemin sinueux ! Utilise Ramasser le cristal quand je suis sur chacun, puis emmène-moi à la sortie.
+381	Réussissons le labyrinthe d’entraînement ! Trouve le cristal d’énergie, utilise Ramasser le cristal sur sa case et suis le chemin jusqu’à la sortie.
+382	Un rocher bloque le chemin direct ! Trouve sur le chemin d’herbe un passage sûr pour le contourner et aide-moi à atteindre la sortie.
+383	Quel chemin mène à la sortie ? Regarde d’abord où finit chaque chemin, pour que je ne reste pas coincé contre une paroi rocheuse !
+384	La sortie est proche, mais prenons le cristal d’énergie ! Prends son chemin et utilise Ramasser le cristal avant de finir notre voyage.
+385	Ce labyrinthe de rochers demande un bon plan ! Suis chaque coin du chemin d’herbe et construis un programme qui m’emmène à la sortie.
+386	Trouvons les trois cristaux d’énergie ! Utilise Ramasser le cristal sur chacun et essaie Appuyer sur le bouton quand je suis sur la console de route.
+387	Ma charge est limitée maintenant ! Chaque pas coûte une énergie. Compte le chemin et aide-moi à atteindre la sortie avant que mon énergie soit vide.
+388	Je dois recharger ! Va sur la batterie avant que mon énergie soit vide, utilise Ramasser le cristal au cristal, puis atteins la sortie.
+389	Quel itinéraire économise mon énergie ? Compare les chemins et choisis le plus court pour que ma charge tienne jusqu’à la sortie.
+390	On peut prendre le cristal aussi ? Trouve un arrêt à une batterie, utilise Ramasser le cristal au cristal et garde assez d’énergie pour la sortie.
+391	Le Centre d’énergie a des cristaux et des stations de recharge ! Prévois des passages aux batteries, utilise Ramasser le cristal sur chaque cristal et atteins la sortie.
+392	Une porte fermée garde la sortie ! Va d’abord sur la clé dorée. Ensuite, je pourrai ouvrir sa porte en entrant dedans.
+393	Il nous faut la clé avant cette porte fermée ! Explore le chemin latéral, prends la clé en passant dessus, puis reviens sur la route de la sortie.
+394	La clé se cache dans un couloir latéral ! Prévois l’aller et le retour, puis emmène-moi par sa porte jusqu’à la sortie.
+395	Deux clés, deux portes ! Prends la clé dorée et la clé bleue avant leurs portes et aide-moi à traverser la base.
+396	Échappons-nous de la Base Robot ! Utilise Ramasser le cristal sur les cristaux, trouve la clé avant sa porte et recharge aux batteries en chemin.
+397	KEŞFET-1 a besoin de sa pièce de fusée ! Va sur la pièce pour la prendre et apporte-la à la sortie avant que mon énergie soit vide.
+398	Allons chercher le module d’énergie de KEŞFET-1 ! Va dessus pour le prendre et passe par les batteries pour le livrer en toute sécurité.
+399	Le module de navigation est quelque part sur cette carte ! Trouve-le, recharge aux batteries et apporte le module à la sortie pour que KEŞFET-1 puisse naviguer.
+400	Il nous faut les trois morceaux du code K–Ş–F ! Va sur chaque lettre, recharge si besoin et apporte le code de lancement complet à la sortie.
+401	C’est l’heure du lancement ! Utilise Ramasser le cristal, puis passe par la clé, sa porte et la batterie dans cet ordre. Utilise Décoller à KEŞFET-1 !
+402	Aide-moi à atteindre le cristal brillant ! Regarde où il est, ajoute des blocs sous Départ, puis appuie sur Départ.
+403	Où est le cristal maintenant ? Regarde bien, puis construis un chemin jusqu’à lui.
+404	Le cristal a encore bougé ! Dans quelle direction dois-je aller ?
+405	Un chemin plus long ! Compte les cases d’herbe entre le cristal et moi.
+406	Le chemin tourne au coin ! Suis d’abord l’herbe avec ton doigt.
+407	Encore un coin ! Où l’herbe change-t-elle de direction ?
+408	Le chemin fait des zigzags ! Prévois-le morceau par morceau.
+409	Encore un zigzag ! Regarde bien où l’herbe change de direction.
+410	Quelque chose bloque le chemin court ! Trouveras-tu un moyen de le contourner ?
+411	Un long chemin sinueux ! Compte les cases d’herbe de chaque morceau avant de construire.
+412	Cherche le chemin qui contourne l’obstacle pour atteindre l’objectif.
+413	Encore quelque chose sur le chemin ! Quel côté est libre ?
+414	Ouah, ce chemin est long ! Compte bien : chaque case a besoin d’un bloc.
+415	Compte les cases de chaque morceau du chemin. Attention à la case en plus au coin !
+416	La fusée attend ! Compte les pas de chaque morceau et ne va pas trop loin.
+417	Ton voyage de missions
+418	Mission {0} / {1}
+419	{0} / {1} réussies
+420	réussie, {0} étoiles
+421	pas encore réussie
+422	Mission {0}, {1}, mission en cours
+423	Mission {0}, {1}
+424	Guide KAŞİF sur l’herbe jusqu’à l’objectif : {0}.
+425	La Terre est la seule planète où l’on sait qu’il y a de la vie.
+426	Environ sept dixièmes de la Terre sont couverts d’eau.
+427	La Terre tourne sur elle-même une fois par jour : c’est ce qui fait le jour et la nuit !
+428	La Terre met 365 jours, une année entière, pour faire le tour du Soleil !
+429	La Lune est à environ 384 mille kilomètres de la Terre.
+430	La lumière du Soleil met environ 8 minutes pour arriver sur Terre.
+431	L’Everest est la plus haute montagne de la Terre : presque 9 kilomètres de haut !
+432	L’océan Pacifique est plus grand que toutes les terres émergées réunies !
+433	Seulement un cinquième environ de l’air que nous respirons est de l’oxygène ; la plus grande partie est de l’azote !
+434	La Terre a environ quatre milliards et demi d’années !
+435	La Terre file autour du Soleil à environ 30 kilomètres par seconde !
+436	La Terre est comme un aimant géant, c’est pour ça qu’une boussole indique toujours le nord !
+437	La Terre est la plus grande des quatre planètes rocheuses.
+438	La Terre est la troisième planète à partir du Soleil.
+439	Environ un million de Terres tiendraient dans le Soleil !
+440	Mars paraît rouge parce que sa poussière est pleine de rouille.
+441	Mars est à peu près deux fois moins large que la Terre.
+442	Un jour sur Mars est un peu plus long que le nôtre : environ 24 heures et 40 minutes.
+443	Une année sur Mars dure 687 jours terrestres, presque deux de nos années !
+444	L’Olympus Mons, sur Mars, est le plus grand volcan du système solaire !
+445	Mars a deux toutes petites lunes : Phobos et Deimos.
+446	Mars est en moyenne à environ 225 millions de kilomètres de la Terre.
+447	Une fusée met environ sept mois pour aller de la Terre à Mars.
+448	Sur Mars, tu ne pèserais qu’environ un tiers de ton poids sur Terre !
+449	Il fait très froid sur Mars : environ moins 60 degrés en moyenne !
+450	Des robots explorateurs comme Curiosity et Perseverance roulent sur Mars, comme moi !
+451	Les tempêtes de poussière sur Mars peuvent devenir si grandes qu’elles couvrent toute la planète.
+452	L’immense canyon de Mars, Valles Marineris, mesure environ 4 mille kilomètres de long !
+453	Les couchers de soleil sur Mars sont bleus !
+454	Mars a des calottes de glace à ses pôles Nord et Sud.
+455	Neptune est la planète la plus éloignée du Soleil.
+456	Neptune est à environ quatre milliards et demi de kilomètres du Soleil.
+457	Une année sur Neptune dure environ 165 années terrestres !
+458	Neptune a les vents les plus rapides du système solaire : plus de 2 mille kilomètres à l’heure !
+459	Neptune est une géante de glace sans sol solide où se tenir debout !
+460	Neptune paraît bleue à cause d’un gaz appelé méthane.
+461	Environ 57 Terres tiendraient dans Neptune !
+462	Un jour sur Neptune ne dure qu’environ 16 heures.
+463	Neptune a de fins anneaux sombres.
+464	Triton, la plus grande lune de Neptune, tourne autour d’elle à l’envers !
+465	Triton est l’un des endroits les plus froids que l’on connaisse : environ moins 235 degrés !
+466	Neptune a été trouvée grâce aux mathématiques avant que quiconque la voie dans un télescope !
+467	Un seul vaisseau spatial a visité Neptune : Voyager 2, en 1989.
+468	La lumière du Soleil met environ quatre heures pour atteindre Neptune.
+469	Neptune a plus d’une douzaine de lunes !
+470	Le savais-tu ?
+471	Passer
+472	Décollage !
+473	Terre
+474	Neptune
+475	KAŞİF se réveille
+476	Entraînement terminé
+477	La fusée se réveille
+478	À suivre : Niveau 2 — INVENTEUR
+479	Systèmes du KEŞFET LAB en ligne. Un nouveau professeur de code est arrivé !
+480	Bzzt… bip ! Allô ? Oh ! Bonjour, toi ! Tu es mon nouveau professeur ?
+481	Oui ! Je suis ton professeur.
+482	Bonjour, KAŞİF ! C’est parti !
+483	Youpi ! J’ai le meilleur professeur de tout le labo !
+484	Waouh ! J’adore ton énergie !
+485	Je peux bouger mes chenilles… mais je ne sais pas où aller !
+486	La fusée KEŞFET-1 a besoin de cristaux d’énergie pour décoller. Ils sont éparpillés jusqu’à l’aire de lancement.
+487	Alors apprends-moi à coder pas à pas, et nous les ramènerons à la maison !
+488	J’ai bougé ! Mon tout premier pas. Merci, professeur !
+489	Haut, bas, gauche, droite… J’apprends mes directions !
+490	Un code, c’est une liste d’étapes. Nous écrivons des listes ensemble !
+491	Mes chenilles deviennent plus fortes après chaque mission !
+492	De l’air frais ! Enfin… de l’air frais pour mes capteurs.
+493	Que de panneaux ! Heureusement que tu connais le chemin.
+494	Tu as vu ça ? J’ai pris le virage parfaitement !
+495	Encore des cristaux ! La fusée va les adorer.
+496	Waouh, la vallée est immense ! Regarde tous ces rochers.
+497	Une paroi rocheuse ! Ton code a trouvé un moyen de la contourner.
+498	Plus que quelques cristaux. J’entends déjà la fusée bourdonner !
+499	Encore une mission. L’aire de lancement est juste là-haut !
+500	Encore une mission réussie. Tu es un super professeur !
+501	Pas à pas, nous nous rapprochons de la fusée !
+502	Mes circuits bourdonnent. Continuons !
+503	Entraînement terminé ! KAŞİF sait maintenant suivre un algorithme.
+504	Un al-go-ri-thme… C’était quoi, déjà ?
+505	Des étapes dans le bon ordre !
+506	Un goûter pour robot ?
+507	Exactement ! Des étapes dans le bon ordre. Maintenant je m’en souviens !
+508	Haha ! Les robots ne prennent pas de goûter. Un algorithme, ce sont des étapes dans le bon ordre !
+509	Cinq cristaux ramassés. Prochain arrêt : le terrain d’entraînement !
+510	Allons apprendre de nouvelles directions dehors !
+511	L’énergie des cristaux monte ! La fusée KEŞFET-1 se réveille.
+512	Notre dernier arrêt est la Vallée de l’Explorateur. Des rochers, des arbres et des cristaux cachés !
+513	On peut le faire !
+514	Je suis un peu nerveux.
+515	Oui ! Nous sommes une équipe !
+516	Moi aussi ! Mais on avancera pas à pas, ensemble.
+517	Tous les cristaux d’énergie sont livrés. KEŞFET-1 est prête à décoller !
+518	On a réussi ! Tu m’as appris à coder tout au long du chemin jusqu’ici !
+519	Lance le compte à rebours !
+520	Trois… deux… un…
+521	Décollage ! À la prochaine aventure !
+522	Tous les cristaux sont là ! Prochain arrêt : Mars !
+523	Tous les cristaux sont là ! Prochain arrêt : Neptune !
+524	Regarde toutes ces étoiles ! Mars, nous voilà !
+525	Neptune est très, très loin. Accroche-toi bien !
+526	Atterrissage ! Bonjour, Mars !
+527	Atterrissage ! Bonjour, Neptune glacée !
+528	Nous sommes sur Mars ! Ici, les routes sont bien plus longues, alors j’ai appris un nouveau tour : je peux répéter un mouvement !
+529	Brr, nous sommes sur Neptune ! Ici tout est glacé et bleu, et les routes sont vraiment longues, alors j’ai appris un nouveau tour : je peux répéter des mouvements !
+530	C’est parti !
+531	Cristal ramassé !
+532	Ça brille !
+533	Oups ! Il y a quelque chose sur le chemin.
+534	Aïe ! Essayons un autre chemin.
+535	Hum, je me suis arrêté avant l’objectif.
+536	On a réussi !
+537	Youpi ! Mission réussie !
+538	Trois étoiles ! Tu es un vrai codeur !
+539	Waouh, un code parfait ! Je suis si fier de toi !
+540	Oui ! Encore un cristal pour notre collection !
+541	On aurait pu avoir plus d’étoiles ! C’est vraiment tout ce que tu sais faire ?
+542	Pas mal ! Mais je sais que tu peux faire encore mieux. On réessaie ?
+543	Hum, il manque encore une étoile. Un vrai codeur n’abandonne jamais !
+544	On a réussi ! Mais je parie qu’on peut faire encore mieux. Cherchons ensemble le meilleur chemin !
+545	Trois étoiles brillantes nous attendent ! On réessaie ?
+546	Quitter le plein écran
+547	Plein écran
+548	étoiles
+549	cristaux
+550	Mars
+551	bloc
+552	blocs
+553	fois
+554	fois
+555	PROGRAMME
+556	réussie

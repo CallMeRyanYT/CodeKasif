@@ -189,6 +189,7 @@ const openingTips = {
 import { talkingRobotMarkup } from './talking-robot.js';
 import { marsTip } from './mars-missions.js';
 import { iceTip } from './ice-missions.js';
+import { localize, localizePair } from './i18n.js';
 
 const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 
@@ -198,13 +199,10 @@ export function missionTip(mission, chapterIndex, lang = 'en') {
   if (chapterIndex === 1 && marsTip(mission.id, lang)) return marsTip(mission.id, lang);
   if (chapterIndex === 2 && iceTip(mission.id, lang)) return iceTip(mission.id, lang);
   const pair = (chapterIndex === 0 ? openingTips[mission.id] : null) || tips[mission.id];
-  const languageIndex = lang === 'tr' ? 1 : 0;
-  return pair?.[languageIndex] || mission.objective?.[languageIndex] || (languageIndex === 1
-    ? 'Birlikte keşfedelim! Çim yolunu incele ve beni görevimizin hedefine ulaştıracak bir program hazırla.'
-    : 'Let’s explore together! Look at the grass path and build a program that helps me reach our mission goal.');
+  return localizePair(pair, lang) || localizePair(mission.objective, lang) || localize('Let’s explore together! Look at the grass path and build a program that helps me reach our mission goal.', 'Birlikte keşfedelim! Çim yolunu incele ve beni görevimizin hedefine ulaştıracak bir program hazırla.', lang);
 }
 
 export function missionCompanionMarkup(mission, chapterIndex, lang = 'en') {
-  const guideLabel = lang === 'tr' ? 'KAŞİF’in görev ipucu' : 'KAŞİF’s mission tip';
+  const guideLabel = localize('KAŞİF’s mission tip', 'KAŞİF’in görev ipucu', lang);
   return `<aside class="mission-companion" aria-label="${escapeHTML(guideLabel)}"><div class="companion-bubble"><span class="companion-name">KAŞİF</span><p class="companion-tip">${escapeHTML(missionTip(mission, chapterIndex, lang))}</p></div><span class="companion-robot">${talkingRobotMarkup({ mood: 'happy', id: 'companion' })}</span></aside>`;
 }

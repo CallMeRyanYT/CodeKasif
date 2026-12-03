@@ -1,3 +1,4 @@
+import { localize, localizePair } from './i18n.js';
 // After each mission KAŞİF tells a short space fact about the planet he is on:
 // world 1 Earth, world 2 Mars, world 3 Neptune. One fact per mission, so every
 // mission has its own. Each fact is one short sentence after "Did you know?", voiced
@@ -76,4 +77,11 @@ export function factLines() {
     lines[`fact-${planet}-${index + 1}`] = { who: 'kasif', mood: 'happy', en: INTRO[0] + en, tr: INTRO[1] + tr };
   });
   return lines;
+}
+
+/** A fact line's words in any language: "Did you know?" and the fact, translated apart. */
+export function factText(id, lang = 'en') {
+  const match = /^fact-([a-z]+)-(\d+)$/.exec(id || '');
+  const pair = match && PLANET_FACTS[match[1]]?.[Number(match[2]) - 1];
+  return pair ? localize(INTRO[0], INTRO[1], lang) + localizePair(pair, lang) : '';
 }

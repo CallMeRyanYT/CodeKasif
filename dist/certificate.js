@@ -1,3 +1,4 @@
+import { localize, localeOf } from './i18n.js';
 // The Explorer certificate: won by finishing mission 15, the rocket launch.
 // The child (or teacher) writes a name on it; the name is remembered on the
 // tablet, and the certificate can be opened again from the map.
@@ -20,13 +21,13 @@ export function saveCertificateName(name, storage = globalThis.localStorage) {
 
 /** A date written the way each language writes it, e.g. "23 November 2026" / "23 Kasım 2026". */
 export function certificateDate(date = new Date(), lang = 'en') {
-  try { return new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(date); }
+  try { return new Intl.DateTimeFormat(localeOf(lang), { day: 'numeric', month: 'long', year: 'numeric' }).format(date); }
   catch { return date.toISOString().slice(0, 10); }
 }
 
 /** The certificate's words in one language, shared by the screen and the PDF. */
 export function certificateText({ lang = 'en', missions = 15, world = 0 } = {}) {
-  const t = (en, tr) => lang === 'tr' ? tr : en;
+  const t = (en, tr) => localize(en, tr, lang);
   // World 3 (icy Neptune): the Code Master certificate.
   if (world === 2) return {
     eyebrow: t('NEPTUNE MISSION CERTIFICATE', 'NEPTÜN GÖREVİ SERTİFİKASI'),

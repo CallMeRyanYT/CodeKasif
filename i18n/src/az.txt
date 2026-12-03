@@ -1,0 +1,557 @@
+0	Bilirdinmi?
+1	Başqa məlumat üçün toxun
+2	KƏŞFİYYATÇI
+3	İXTİRAÇI
+4	KOD USTASI
+5	Səs söndürülüb
+6	Səs açıqdır
+7	Kiçik addımlar. Böyük kəşflər.
+8	CodeKAŞİF kodlaşdırma macərası
+9	OYNA
+10	YENİDƏN BAŞLA
+11	Hekayəyə bax
+12	Daha yaxşı sabahı kodla.
+13	Səviyyəni seç
+14	SƏVİYYƏ
+15	BAŞLA
+16	“Bu günün kiçik ideyaları sabahın gözəl dünyasını qurur.”
+17	{1} ulduzdan {0}, {3} kristaldan {2}
+18	Sənin sertifikatın
+19	Sertifikat
+20	Geri
+21	{0} TAPŞIRIQ · {1} DÜNYA
+22	Sənin macəra xəritən
+23	{0} tapşırıq
+24	Bir böyük macəra
+25	Önbaxış: bu yaş yolu hələlik əlavə dönmə əmrləri ilə Kəşfiyyatçı tapşırıqlarından istifadə edir.
+26	Hekayəni oxu
+27	Tapşırıq xəritəsi
+28	Tapşırıq
+29	Tapşırıq seç. Marşrut qur. Yeni bir şey kəşf et.
+30	Əsas menyu
+31	KAŞİF yenilənir…
+32	Yeni macəralar yüklənir. Bir az gözlə.
+33	İndi oyna, sonra yenilə
+34	Bağla
+35	Tətbiqin yeni versiyası hazırdır. Zəhmət olmasa onu quraşdır (müəlliminə soruş).
+36	Yüklə
+37	Yeniləmə alınmadı: {0}
+38	Başla düyməsinə bas!
+39	KAŞİF-i yola çevir: Sola dön-ə toxun
+40	Yol dönür: Sağa dön-ə toxun
+41	İndi İrəli-yə toxun
+42	Yenə İrəli
+43	Təkrarla-ya toxun
+44	İrəli-ni buranın içinə qoy
+45	+ işarəsinə toxun ({0})
+46	Xəritəni görmək üçün toxun!
+47	Sertifikatını almaq üçün toxun!
+48	Xəritəyə qayıt
+49	Davam etmək üçün toxun
+50	OYNA-ya toxun!
+51	Buradan başla!
+52	{0}-cü tapşırığa toxun
+53	Əsas naviqasiya
+54	Tapşırıq mərkəzi
+55	Necə oynanılır
+56	Sına. Kəşf et. Yarat.
+57	2D macəra tapmacası
+58	KAŞİF KEŞFET LAB-ın kiçik robotudur və Marsa uçmağı arzulayır! Amma raketin enerjisi yoxdur. Meşələrdən, çaylardan və kristal mağaralardan keçən yolda tapılmalı 15 enerji kristalı var: hər tapşırıqda bir dənə. KAŞİF-ə kodlaşdırmağı öyrət, 15 kristalın hamısını topla, raketi doldur və Marsa uç!
+59	KAŞİF-in hekayəsi
+60	Hekayəni oynat
+61	Hekayə videosu tezliklə gəlir!
+62	YENİ MACƏRA
+63	Adın nədir, kəşfiyyatçı?
+64	KAŞİF adını sertifikatına yazacaq.
+65	Sənin adın
+66	Gedək!
+67	PDF kimi saxla
+68	PDF hazırlanır…
+69	KAŞİF sertifikatı
+70	PDF saxlamaq üçün ən yeni tətbiqi (v1.0.3) quraşdır
+71	Saxlanıldı! Yükləmələrə bax
+72	Saxlanıldı!
+73	PDF saxlanıla bilmədi
+74	Yeni macəraya başlayaq?
+75	Bu, bu brauzerdə saxlanmış ulduzlarını və tapşırıq nəticələrini siləcək. Yenə də istənilən fəsli seçə bilərsən.
+76	İrəliləyişimi sil
+77	Macəramı saxla
+78	Silmək üçün blokları buraya burax
+79	BLOKLAR
+80	Əlavə et
+81	Silmək üçün burax
+82	3 ulduz üçün hədəf: {0} kod bloku. 1–4 artıq blok: 2 ulduz. 5 və ya daha çox artıq: 1 ulduz.
+83	{0} bağlı blok; 3 ulduz üçün hədəf {1}.
+84	{0} təkrar
+85	{0} sayını azalt, blok {1}
+86	Təkrarlar
+87	{0} sayını artır, blok {1}
+88	{0} {1} dəfə
+89	Neçə dəfə
+90	Daha az dəfə
+91	Daha çox dəfə
+92	Təkrarla-nın sonu
+93	Bloku buraya burax
+94	Təkrarla-nı çıxar
+95	Hazırdır: yeni bloklar Təkrarla-nın altına gedir
+96	Bloku çıxar
+97	Hansı blok sırası düzgündür?
+98	Göndər
+99	Kod sahəsi. Blokların işləməsi üçün onları Başla-nın altına birləşdir.
+100	Proqramı dayandır
+101	Proqramı işə sal
+102	Dayan
+103	Başla
+104	Bağlı proqram
+105	Ayrı bloklar, işləməyəcək
+106	Bloku buraya bərkid
+107	Yalnız Başla-ya bağlı bloklar işləyir.
+108	Hazırsan, kəşfiyyatçı? KAŞİF üçün marşrut qur.
+109	KAŞİF sənin alqoritminə əməl edir…
+110	Növbəti xanaya gedir…
+111	Düymə basıldı! KAŞİF bayram edir.
+112	KAŞİF marşruta tərəf dönür.
+113	Fasilə — yenidən başlamaq üçün sarı Başla blokuna bas.
+114	Maneə! KAŞİF arxaya yıxılır və yenidən qalxır. Başqa istiqamət sına.
+115	Enerji bitdi! KAŞİF yuxuya gedir. Doldurmaq üçün batareyaya çat.
+116	Burada kristal yoxdur. Kristalın üstünə get, sonra onu topla.
+117	Qapı kilidlidir. Əvvəlcə onun açarını tap.
+118	Bu qapıya başqa açar və ya əşya lazımdır.
+119	Tapşırığın ardıcıllığına əməl et.
+120	Kristal toplandı! KAŞİF sevincdən parıldayır.
+121	Dolduruldu — davam et!
+122	Açar toplandı. İndi uyğun qapı açıla bilər.
+123	Raket hissəsi alındı!
+124	Uçuş kodunun bir hissəsi toplandı.
+125	Hədəfə çatıldı. KAŞİF son tapşırıqları yoxlayır.
+126	KEŞFET-1 hazırdır. Bitirmək üçün UÇUŞ əlavə et.
+127	Uçuş! KAŞİF KEŞFET-1-i buraxır.
+128	Az qaldı — tapşırığın məqsədlərinə əməl et.
+129	Az qaldı! Bu tapşırığı keçmək üçün 3 ulduzun hamısını qazan.
+130	Tapşırıq tamamlandı — KAŞİF səninlə fəxr edir!
+131	Nümunəyə bax, sonra öz marşrutunu sına.
+132	Proqramın doludur — yenisini əlavə etmək üçün bir əmri çıxar.
+133	Bu əmri dəyiş və yenə sına.
+134	Hər Təkrarla-nın içinə ən azı bir blok qoy (bir Təkrarla başqasının içinə girə bilməz).
+135	Doldurma stansiyasına çatmaq üçün bir dəfə irəli get.
+136	KAŞİF-i çıxışa apar.
+137	Hər kristalın üstündə dayan və Kristalı topla-dan istifadə et.
+138	Yolda batareyadan doldur.
+139	Qapıları açmazdan əvvəl uyğun açarları topla.
+140	Kristal, açar, qapı, batareya ardıcıllığına əməl et, sonra raketdə uç.
+141	Çıxışa çatmazdan əvvəl lazımi raket hissələrini və kod parçalarını topla.
+142	Ana səhifə: tapşırıq lövhəsi
+143	Tapşırıq lövhəsinə qayıt
+144	Başla
+145	İpucu
+146	Macəra lövhəsi
+147	İpucunu bağla
+148	Sınamaq üçün marşrut
+149	Mənə göstər
+150	2D macəra lövhəsi
+151	{0}. KAŞİF {1}-ci sırada, {2}-ci sütunda; enerji {3}
+152	Nümunə bitdi — indi öz marşrutunu sına.
+153	KAŞİF hədəfə çatdı, amma bəzi kristalları geridə qoydu. Yolda hər kristalı topla!
+154	KAŞİF bacardı, amma {0} blokla. Bir Təkrarla bunu cəmi {1} blokla edir. Daha qısa yolu tapa bilərsənmi?
+155	KAŞİF bacardı, amma {0} blokla. Bunu cəmi {1} blokla etmək olar. Daha qısa yolu tapa bilərsənmi?
+156	3 ulduzdan {0}
+157	AZ QALDI!
+158	Bu tapşırığı keçmək üçün 3 ulduzun hamısını qazan
+159	Yenidən
+160	Marsa uç!
+161	Neptuna uç!
+162	Bu ulduzlar artıq səndə idi
+163	+{0} yeni ulduz!
+164	Tapşırıq xəritəsinə qayıt
+165	TAPŞIRIQ TAMAMLANDI
+166	KEŞFET-1 kosmosa hazırdır!
+167	Fəsil tamamlandı, kəşfiyyatçı!
+168	Əla iş, kəşfiyyatçı
+169	Sertifikatını al!
+170	Növbəti tapşırıq
+171	Yenidir
+172	Yoxlanılır…
+173	Yüklənir…
+174	Quraşdırılır…
+175	Tətbiqi növbəti dəfə açanda quraşdırılacaq
+176	Tətbiqin yeni versiyasını quraşdır
+177	İnternet yoxdur
+178	Yeniləmə alınmadı
+179	Tətbiq və yeniləmələr
+180	Tətbiq
+181	Oyun
+182	Yeniləmələri yoxla
+183	Təkrarla
+184	İrəli
+185	Robotun sağı
+186	Geri
+187	Robotun solu
+188	Sağa dön
+189	Sola dön
+190	Kristalı topla
+191	Düyməni bas
+192	Uçuş
+193	Yuxarı
+194	Aşağı
+195	Sol
+196	Sağ
+197	Daxil ol
+198	NEPTUN TAPŞIRIQ SERTİFİKATI
+199	Kod ustası
+200	Bu sertifikat fəxrlə təqdim olunur:
+201	buzlu Neptundakı {0} tapşırığın hamısını tamamladığı, Təkrarla-dan əsl kod ustası kimi istifadə etdiyi və Neptun Stansiyasının darvazasını açdığı üçün!
+202	Tarix
+203	Robot dostun
+204	Adını yaz
+205	MARS TAPŞIRIQ SERTİFİKATI
+206	İxtiraçı kodlaşdırıcı
+207	{0} Mars tapşırığının hamısını tamamladığı, KAŞİF-i hər döngədən əsl kodlaşdırıcı kimi keçirdiyi və uçuş meydançasında düzgün kodu tapdığı üçün!
+208	XÜSUSİ UĞUR SERTİFİKATI
+209	Kəşfiyyatçı kodlaşdırıcı
+210	{0} Kəşfiyyatçı tapşırığının hamısını tamamladığı, enerji kristallarını topladığı və KAŞİF-in raketini Marsa buraxdığı üçün!
+211	K
+212	D
+213	turnRight
+214	Əla! İndi sarı Başla blokuna bas.
+215	İpucunu bağla
+216	{0} blokunu Başla-nın altına sürüşdür və yerinə oturt. Bloka toxuna da bilərsən.
+217	Təkrarla!
+218	Neptun magistralı
+219	Buzlaq küncü
+220	Buz silsiləsi
+221	Dönmə gölü
+222	Buz pilləkəni
+223	Səhv döngə?
+224	İlan yolu
+225	Böyük pillələr
+226	Buz gölünün yanında
+227	Şaxta dalğaları
+228	Buzdakı açar
+229	Dalan yollar
+230	Buz spiralı
+231	Neptun Stansiyası
+232	Uzun, düz yol! Təkrarla-nın içinə bir blok qoy və çatana qədər + işarəsinə toxun.
+233	İki uzun düz hissə və bir döngə. Hər düz hissə üçün bir Təkrarla işlət!
+234	KAŞİF yenə sənə baxır. Xanaları say və küncdə onun yerində olduğunu təsəvvür et.
+235	Buz silsiləsi boyunca: üç düz hissə — neçə Təkrarla lazımdır?
+236	Gölün ətrafında: yol iki dəfə eyni tərəfə dönür.
+237	Buz pilləkəni! Eyni hərəkətlər təkrar-təkrar gəlir. Bütün naxışı bir Təkrarla-nın içinə qoy.
+238	Diqqət, bəzi yollar heç yerə aparmır. Dönməzdən əvvəl nə qədər getdiyini dəqiq say.
+239	İlan yolu çox uzundur. Hər uzun düz hissənin öz Təkrarla-sı var.
+240	Böyük buz pillələri! Bir pillənin hərəkətlərini tap və bütün pilləni təkrarla.
+241	Buz gölünün ətrafında dolan. Hər tərəf eynidir, ona görə bir Təkrarla demək olar hər şeyi edir!
+242	Şaxta dalğaları dəfələrlə qalxıb enir. Hər dönmənin hara getdiyinə diqqət et!
+243	Kilidli darvaza! Açar dalanda gözləyir. Onu götür, geri dön və qayıt.
+244	Hər yer dalandır! Lazım olduğu qədər təkrarla, bir xana da artıq yox.
+245	Buz spiralı içəriyə doğru qısalır. Qurmazdan əvvəl hər tərəfi say.
+246	Neptun Stansiyası! Açarı tap, darvazanı aç və kristala mümkün qədər az blokla çat.
+247	səs yoxdur, yalnız mətn
+248	KAŞİF yalnız ingilis və türk dillərində danışır. Digər dillərdə onun sözləri mətn kimi görünür.
+249	Dil
+250	Robot oyanır
+251	KEŞFET laboratoriyası
+252	KEŞFET LAB KAŞİF-i düzəltdi! “Hərəkət edə bilirəm, amma hara gedəcəyimi bilmirəm. Yolumu kodlaya bilərsənmi?” KAŞİF-in ilk kodlaşdırma müəllimi ol.
+253	Əla! İndi hərəkət edə bilirəm. Amma hər yol düz deyil!
+254	İstiqamətləri öyrənirik
+255	Məşq sahəsi
+256	Məşq sahəsini keçmək üçün yuxarı, sağ, aşağı və ya sol əmrlərini seç.
+257	İndi yolumu tapa bilirəm! Əsl macəraya hazırıq!
+258	Kəşfiyyatçı vadisi
+259	Laboratoriyanın qapıları qayalar və gizli kristallarla dolu vadiyə açılır. Təhlükəsiz marşrut planla, sonra hər kristalı toplamaq üçün onu yaxşılaşdır.
+260	Hər kəşf plandan başlayır. Növbəti tapşırıq üçün enerji yığaq!
+261	Enerji mərkəzi
+262	İndi hər hərəkət bir enerji aparır. İstiqaməti dəyişmək pulsuzdur. Batareyalar KAŞİF-i hər cəhddə bir dəfə doldurur; kristallar xəzinədir, yanacaq deyil.
+263	Batareya dayanacaqları və yaxşı planlanmış marşrutlar bizi irəli aparır. Növbəti — Robot bazası!
+264	Robot bazası
+265	Kilidli qapılar bazanı qoruyur. Hər uyğun açarı onun qapısına girməzdən əvvəl topla və öyrəndiyin hər şeydən istifadə et.
+266	Baza açıqdır! KEŞFET-1-ə Uçuş mərkəzində öz kəşfiyyatçısı lazımdır.
+267	KEŞFET-1 tapşırığı
+268	Uçuş mərkəzi
+269	Gəmi hissələrini və K–Ş–F uçuş kodunu geri qaytar. Son alqoritmin KAŞİF-i KEŞFET-1-ə aparır!
+270	KAŞİF… məni eşidirsən? Sənin köməyinə ehtiyacımız var… Səviyyə 2: İxtiraçı açıldı!
+271	Səviyyə 1 – KƏŞFİYYATÇI
+272	4–7 yaş
+273	İstiqamətlər, ardıcıllıqlar, alqoritmlər
+274	Səviyyə 2 – İXTİRAÇI
+275	7–10 yaş
+276	Dönmələr, ardıcıllıqlar, səhv tapmaq
+277	Böyüklər üçün yol: irəli və dönmə blokları
+278	Səviyyə 3 – KOD USTASI
+279	10–12+ yaş
+280	Dövrlər, təkrar, naxışlar
+281	Oyan, KAŞİF!
+282	Doldurma stansiyasına çatmaq üçün bir dəfə Sağ seç.
+283	İlk səyahət
+284	İki Sağ əmrini düzgün ardıcıllıqla qoy.
+285	Uzun dəhliz
+286	Dörd Sağ əmrindən ibarət sıraya əməl et.
+287	Enerji kristalı
+288	İlk kristalının üstünə get və çıxışdan əvvəl Kristalı topla-dan istifadə et.
+289	Laboratoriyadan qaçış
+290	İki kristal topla və laboratoriya məşqini bitir.
+291	Sağ marşrut
+292	L formalı marşrutla getmək üçün sağ, sonra aşağı seç.
+293	Sol marşrut
+294	KAŞİF-in yuxarısındakı yola çatmaq üçün yuxarı, sonra sağ seç.
+295	Küncün o tayında
+296	Yuxarı, sağ, aşağı və sol əmrlərini birləşdir.
+297	Kristal yolu
+298	Hər iki kristala çatıb onları toplamaq üçün istiqamətləri seç.
+299	Məşq trası
+300	İlk məşq labirintindən yolunu tap.
+301	Yolda qaya var!
+302	Birbaşa yolu bağlayan qayanın ətrafından keçmək üçün istiqamətləri seç.
+303	İki yol
+304	Hər iki yola bax: biri qaya divarında bitir.
+305	Kristalı unutma
+306	Çıxış yaxındır, amma mükəmməl tapşırıq üçün kristala tərəf dolan.
+307	Qaya labirinti
+308	Labirint alqoritmini işə salmazdan əvvəl hər küncü planla.
+309	İtmiş enerji kristalları
+310	Üç kristal tap və marşrut pultuna çatanda onu bas.
+311	Enerjim bitir!
+312	Hər hərəkət bir enerji aparır; istiqaməti dəyişmək heç nəyə başa gəlmir.
+313	Doldurma stansiyası
+314	Əvvəlcə batareyaya çat: başlanğıc enerjin kristala qədər çatmır.
+315	Hansı yol qısadır?
+316	Qısa yolu seç; uzun yola beşdən çox enerji lazımdır.
+317	Kristal, yoxsa enerji?
+318	Birbaşa çıxış bir ulduz verir. Kristalı da toplamaq üçün batareyanı tap.
+319	Kristallarla dolu Enerji mərkəzində batareya dayanacaqlarını planla.
+320	Kilidli qapı
+321	Qızıl açarı topla; içinə girəndə onun qapısı açılır.
+322	Açarı tap
+323	Kilidli qapıya getməzdən əvvəl altındakı açarı götür.
+324	Səhv yol
+325	Açar yan dəhlizdədir. Qapıya geri dönüş yolunu planla.
+326	İki açar
+327	Uyğun qapılarını açmaq üçün qızıl və mavi açarları topla.
+328	Robot bazasından qaçış
+329	Kristalları, açarı, kilidli qapını və batareya dayanacaqlarını birləşdir.
+330	Raket hissəsi
+331	Gəmi hissəsini götür və bazaya gətir.
+332	Raket hissəsi
+333	Enerji modulu
+334	Enerji modulunu götürüb çatdırmaq üçün iki batareya dayanacağından istifadə et.
+335	Enerji modulu
+336	Naviqasiya modulu
+337	Böyük xəritəni araşdır və naviqasiya modulu ilə qayıt.
+338	Naviqasiya modulu
+339	Uçuş kodunu tap
+340	Uçuş mərkəzini açmaq üçün K–Ş–F kodunun üç hissəsini də topla.
+341	KEŞFET-1: uçuş tapşırığı
+342	Kristal → açar → qapı → batareya → KEŞFET-1. Raketdə UÇUŞ-dan istifadə et!
+343	İlk addımlar
+344	Kanyona eniş
+345	İlk döngə
+346	Kanyon küncü
+347	Robotun sağı
+348	Silsilə boyunca
+349	Geri dönüş
+350	Dönmə vadisi
+351	Krater pilləkəni
+352	Ziqzaq silsiləsi
+353	Spiral baza
+354	Uçuş meydançası
+355	KAŞİF artıq kristala baxır. Onu ora neçə İrəli bloku aparar?
+356	KAŞİF-in hara baxdığını görürsənmi? Kristala qədər xanaları say, sonra irəli get!
+357	KAŞİF yalnız baxdığı tərəfə gedir. Onu yola çevir, sonra irəli get!
+358	Kanyonda yol dönür. Küncə qədər irəli get, sonra yolla getmək üçün dön.
+359	Bu dəfə KAŞİF sənə baxır! Onu çevirməzdən əvvəl onun yerində olduğunu təsəvvür et.
+360	Silsilə boyunca! Bu yol əvvəlcə bir tərəfə, sonra o biri tərəfə dönür.
+361	Ay yox, KAŞİF səhv tərəfə baxır! O biri tərəfə baxmaq üçün neçə dönmə lazımdır?
+362	Dönmə vadisi: yol iki dəfə eyni tərəfə dönür.
+363	Diqqət, bəzi yollar heç yerə aparmır. Həqiqətən kristala çatan yolu tap.
+364	Krater pilləkəni! Bir xana, dön, bir xana, dön… Hər dönmənin hara getdiyinə diqqət et.
+365	Bu dəfə böyük pillələr! Hər pillə bir neçə xana irəli və bir dönmədir.
+366	Hər yer dalandır! Yol harada dönürsə, dəqiq orada dön, bir xana da gec yox.
+367	Ziqzaq silsiləsi zirvədən keçib geri qayıdır. Hər döngədə KAŞİF olduğunu təsəvvür et.
+368	Baza spiraldır. İçəriyə doğru tərəflər qısalır, ona görə hər tərəfi say!
+369	Son tapşırıq! Hər blok sırasını oxu və barmağınla izlə. Yalnız biri KAŞİF-i kristala aparır.
+370	Gəl birlikdə kəşf edək! Ot yoluna bax və məni hədəfimizə aparan proqram qur.
+371	KAŞİF-in tapşırıq ipucu
+372	İlk səyahətimizə hazırsan? Bir İrəli bloku əlavə et, sonra doldurma stansiyasına çatmağım üçün Başla-ya bas!
+373	Doldurma stansiyası bir az uzaqdadır! Bir İrəli bloku əlavə et və + ilə iki addım seç. Ora çatmağım üçün Başla-ya bas.
+374	Bu dəhliz daha uzundur! Ot xanalarını say, sonra məni İrəli blokları ilə doldurma stansiyasına apar.
+375	İlk enerji kristalımız! Məni onun üstünə apar və Kristalı topla-dan istifadə et. Sonra çıxışa qədər davam edirik.
+376	Gəl laboratoriya məşqini bitirək! Hər iki enerji kristalında dayan və məni çıxışa aparmazdan əvvəl hər birində Kristalı topla-dan istifadə et.
+377	Məşq yolumuzun bir küncü var! Döngədə ot xanalarını izlə və yoldan çıxmadan çıxışa çatmağıma kömək et.
+378	Çıxış mənim yuxarımdakı yoldadır! Küncü axtar və ot xanalarında qalan marşrut planla.
+379	Bu dəfə bir neçə künc var! Ot yolunu gözünlə izlə, sonra istiqamət bloklarını düzgün ardıcıllıqla qoy.
+380	Bu əyri yolda iki enerji kristalı gözləyir! Hər birinin üstündə olanda Kristalı topla-dan istifadə et, sonra məni çıxışa apar.
+381	Gəl məşq labirintini keçək! Enerji kristalını tap, onun xanasında Kristalı topla-dan istifadə et və yolla çıxışa get.
+382	Qaya birbaşa yolu bağlayır! Ot yolunda onun ətrafından təhlükəsiz yol tap və çıxışa çatmağıma kömək et.
+383	Hansı yol çıxışa aparır? Əvvəlcə hər yolun harada bitdiyinə bax ki, qaya divarında ilişib qalmayım!
+384	Çıxış yaxındır, amma enerji kristalını da götürək! Onun yoluna dön və səyahətimizi bitirməzdən əvvəl Kristalı topla-dan istifadə et.
+385	Bu qaya labirintinə yaxşı plan lazımdır! Ot yolunun hər küncünü izlə və məni çıxışa aparan proqram qur.
+386	Gəl üç enerji kristalının hamısını tapaq! Hər birində Kristalı topla-dan istifadə et və mən marşrut pultunun üstündə olanda Düyməni bas-ı sına.
+387	İndi enerjim məhduddur! Hər addım bir enerji aparır. Yolu say və enerjim bitməmiş çıxışa çatmağıma kömək et.
+388	Doldurmağa ehtiyacım var! Enerjim bitməmiş batareyanın üstünə get, kristalda Kristalı topla-dan istifadə et, sonra çıxışa çat.
+389	Hansı marşrut enerjimə qənaət edir? Yolları müqayisə et və enerjimin çıxışa qədər çatması üçün qısasını seç.
+390	Kristalı da götürə bilərikmi? Batareya dayanacağı tap, kristalda Kristalı topla-dan istifadə et və çıxış üçün kifayət qədər enerji saxla.
+391	Enerji mərkəzində kristallar və doldurma stansiyaları var! Batareyalara baş çəkməyi planla, hər kristalda Kristalı topla-dan istifadə et və çıxışa çat.
+392	Kilidli qapı çıxışı qoruyur! Əvvəlcə qızıl açarın üstünə get. Sonra onun qapısına girərək onu aça bilərəm.
+393	Bu kilidli qapıdan əvvəl açar lazımdır! Yan yolu araşdır, üstündən keçərək açarı götür, sonra çıxış marşrutuna qayıt.
+394	Açar yan dəhlizdə gizlənir! Gediş-gəlişi planla, sonra məni onun qapısından keçirib çıxışa apar.
+395	İki açar, iki uyğun qapı! Qızıl və mavi açarları onların qapılarından əvvəl götür və bazadan keçməyimə kömək et.
+396	Gəl Robot bazasından qaçaq! Kristallarda Kristalı topla-dan istifadə et, açarı qapısından əvvəl tap və yolda batareyalardan doldur.
+397	KEŞFET-1-ə raket hissəsi lazımdır! Hissəni götürmək üçün onun üstünə get və enerjim bitməmiş onu çıxışa çatdır.
+398	Gəl KEŞFET-1 üçün enerji modulunu götürək! Onu götürmək üçün üstünə get və təhlükəsiz çatdırmaq üçün batareyalara baş çək.
+399	Naviqasiya modulu bu xəritədə haradasa var! Onu tap, batareyalardan doldur və KEŞFET-1 yolunu tapa bilsin deyə modulu çıxışa çatdır.
+400	K–Ş–F kodunun üç hissəsi də lazımdır! Hər hərfin üstünə get, lazım olsa doldur və tam uçuş kodunu çıxışa çatdır.
+401	Uçuş vaxtıdır! Kristalı topla-dan istifadə et, sonra açara, onun qapısına və batareyaya bu ardıcıllıqla baş çək. KEŞFET-1-də Uçuş-dan istifadə et!
+402	Parlaq kristala çatmağıma kömək et! Harada olduğuna bax, Başla-nın altına bloklar əlavə et, sonra Başla-ya bas.
+403	Kristal indi haradadır? Diqqətlə bax, sonra ona yol qur.
+404	Kristal yenə yerini dəyişdi! Hansı tərəfə getməliyəm?
+405	Daha uzun yol! Mənimlə kristal arasındakı ot xanalarını say.
+406	Yol küncdən dönür! Əvvəlcə otu barmağınla izlə.
+407	Daha bir künc! Ot harada istiqamətini dəyişir?
+408	Yol ziqzaqla gedir! Onu hissə-hissə planla.
+409	Daha bir ziqzaq! Otun harada istiqamət dəyişdiyinə diqqət et.
+410	Nəsə qısa yolu bağlayır! Onun ətrafından keçmək üçün yol tapa bilərsənmi?
+411	Uzun, əyri yol! Qurmazdan əvvəl hər hissədəki ot xanalarını say.
+412	Hədəfə çatmaq üçün maneənin ətrafından keçən yolu axtar.
+413	Yenə yolda nəsə var! Hansı tərəf boşdur?
+414	Vay, bu yol uzundur! Diqqətlə say: hər xanaya bir blok lazımdır.
+415	Yolun hər hissəsindəki xanaları say. Küncdəki əlavə xanaya diqqət et!
+416	Raket gözləyir! Hər hissədəki addımları say və çox uzağa getmə.
+417	Sənin tapşırıq səyahətin
+418	Tapşırıq {0} / {1}
+419	{0} / {1} tamamlandı
+420	tamamlandı, {0} ulduz
+421	tamamlanmayıb
+422	Tapşırıq {0}, {1}, cari tapşırıq
+423	Tapşırıq {0}, {1}
+424	KAŞİF-i ot boyunca hədəfə apar: {0}.
+425	Yer həyat olduğunu bildiyimiz yeganə planetdir.
+426	Yerin təxminən onda yeddisi su ilə örtülüdür.
+427	Yer gündə bir dəfə öz oxu ətrafında fırlanır — gecə və gündüz belə yaranır!
+428	Yerin Günəşin ətrafında bir dəfə dolanması üçün 365 gün, tam bir il lazımdır!
+429	Ay Yerdən təxminən 384 min kilometr uzaqdadır.
+430	Günəşin işığı Yerə təxminən 8 dəqiqəyə çatır.
+431	Everest Yerin ən hündür dağıdır: hündürlüyü təxminən 9 kilometrdir!
+432	Sakit okean Yerdəki bütün qurunun birlikdə götürüldüyündən böyükdür!
+433	Nəfəs aldığımız havanın yalnız təxminən beşdə biri oksigendir; çoxu azotdur!
+434	Yerin təxminən dörd yarım milyard yaşı var!
+435	Yer Günəşin ətrafında saniyədə təxminən 30 kilometr sürətlə qaçır!
+436	Yer nəhəng maqnit kimidir, ona görə kompas həmişə şimalı göstərir!
+437	Yer dörd daşlı planetin ən böyüyüdür.
+438	Yer Günəşdən üçüncü planetdir.
+439	Günəşin içinə təxminən bir milyon Yer sığardı!
+440	Mars qırmızı görünür, çünki onun tozu pasla doludur.
+441	Mars təxminən Yerin yarısı enindədir.
+442	Marsda bir gün bizimkindən bir az uzundur: təxminən 24 saat 40 dəqiqə.
+443	Marsda bir il 687 Yer günü çəkir — demək olar bizim iki ilimiz!
+444	Marsdakı Olimp dağı Günəş sisteminin ən böyük vulkanıdır!
+445	Marsın iki balaca peyki var: Fobos və Deymos.
+446	Mars orta hesabla Yerdən təxminən 225 milyon kilometr uzaqdadır.
+447	Raket Yerdən Marsa təxminən yeddi aya uçur.
+448	Marsda Yerdəki çəkinin yalnız təxminən üçdə biri qədər çəkərdin!
+449	Marsda çox soyuqdur: orta hesabla təxminən mənfi 60 dərəcə!
+450	Curiosity və Perseverance kimi robot-roverlər Marsda gəzir — eynilə mənim kimi!
+451	Marsda toz fırtınaları elə böyüyə bilər ki, bütün planeti örtər.
+452	Marsın nəhəng kanyonu Valles Marineris təxminən 4 min kilometr uzunluğundadır!
+453	Marsda gün batımı mavi görünür!
+454	Marsın şimal və cənub qütblərində buz papaqları var.
+455	Neptun Günəşdən ən uzaq planetdir.
+456	Neptun Günəşdən təxminən dörd yarım milyard kilometr uzaqdadır.
+457	Neptunda bir il təxminən 165 Yer ili çəkir!
+458	Neptunda Günəş sisteminin ən sürətli küləkləri əsir: saatda 2 min kilometrdən çox!
+459	Neptun buz nəhəngidir, onda üstündə dayanmaq üçün bərk torpaq yoxdur!
+460	Neptun metan adlı qaza görə mavi görünür.
+461	Neptunun içinə təxminən 57 Yer sığardı!
+462	Neptunda bir gün cəmi təxminən 16 saat çəkir.
+463	Neptunun nazik, tünd halqaları var.
+464	Neptunun ən böyük peyki Triton onun ətrafında tərsinə fırlanır!
+465	Triton bildiyimiz ən soyuq yerlərdən biridir: təxminən mənfi 235 dərəcə!
+466	Neptun hələ heç kim onu teleskopda görməmiş riyaziyyatla tapılıb!
+467	Neptuna yalnız bir kosmik gəmi baş çəkib: 1989-cu ildə Voyager 2.
+468	Günəş işığı Neptuna təxminən dörd saata çatır.
+469	Neptunun ondan çox peyki var!
+470	Bilirdinmi?
+471	Keç
+472	Uçuş!
+473	Yer
+474	Neptun
+475	KAŞİF oyanır
+476	Məşq bitdi
+477	Raket oyanır
+478	Ardı var: Səviyyə 2 — İXTİRAÇI
+479	KEŞFET LAB sistemləri işləyir. Yeni kodlaşdırma müəllimi gəldi!
+480	Bzzt… bip! Alo? Oy! Salam! Sən mənim yeni müəllimimsən?
+481	Bəli! Mən sənin müəlliminəm.
+482	Salam, KAŞİF! Gedək!
+483	Ura! Bütün laboratoriyanın ən yaxşı müəllimi məndədir!
+484	Vay! Enerjini çox sevirəm!
+485	Tırtıllarımı hərəkət etdirə bilirəm… amma hara gedəcəyimi bilmirəm!
+486	KEŞFET-1 raketinə uçmaq üçün enerji kristalları lazımdır. Onlar uçuş meydançasına qədər səpələnib.
+487	Onda mənə addım-addım kodlaşdırmağı öyrət, onları evə gətirək!
+488	Tərpəndim! İlk addımım. Sağ ol, müəllim!
+489	Yuxarı, aşağı, sol, sağ… İstiqamətləri öyrənirəm!
+490	Kod addımlar siyahısıdır. Biz birlikdə siyahılar yazırıq!
+491	Tırtıllarım hər tapşırıqdan sonra güclənir!
+492	Təmiz hava! Yəni… sensorlarım üçün təmiz hava.
+493	Nə qədər nişan var! Yaxşı ki, sən yolu bilirsən.
+494	Gördünmü? Küncdən mükəmməl döndüm!
+495	Daha çox kristal! Raket onları çox sevəcək.
+496	Vay, vadi nəhəngdir! Bütün o qayalara bax.
+497	Qaya divarı! Sənin kodun onun ətrafından yol tapdı.
+498	Cəmi bir neçə kristal qaldı. Raketin vızıltısını artıq eşidirəm!
+499	Daha bir tapşırıq. Uçuş meydançası elə oradadır!
+500	Daha bir tapşırıq tamamlandı. Sən əla müəllimsən!
+501	Addım-addım raketə yaxınlaşırıq!
+502	Sxemlərim vızıldayır. Davam edək!
+503	Məşq bitdi! KAŞİF indi alqoritmə əməl edə bilir.
+504	Al-qo-ritm… O nə idi?
+505	Düzgün ardıcıllıqla addımlar!
+506	Robot qəlyanaltısı?
+507	Düzdür! Düzgün ardıcıllıqla addımlar. İndi yadıma düşdü!
+508	Ha-ha! Robotlar qəlyanaltı yemir. Alqoritm düzgün ardıcıllıqla addımlardır!
+509	Beş kristal toplandı. Növbəti dayanacaq — məşq meydançası!
+510	Gəl çöldə yeni istiqamətlər öyrənək!
+511	Kristal enerjisi artır! KEŞFET-1 raketi oyanır.
+512	Son dayanacağımız Kəşfiyyatçı vadisidir. Qayalar, ağaclar və gizli kristallar!
+513	Biz bacararıq!
+514	Bir az həyəcanlıyam.
+515	Bəli! Biz komandayıq!
+516	Mən də! Amma birlikdə addım-addım gedəcəyik.
+517	Bütün enerji kristalları çatdırıldı. KEŞFET-1 uçuşa hazırdır!
+518	Bacardıq! Bura qədər bütün yol boyu mənə kodlaşdırmağı öyrətdin!
+519	Geri sayımı başlat!
+520	Üç… iki… bir…
+521	Uçuş! Növbəti macərayadək!
+522	Bütün kristallar burada! Növbəti dayanacaq — Mars!
+523	Bütün kristallar burada! Növbəti dayanacaq — Neptun!
+524	Bütün bu ulduzlara bax! Mars, gəlirik!
+525	Neptun çox, çox uzaqdadır. Möhkəm tut!
+526	Endik! Salam, Mars!
+527	Endik! Salam, buzlu Neptun!
+528	Marsdayıq! Burada yollar çox daha uzundur, ona görə yeni fənd öyrəndim: bir hərəkəti təkrarlaya bilirəm!
+529	Brr, Neptundayıq! Burada hər yer buzlu və mavidir, yollar da çox uzundur, ona görə yeni fənd öyrəndim: hərəkətləri təkrarlaya bilirəm!
+530	Gedək!
+531	Kristal toplandı!
+532	Parıldayır!
+533	Ups! Yolda nəsə var.
+534	Ay! Başqa yol sınayaq.
+535	Hmm, hədəfdən əvvəl dayandım.
+536	Bacardıq!
+537	Ura! Tapşırıq tamamlandı!
+538	Üç ulduz! Sən əsl kodlaşdırıcısan!
+539	Vay, mükəmməl kod! Səninlə çox fəxr edirəm!
+540	Bəli! Kolleksiyamıza daha bir kristal!
+541	Daha çox ulduz qazana bilərdik! Doğrudanmı bacardığın bu qədərdir?
+542	Pis deyil! Amma bilirəm ki, daha da yaxşı edə bilərsən. Yenə sınayaq?
+543	Hmm, bir ulduz hələ çatışmır. Əsl kodlaşdırıcı heç vaxt təslim olmur!
+544	Bacardıq! Amma əminəm ki, daha yaxşısını edə bilərik. Gəl ən yaxşı yolu birlikdə tapaq!
+545	Üç parlaq ulduz bizi gözləyir! Daha bir cəhd?
+546	Tam ekrandan çıx
+547	Tam ekran
+548	ulduz
+549	kristal
+550	Mars
+551	blok
+552	blok
+553	dəfə
+554	dəfə
+555	PROQRAM
+556	tamamlandı

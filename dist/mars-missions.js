@@ -1,3 +1,4 @@
+import { localizePair } from './i18n.js';
 // World 2 (MUCİT / Inventor): fifteen Mars missions on the 8×8 board. Like
 // Code.org Course 2's "Maze: Sequence", KAŞİF has a facing direction and the
 // only blocks are Forward, Turn left and Turn right; there is no Repeat (that is
@@ -62,7 +63,7 @@ const TIPS = {
 };
 
 /** KAŞİF's tip for a Mars mission: what to look for, never the answer. */
-export const marsTip = (id, lang = 'en') => TIPS[id]?.[lang === 'tr' ? 1 : 0] || '';
+export const marsTip = (id, lang = 'en') => localizePair(TIPS[id], lang);
 
 /** A complete Mars mission, built on top of the base level's id. */
 export function marsMission(baseLevel) {

@@ -5,6 +5,8 @@ import { hasCertificate } from './certificate.js';
 import { MARS_MAZES } from './mars-missions.js';
 import { ICE_MAZES } from './ice-missions.js';
 import { PLANETS, PLANET_FACTS } from './planet-facts.js';
+import { localize, localizePair } from './i18n.js';
+import { languagePickerMarkup } from './language-picker.js';
 
 // A quiet KAŞİF in the top-left corner of every world map (no mission sits there on
 // any of the three maps) shows a space fact about the world's planet. Each tap shows
@@ -12,12 +14,12 @@ import { PLANETS, PLANET_FACTS } from './planet-facts.js';
 let mapFactTurn = Math.floor(Math.random() * 15);
 const factFor = (chapter, lang, turn) => {
   const list = PLANET_FACTS[PLANETS[chapter]] || [];
-  return list.length ? list[((turn % list.length) + list.length) % list.length][lang === 'tr' ? 1 : 0] : '';
+  return list.length ? localizePair(list[((turn % list.length) + list.length) % list.length], lang) : '';
 };
 export function mapFactMarkup(chapter, lang) {
   if (!PLANETS[chapter]) return '';
-  const label = lang === 'tr' ? 'Biliyor muydun?' : 'Did you know?';
-  const hint = lang === 'tr' ? 'Yeni bilgi için dokun' : 'Tap for another fact';
+  const label = localize('Did you know?', 'Biliyor muydun?', lang);
+  const hint = localize('Tap for another fact', 'Yeni bilgi için dokun', lang);
   return `<button class="map-fact" data-action="map-fact" data-chapter="${chapter}" data-fact-lang="${lang}" aria-live="polite" aria-label="${label} ${escape(factFor(chapter, lang, mapFactTurn))} · ${hint}"><img class="map-fact-robot" src="/assets/level-one-robot.webp" alt="" draggable="false"><span class="map-fact-bubble"><b>${label}</b><span class="map-fact-text">${escape(factFor(chapter, lang, mapFactTurn))}</span><small>${hint} ›</small></span></button>`;
 }
 /** Tap on the map robot: the next fact, in place (no re-render of the map). */
@@ -27,7 +29,7 @@ export function nextMapFact(button) {
   const lang = button.dataset.factLang, fact = factFor(Number(button.dataset.chapter), lang, mapFactTurn);
   const text = button.querySelector('.map-fact-text');
   if (text) text.textContent = fact;
-  button.setAttribute('aria-label', `${lang === 'tr' ? 'Biliyor muydun?' : 'Did you know?'} ${fact}`);
+  button.setAttribute('aria-label', `${localize('Did you know?', 'Biliyor muydun?', lang)} ${fact}`);
   button.classList.remove('is-new'); void button.offsetWidth; button.classList.add('is-new');
 }
 
@@ -86,8 +88,8 @@ function livingScenery(chapter=0, card=false) {
 }
 
 export function adventureMenu({ page, chapter, world, lang, progress, sound, theme, unlockAll, motion = true }) {
-  const t = (en, tr) => lang === 'tr' ? tr : en;
-  const l = pair => escape(pair[lang === 'tr' ? 1 : 0]);
+  const t = (en, tr) => localize(en, tr, lang);
+  const l = pair => escape(localizePair(pair, lang));
   const missionCount = chapterMissionCount(chapter);
   const stars = progress.stars.slice(0, missionCount).reduce((sum, n) => sum + n, 0);
   const maxStars = missionCount * 3;
@@ -95,7 +97,7 @@ export function adventureMenu({ page, chapter, world, lang, progress, sound, the
   const worldCount = Math.ceil(missionCount / 5);
   const names = [t('EXPLORER', 'KAŞİF'), t('INVENTOR', 'MUCİT'), t('CODE MASTER', 'KOD USTASI')];
   const brand = `<div class="adventure-brand">${brandMarkup()}</div>`;
-  const controls = `<div class="adventure-tools"><button data-action="sound" aria-label="${t(sound ? 'Turn sound off' : 'Turn sound on', sound ? 'Sesi kapat' : 'Sesi aç')}" aria-pressed="${sound}"><span class="sound-note ${sound?'':'is-muted'}" aria-hidden="true">♫</span></button><div class="adventure-languages"><button data-lang="en" aria-pressed="${lang === 'en'}">EN</button><button data-lang="tr" aria-pressed="${lang === 'tr'}">TR</button></div></div>`;
+  const controls = `<div class="adventure-tools"><button data-action="sound" aria-label="${t(sound ? 'Turn sound off' : 'Turn sound on', sound ? 'Sesi kapat' : 'Sesi aç')}" aria-pressed="${sound}"><span class="sound-note ${sound?'':'is-muted'}" aria-hidden="true">♫</span></button>${languagePickerMarkup(lang)}</div>`;
   let content, hud = '';
   if (page === 'home') {
     content = `<div class="original-robot-scene" aria-hidden="true"><canvas data-illustration="robot"></canvas></div><section class="home-content">${brand}<p class="adventure-tagline">${t('Small steps. Extraordinary discoveries.', 'Küçük adımlar. Büyük keşifler.')}</p><h1 class="sr-only">${t('CodeKAŞİF coding adventure', 'CodeKAŞİF kodlama macerası')}</h1><button class="space-button start-adventure" data-action="chapters"><span>▶</span>${t('PLAY', 'OYUNA BAŞLA')}</button><button class="space-button blue" data-action="reset-progress">↶ ${t('RESET PROGRESS', 'İLERLEMEYİ SIFIRLA')}</button><button class="story-link" data-action="story">▶ ${t('Watch the story', 'Hikâyeyi izle')}</button><p class="home-quote">${t('Code a better tomorrow.', 'Daha iyi bir gelecek için kodla.')}</p></section>`;

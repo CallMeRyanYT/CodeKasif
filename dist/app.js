@@ -16,7 +16,9 @@ import { certificateMarkup, readCertificateName, saveCertificateName } from './c
 import { LOOP, LOOP_END, LOOP_MIN, LOOP_MAX, loopProgram, flattenLoops, loopCardCount, loopDepthAt, matchingLoopEnd, newLoop, carriedLength } from './loop-blocks.js';
 import { storyScene, pendingBeat, readSeen, markSeen, resetSeen } from './story.js';
 import { REACTIONS, LINES, voicePath } from './story-script.js';
-import { factId } from './planet-facts.js';
+import { factId, factText } from './planet-facts.js';
+import { isLanguage, loadLanguage, localize, localizePair, hasVoice, isRtl, localeOf } from './i18n.js';
+import { languagePickerMarkup, toggleLanguageMenu, mountLanguageMenus } from './language-picker.js';
 import { playRocketTrip, TRIP_PLANETS } from './rocket-trip.js';
 import { CompanionVoice, tipVoicePath } from './companion-voice.js';
 import { startBlinking, talkingRobotMarkup } from './talking-robot.js';
@@ -40,7 +42,9 @@ const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(k
 let storageAvailable = true;
 const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { storageAvailable = false; } };
 let lang = read('kesfet-code-language', null);
-if (!['en', 'tr'].includes(lang)) { try { lang = localStorage.getItem('kesfet-language') === 'tr' ? 'tr' : 'en'; } catch { lang = 'en'; } }
+if (!isLanguage(lang)) { try { lang = localStorage.getItem('kesfet-language') === 'tr' ? 'tr' : 'en'; } catch { lang = 'en'; } }
+// Languages other than English and Turkish come from /lang/<code>.json.
+await loadLanguage(lang);
 // Always dark: the game is played in the dark space theme only.
 let theme = 'dark';
 
@@ -81,8 +85,8 @@ let dialogReturnFocus = null;
 let disposeVictory = () => {};
 function clearVictory() { disposeVictory(); disposeVictory = () => {}; }
 let menuPage = 'home', mapWorld = 0;
-const text = (en, tr) => lang === 'en' ? en : tr;
-const localized = pair => pair?.[lang === 'en' ? 0 : 1] ?? '';
+const text = (en, tr) => localize(en, tr, lang);
+const localized = pair => localizePair(pair, lang);
 // Story: milestone cutscenes wait for the success dialog to close; smaller
 // story beats are spoken by KAŞİF when the next mission opens.
 let pendingLine = null;
@@ -172,7 +176,7 @@ function updateCoach() {
 }
 const completedCount = chapter => progressOf(chapter).stars.slice(0, chapterMissionCount(chapter)).filter(stars => stars > 0).length;
 const pick = list => list[Math.floor(Math.random() * list.length)];
-const spoken = id => { const line = LINES[id]; return line && { text: lang === 'tr' ? line.tr : line.en, src: voicePath(id, lang), mood: line.mood, act: line.act }; };
+const spoken = id => { const line = LINES[id]; return line && { text: id.startsWith('fact-') ? factText(id, lang) : localize(line.en, line.tr, lang), src: hasVoice(lang) ? voicePath(id, lang) : null, mood: line.mood, act: line.act }; };
 const react = kind => { if (view === 'game' && isBoardChapter(activeChapter)) companion.react(spoken(pick(REACTIONS[kind])), { urgent: kind === 'bump' }); };
 function speakMissionOpening() {
   if (view !== 'game' || !isBoardChapter(activeChapter)) return;
@@ -185,7 +189,7 @@ function speakMissionOpening() {
     markSeen(pendingLine); pendingLine = null;
   }
   const tip = missionTip(level(), activeChapter, lang);
-  entries.push({ text: tip, src: tipVoicePath(tip, lang), mood: 'happy' });
+  entries.push({ text: tip, src: hasVoice(lang) ? tipVoicePath(tip, lang) : null, mood: 'happy' });
   companion.say(entries);
 }
 const level = () => chapterMission(LEVELS[levelIndex], activeChapter);
@@ -212,7 +216,7 @@ const announce = message => { const live = document.querySelector('#live-status'
 const esc = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
 function soundIcon() { return `<span class="sound-note ${sound?'':'is-muted'}" aria-hidden="true">♫</span>`; }
-function header() { return `<header class="site-header"><a class="brand" href="#" data-action="menu"><img src="/assets/kesfet-lab.webp" alt="Keşfet Lab"><span><strong>Keşfet <span>Code</span></strong><small>Made by Keşfet Lab</small></span></a><nav aria-label="${text('Main navigation', 'Ana menü')}"><button class="nav-link ${view === 'menu' ? 'active' : ''}" data-action="menu">${icon('grid')}${text('Mission control', 'Görev merkezi')}</button><button class="nav-link" data-action="help">${icon('help')}${text('How to play', 'Nasıl oynanır')}</button></nav><div class="header-tools"><button class="icon-button" data-action="sound" aria-label="${text(sound ? 'Turn sound off' : 'Turn sound on', sound ? 'Sesi kapat' : 'Sesi aç')}" aria-pressed="${sound}">${soundIcon()}</button><div class="language-switch" aria-label="${text('Language', 'Dil')}"><button data-lang="en" class="${lang === 'en' ? 'selected' : ''}" aria-pressed="${lang === 'en'}">EN</button><button data-lang="tr" class="${lang === 'tr' ? 'selected' : ''}" aria-pressed="${lang === 'tr'}">TR</button></div></div></header>`; }
+function header() { return `<header class="site-header"><a class="brand" href="#" data-action="menu"><img src="/assets/kesfet-lab.webp" alt="Keşfet Lab"><span><strong>Keşfet <span>Code</span></strong><small>Made by Keşfet Lab</small></span></a><nav aria-label="${text('Main navigation', 'Ana menü')}"><button class="nav-link ${view === 'menu' ? 'active' : ''}" data-action="menu">${icon('grid')}${text('Mission control', 'Görev merkezi')}</button><button class="nav-link" data-action="help">${icon('help')}${text('How to play', 'Nasıl oynanır')}</button></nav><div class="header-tools"><button class="icon-button" data-action="sound" aria-label="${text(sound ? 'Turn sound off' : 'Turn sound on', sound ? 'Sesi kapat' : 'Sesi aç')}" aria-pressed="${sound}">${soundIcon()}</button>${languagePickerMarkup(lang)}</div></header>`; }
 function footer() { return `<footer><span>${icon('code')} ${text('Experiment. Discover. Create.', 'Dene. Keşfet. Üret.')}</span><span>Made by <b>Keşfet Lab</b></span></footer>`; }
 function sceneHTML() { return `<div class="scene-host game-scene classroom-scene" role="group" aria-label="${text('2D adventure puzzle', '2D macera bulmacası')}"></div>`; }
 
@@ -379,7 +383,7 @@ function missionObjective(mission) {
 
 function renderGame() {
   const mission = level();
-  return `<main class="play-page puzzle-mode play-chapter-${activeChapter} play-world-${mission.world}${twoDimensional() ? ' two-d-mission' : ''}${firstMission() ? ' first-mission' : ''}${openingMission() ? ' opening-mission' : ''}"><header class="play-header"><div class="play-brand">${brandMarkup()}</div>${missionRoadMarkup({ currentMission: mission.id, stars: progressOf(activeChapter).stars, lang, total: chapterMissionCount(activeChapter), chapter: activeChapter })}<div class="play-tools"><button class="level-home" data-action="menu" aria-label="${text('Home: mission board', 'Ana sayfa: görev haritası')}" title="${text('Back to mission board', 'Görev haritasına dön')}">${icon('home')}<span>${text('Home', 'Ana sayfa')}</span></button>${mission.quiz ? '' : `<button data-action="${firstMission() ? 'guide' : 'hint'}" aria-expanded="${firstMission() ? !!currentGuideStep() : hintOpen}">${icon('help')}<span>${text('Hint', 'İpucu')}</span></button>`}<button data-action="sound" aria-label="${text(sound ? 'Turn sound off' : 'Turn sound on', sound ? 'Sesi kapat' : 'Sesi aç')}" aria-pressed="${sound}">${soundIcon()}</button><button data-lang="${lang === 'en' ? 'tr' : 'en'}" aria-label="${text('Switch to Turkish', 'İngilizceye geç')}">${lang === 'en' ? 'TR' : 'EN'}</button></div></header><div class="play-layout">${mission.quiz ? quizPanel() : workspace()}<section class="play-stage" aria-label="${text('Adventure board', 'Macera tahtası')}">${boardHTML()}<p id="robot-feedback" class="mission-feedback puzzle-feedback" role="status" hidden></p></section>${missionCompanionMarkup(mission, activeChapter, lang)}</div>${hintOpen ? `<aside class="puzzle-hint"><button class="puzzle-hint-close" data-action="hint" aria-label="${text('Close hint', 'İpucunu kapat')}">×</button><h2>${text('A route to try', 'Deneyebileceğin bir rota')}</h2><p>${esc(targetRouteLabel())}</p><button class="secondary" data-action="demo" ${disabled()}>${icon('play')}${text('Show me', 'Bana göster')}</button></aside>` : ''}</main>`;
+  return `<main class="play-page puzzle-mode play-chapter-${activeChapter} play-world-${mission.world}${twoDimensional() ? ' two-d-mission' : ''}${firstMission() ? ' first-mission' : ''}${openingMission() ? ' opening-mission' : ''}"><header class="play-header"><div class="play-brand">${brandMarkup()}</div>${missionRoadMarkup({ currentMission: mission.id, stars: progressOf(activeChapter).stars, lang, total: chapterMissionCount(activeChapter), chapter: activeChapter })}<div class="play-tools"><button class="level-home" data-action="menu" aria-label="${text('Home: mission board', 'Ana sayfa: görev haritası')}" title="${text('Back to mission board', 'Görev haritasına dön')}">${icon('home')}<span>${text('Home', 'Ana sayfa')}</span></button>${mission.quiz ? '' : `<button data-action="${firstMission() ? 'guide' : 'hint'}" aria-expanded="${firstMission() ? !!currentGuideStep() : hintOpen}">${icon('help')}<span>${text('Hint', 'İpucu')}</span></button>`}<button data-action="sound" aria-label="${text(sound ? 'Turn sound off' : 'Turn sound on', sound ? 'Sesi kapat' : 'Sesi aç')}" aria-pressed="${sound}">${soundIcon()}</button>${languagePickerMarkup(lang, { compact: true })}</div></header><div class="play-layout">${mission.quiz ? quizPanel() : workspace()}<section class="play-stage" aria-label="${text('Adventure board', 'Macera tahtası')}">${boardHTML()}<p id="robot-feedback" class="mission-feedback puzzle-feedback" role="status" hidden></p></section>${missionCompanionMarkup(mission, activeChapter, lang)}</div>${hintOpen ? `<aside class="puzzle-hint"><button class="puzzle-hint-close" data-action="hint" aria-label="${text('Close hint', 'İpucunu kapat')}">×</button><h2>${text('A route to try', 'Deneyebileceğin bir rota')}</h2><p>${esc(targetRouteLabel())}</p><button class="secondary" data-action="demo" ${disabled()}>${icon('play')}${text('Show me', 'Bana göster')}</button></aside>` : ''}</main>`;
 }
 function render({ preserveCanvas = true } = {}) {
   const oldCanvas = app.querySelector('.puzzle-canvas');
@@ -389,6 +393,8 @@ function render({ preserveCanvas = true } = {}) {
   disposeGuide(); disposeIllustrations(); disposePuzzle(); disposeRoad();
   activeBoard().setReducedMotion(reducedRobotMotion);
   document.documentElement.lang = lang;
+  // Arabic reads right to left; the board and blocks keep their layout.
+  document.documentElement.dataset.rtl = String(isRtl(lang));
   document.documentElement.dataset.theme = theme;
   document.documentElement.dataset.sceneryMotion = reducedRobotMotion ? 'off' : 'on';
   document.documentElement.dataset.view = view;
@@ -600,6 +606,13 @@ function showTryForThree(score, finalState, nudge = null) {
   document.querySelector('dialog[open]')?.classList.add('three-star-dialog');
 }
 /** KAŞİF pops up at the bottom left, over the dimmed screen, and says the line beside the open box. */
+/** A new language: its words load first, then every screen redraws in it. */
+async function changeLanguage(code) {
+  if (!isLanguage(code)) return;
+  await loadLanguage(code);
+  lang = code; save('kesfet-code-language', lang);
+  companion.stop(); render();
+}
 /** Every crystal of Earth or Mars collected: the rocket takes KAŞİF to the next world. */
 function flyToNextWorld() {
   const from = activeChapter, to = from + 1;
@@ -666,7 +679,7 @@ function appendUpdatePanel() {
   if (!updater || !dialog) return;
   const results = { 'up-to-date': text('Up to date', 'Güncel'), checking: text('Checking…', 'Kontrol ediliyor…'), downloading: text('Downloading…', 'İndiriliyor…'), installing: text('Installing…', 'Yükleniyor…'), 'ready-next-start': text('Installs next time the app opens', 'Uygulama bir sonraki açılışta güncellenecek'), 'needs-new-app': text('Install the new app version', 'Yeni uygulama sürümünü yükle'), offline: text('No internet', 'İnternet yok'), error: text('Update failed', 'Güncelleme başarısız') };
   const paint = status => {
-    const when = status.at ? new Date(status.at).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-GB', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }) : '—';
+    const when = status.at ? new Date(status.at).toLocaleString(localeOf(lang), { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }) : '—';
     panel.innerHTML = `<h3>${text('App & updates', 'Uygulama ve güncellemeler')}</h3><p>${text('App', 'Uygulama')} ${esc(updater.native() || '?')} · ${text('Game', 'Oyun')} ${esc(updater.running)}</p><p>${esc(results[status.result] || '—')}${status.error ? ` — ${esc(status.error)}` : ''} <small>(${esc(when)})</small></p><button type="button" class="secondary update-now">${text('Check for updates', 'Güncellemeleri denetle')}</button>`;
     panel.querySelector('.update-now').addEventListener('click', async event => { event.currentTarget.disabled = true; paint({ ...updater.status(), result: 'checking' }); paint(await updater.check()); });
   };
@@ -676,7 +689,7 @@ function appendUpdatePanel() {
   paint(updater.status());
 }
 
-app.addEventListener('click', e => { const chapter = e.target.closest('[data-action="chapter-select"]'); if (chapter && !e.target.closest('button')) { selectedChapter = Number(chapter.dataset.chapter); render(); return; } const target = e.target.closest('button,a'); if (!target || target.disabled) return; if (target.hasAttribute('data-world')) { mapWorld = Number(target.dataset.world); render(); return; } if (target.dataset.action === 'choose-path') { const path = Number(target.dataset.path); openAdventureMap(path, 0); return; } if (target.hasAttribute('data-lang')) { lang = target.dataset.lang; save('kesfet-code-language', lang); companion.stop(); render(); return; } if (target.hasAttribute('data-level')) { e.preventDefault(); openLevel(Number(target.dataset.level)); return; } if (target.dataset.action === 'chapter1') { selectedChapter = 0; activeChapter = 0; openLevel(resumeLevel(), 0); return; } if (target.dataset.action === 'chapter-start') { const chapter = Number(target.dataset.chapter); selectedChapter = chapter; activeChapter = chapter; openLevel(resumeLevel(chapter), chapter); return; } if (target.hasAttribute('data-add')) { addBlock(target.dataset.add); return; } if (target.hasAttribute('data-connect') && !running) { const next = movePuzzleStack(puzzleWorkspace, { kind: 'stack', stackId: target.dataset.connect, index: 0 }, { kind: 'connect', stackId: CONNECTED_STACK, index: program.length }); if (next !== puzzleWorkspace) { syncPuzzle(next); editProgram(); } return; }
+app.addEventListener('click', e => { const chapter = e.target.closest('[data-action="chapter-select"]'); if (chapter && !e.target.closest('button')) { selectedChapter = Number(chapter.dataset.chapter); render(); return; } const target = e.target.closest('button,a'); if (!target || target.disabled) return; if (target.hasAttribute('data-world')) { mapWorld = Number(target.dataset.world); render(); return; } if (target.dataset.action === 'choose-path') { const path = Number(target.dataset.path); openAdventureMap(path, 0); return; } if (target.hasAttribute('data-lang')) { changeLanguage(target.dataset.lang); return; } if (target.hasAttribute('data-level')) { e.preventDefault(); openLevel(Number(target.dataset.level)); return; } if (target.dataset.action === 'chapter1') { selectedChapter = 0; activeChapter = 0; openLevel(resumeLevel(), 0); return; } if (target.dataset.action === 'chapter-start') { const chapter = Number(target.dataset.chapter); selectedChapter = chapter; activeChapter = chapter; openLevel(resumeLevel(chapter), chapter); return; } if (target.hasAttribute('data-add')) { addBlock(target.dataset.add); return; } if (target.hasAttribute('data-connect') && !running) { const next = movePuzzleStack(puzzleWorkspace, { kind: 'stack', stackId: target.dataset.connect, index: 0 }, { kind: 'connect', stackId: CONNECTED_STACK, index: program.length }); if (next !== puzzleWorkspace) { syncPuzzle(next); editProgram(); } return; }
 if(target.hasAttribute('data-direction-count') && !running && directionCountsAvailable(level())) {
   const [key, change] = target.dataset.directionCount.split(':'), delta = Number(change);
   const block = puzzleBlockAtKey(key);
@@ -711,12 +724,13 @@ if(target.hasAttribute('data-remove') && !running) {
   syncPuzzle(removePuzzleBlock(puzzleWorkspace, key.length === 1 ? CONNECTED_STACK : key[0], Number(key.at(-1))));
   editProgram(); return;
 }
-switch (target.dataset.action) { case 'guide': showFirstMissionGuide(); break; case 'dismiss-guide': guideDismissed = true; render(); break;  case 'robot-motion': reducedRobotMotion = !reducedRobotMotion; render(); break; case 'home': openHome(); break; case 'chapters': cancelRun(); if (target.classList.contains('start-adventure') && askNameFirst(openChapters)) break; openChapters(); break; case 'story': showStory(); break; case 'certificate': showCertificate(Number(target.dataset.chapter ?? selectedChapter)); break; case 'reset-progress': showResetProgress(); break; case 'menu': e.preventDefault(); openMenu(); break; case 'sound': sound = !sound; audio.setEnabled(sound); music.setEnabled(sound); save('kesfet-code-sound', sound); if (!sound) companion.stop(); render(); audio.play('on'); break; case 'run': runProgram(); break; case 'stop': cancelRun(); feedback = 'stopped'; render(); break; case 'reset': resetRobot(); break; case 'clear': if (!running) { resetPuzzle(); repeatCount = 1; assisted = false; editProgram(true); } break; case 'hint': hintOpen = !hintOpen; render(); break; case 'demo': runDemo(); break; case 'menu-demo': activeChapter = 0; openLevel(0, 0); runDemo(); break; case 'map-fact': nextMapFact(target); audio.play('on'); break; } });
+switch (target.dataset.action) { case 'guide': showFirstMissionGuide(); break; case 'dismiss-guide': guideDismissed = true; render(); break;  case 'robot-motion': reducedRobotMotion = !reducedRobotMotion; render(); break; case 'home': openHome(); break; case 'chapters': cancelRun(); if (target.classList.contains('start-adventure') && askNameFirst(openChapters)) break; openChapters(); break; case 'story': showStory(); break; case 'certificate': showCertificate(Number(target.dataset.chapter ?? selectedChapter)); break; case 'reset-progress': showResetProgress(); break; case 'menu': e.preventDefault(); openMenu(); break; case 'sound': sound = !sound; audio.setEnabled(sound); music.setEnabled(sound); save('kesfet-code-sound', sound); if (!sound) companion.stop(); render(); audio.play('on'); break; case 'run': runProgram(); break; case 'stop': cancelRun(); feedback = 'stopped'; render(); break; case 'reset': resetRobot(); break; case 'clear': if (!running) { resetPuzzle(); repeatCount = 1; assisted = false; editProgram(true); } break; case 'hint': hintOpen = !hintOpen; render(); break; case 'demo': runDemo(); break; case 'menu-demo': activeChapter = 0; openLevel(0, 0); runDemo(); break; case 'map-fact': nextMapFact(target); audio.play('on'); break; case 'lang-menu': toggleLanguageMenu(target); break; } });
 app.addEventListener('keydown', e => { if (view !== 'menu' || !['Enter', ' '].includes(e.key)) return; const chapter = e.target.closest('[data-action="chapter-select"]'); if (!chapter) return; e.preventDefault(); selectedChapter = Number(chapter.dataset.chapter); render(); });
 document.addEventListener('keydown', e => { if (view !== 'game' || running || document.querySelector('dialog[open]') || e.ctrlKey || e.altKey || e.metaKey || e.target.closest('select,input,textarea,button,a')) return; const direction = { ArrowUp: 'up', ArrowRight: 'right', ArrowDown: 'down', ArrowLeft: 'left' }[e.key]; if (direction) { e.preventDefault(); addBlock(direction); } if (e.code === 'Space') { e.preventDefault(); runProgram(); } });
 window.addEventListener('storage', e => { if (e.key === 'kesfet-code-progress-v2') { progress = normalizeProgress(read(e.key, null)); if (view === 'menu') render(); } if (e.key === MARS_PROGRESS_KEY) { marsProgress = normalizeProgress(read(e.key, null)); if (view === 'menu') render(); } if (e.key === ICE_PROGRESS_KEY) { iceProgress = normalizeProgress(read(e.key, null)); if (view === 'menu') render(); } });
 render();
-mountTabletSupport({ lang: () => document.documentElement.lang === 'tr' ? 'tr' : 'en' });
+mountTabletSupport({ lang: () => lang });
+mountLanguageMenus();
 startBlinking();
 // Never reload over a child's running program; menus are safe to refresh.
 startAppUpdates({ lang: () => lang, canInterrupt: () => view === 'menu' && !running });

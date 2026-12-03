@@ -1,3 +1,4 @@
+import { localize, localizePair } from './i18n.js';
 // The rocket trip between worlds. When every crystal of a world is collected,
 // KAŞİF walks into the KEŞFET-1 rocket on the map, it counts down and lifts off,
 // flies through space past the old planet towards the new one, and lands on the
@@ -25,12 +26,12 @@ const ROCKET = `<svg class="trip-rocket-art" viewBox="0 0 100 200" aria-hidden="
 <rect x="31" y="160" width="38" height="12" rx="3" fill="#56627d" stroke="#2b3654" stroke-width="3"/>
 </svg>`;
 
-const label = (lang, en, tr) => lang === 'tr' ? tr : en;
+const label = (lang, en, tr) => localize(en, tr, lang);
 
 /** The overlay's markup, for a trip from one world to the next. */
 export function rocketTripMarkup({ from, to, lang }) {
-  const name = ['Earth', 'Mars', 'Neptune'], ad = ['Dünya', 'Mars', 'Neptün'];
-  return `<div class="rocket-trip trip-from-${TRIP_PLANETS[from]} trip-to-${TRIP_PLANETS[to]}" data-phase="board" role="dialog" aria-modal="true" aria-label="${label(lang, `Flying from ${name[from]} to ${name[to]}`, `${ad[from]}’dan ${ad[to]}’a uçuş`)}">
+  const name = [['Earth', 'Dünya'], ['Mars', 'Mars'], ['Neptune', 'Neptün']].map(pair => localizePair(pair, lang));
+  return `<div class="rocket-trip trip-from-${TRIP_PLANETS[from]} trip-to-${TRIP_PLANETS[to]}" data-phase="board" role="dialog" aria-modal="true" aria-label="${name[from]} → ${name[to]}">
 <div class="trip-scene trip-ground trip-ground-from" style="background-image:url('${MAPS[from]}')"></div>
 <div class="trip-scene trip-space"><i class="trip-stars trip-stars-a"></i><i class="trip-stars trip-stars-b"></i><span class="trip-planet trip-planet-from planet-${TRIP_PLANETS[from]}"></span><span class="trip-planet trip-planet-to planet-${TRIP_PLANETS[to]}"></span></div>
 <div class="trip-scene trip-ground trip-ground-to" style="background-image:url('${MAPS[to]}')"></div>

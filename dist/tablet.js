@@ -1,3 +1,4 @@
+import { localize } from './i18n.js';
 // Tablet support: fullscreen on the first touch, plus an always-visible
 // fullscreen button. Browsers only allow fullscreen from a user gesture, so the
 // game enters it on the first tap rather than at page load.
@@ -59,11 +60,10 @@ export function mountTabletSupport({ lang = () => 'en' } = {}) {
 
   const paint = () => {
     const on = Boolean(fullscreenElement(doc));
-    const tr = lang() === 'tr';
     html.dataset.fullscreen = on ? 'on' : 'off';
     button.classList.toggle('is-on', on);
     button.setAttribute('aria-pressed', String(on));
-    const label = on ? (tr ? 'Tam ekrandan çık' : 'Exit full screen') : (tr ? 'Tam ekran' : 'Full screen');
+    const label = on ? localize('Exit full screen', 'Tam ekrandan çık', lang()) : localize('Full screen', 'Tam ekran', lang());
     button.setAttribute('aria-label', label);
     button.innerHTML = `${on ? EXIT_ICON : ENTER_ICON}<span>${label}</span>`;
   };

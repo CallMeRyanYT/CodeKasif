@@ -1,0 +1,557 @@
+0	Lo sapevi?
+1	Tocca per un'altra curiosità
+2	ESPLORATORE
+3	INVENTORE
+4	MAESTRO DEL CODICE
+5	Audio disattivato
+6	Audio attivato
+7	Piccoli passi. Grandi scoperte.
+8	Avventura di programmazione CodeKAŞİF
+9	GIOCA
+10	RICOMINCIA
+11	Guarda la storia
+12	Programma un domani migliore.
+13	Scegli il tuo livello
+14	LIVELLO
+15	INIZIA
+16	«Le piccole idee di oggi costruiscono il meraviglioso mondo di domani.»
+17	{0} stelle su {1}, {2} cristalli su {3}
+18	Il tuo attestato
+19	Attestato
+20	Indietro
+21	{0} MISSIONI · {1} MONDI
+22	La tua mappa dell'avventura
+23	{0} missioni
+24	Una grande avventura
+25	Anteprima: per ora questo percorso per età usa le missioni Esploratore, con comandi di svolta in più.
+26	Leggi la storia
+27	Mappa delle missioni
+28	Missione
+29	Scegli una missione. Costruisci un percorso. Scopri qualcosa di nuovo.
+30	Menu principale
+31	Aggiornamento di KAŞİF…
+32	Caricamento di nuove avventure. Aspetta un momento.
+33	Gioca ora, aggiorna dopo
+34	Chiudi
+35	È pronta una nuova versione dell'app. Installala (chiedi all'insegnante).
+36	Scarica
+37	Aggiornamento non riuscito: {0}
+38	Premi Via!
+39	Gira KAŞİF verso la strada: tocca Gira a sinistra
+40	La strada gira: tocca Gira a destra
+41	Ora tocca Avanti
+42	Ancora Avanti
+43	Tocca Ripeti
+44	Metti Avanti qui dentro
+45	Tocca + ({0})
+46	Tocca per vedere la tua mappa!
+47	Tocca per avere il tuo attestato!
+48	Torna alla mappa
+49	Tocca per continuare
+50	Tocca GIOCA!
+51	Inizia da qui!
+52	Tocca la missione {0}
+53	Navigazione principale
+54	Centro missioni
+55	Come si gioca
+56	Prova. Scopri. Crea.
+57	Puzzle d'avventura 2D
+58	KAŞİF è un piccolo robot del KEŞFET LAB e sogna di volare fino a Marte! Ma il razzo non ha energia. Lungo la strada, tra foreste, fiumi e grotte di cristallo, ci sono 15 cristalli di energia da trovare: uno in ogni missione. Insegna a KAŞİF a programmare, raccogli tutti i 15 cristalli, carica il razzo e parti verso Marte!
+59	La storia di KAŞİF
+60	Avvia la storia
+61	Il video della storia arriva presto!
+62	NUOVA AVVENTURA
+63	Come ti chiami, esploratore?
+64	KAŞİF scriverà il tuo nome sul tuo attestato.
+65	Il tuo nome
+66	Andiamo!
+67	Salva come PDF
+68	Creazione del PDF…
+69	Attestato di KAŞİF
+70	Installa l'app più recente (v1.0.3) per salvare i PDF
+71	Salvato! Guarda nei Download
+72	Salvato!
+73	Impossibile salvare il PDF
+74	Iniziare una nuova avventura?
+75	Così cancelli le stelle e i risultati delle missioni salvati in questo browser. Potrai comunque scegliere qualsiasi capitolo.
+76	Cancella i miei progressi
+77	Tieni la mia avventura
+78	Trascina qui i blocchi per eliminarli
+79	BLOCCHI
+80	Aggiungi
+81	Rilascia per eliminare
+82	Obiettivo per 3 stelle: {0} blocchi di codice. 1–4 blocchi in più: 2 stelle. 5 o più in più: 1 stella.
+83	{0} blocchi collegati; obiettivo {1} per 3 stelle.
+84	{0} ripetizioni
+85	Diminuisci il numero di {0}, blocco {1}
+86	Ripetizioni
+87	Aumenta il numero di {0}, blocco {1}
+88	{0} {1} volte
+89	Quante volte
+90	Meno volte
+91	Più volte
+92	Fine di Ripeti
+93	Rilascia qui un blocco
+94	Togli Ripeti
+95	Fatto: i nuovi blocchi vanno sotto Ripeti
+96	Togli il blocco
+97	Quale fila di blocchi è quella giusta?
+98	Invia
+99	Area di programmazione. Collega i blocchi sotto Via perché vengano eseguiti.
+100	Ferma il programma
+101	Avvia il programma
+102	Stop
+103	Via
+104	Programma collegato
+105	Blocchi staccati, non verranno eseguiti
+106	Aggancia qui il blocco
+107	Vengono eseguiti solo i blocchi collegati a Via.
+108	Pronto, esploratore? Costruisci un percorso per KAŞİF.
+109	KAŞİF segue il tuo algoritmo…
+110	Si va alla casella successiva…
+111	Pulsante premuto! KAŞİF festeggia.
+112	KAŞİF si gira verso il percorso.
+113	Pausa: premi il blocco giallo Via per ricominciare.
+114	Un ostacolo! KAŞİF cade all'indietro e si rialza. Prova un'altra direzione.
+115	Energia finita! KAŞİF si addormenta. Raggiungi la batteria per ricaricare.
+116	Qui non c'è nessun cristallo. Vai su un cristallo e poi raccoglilo.
+117	La porta è chiusa a chiave. Prima trova la sua chiave.
+118	Questa porta ha bisogno di un'altra chiave o di un altro oggetto.
+119	Segui l'ordine della missione.
+120	Cristallo raccolto! KAŞİF brilla di gioia.
+121	Ricaricato, avanti così!
+122	Chiave raccolta. Ora la porta giusta si può aprire.
+123	Pezzo del razzo recuperato!
+124	Parte del codice di lancio raccolta.
+125	Traguardo raggiunto. KAŞİF controlla gli ultimi compiti.
+126	KEŞFET-1 è pronto. Aggiungi DECOLLA per finire.
+127	Decollo! KAŞİF lancia KEŞFET-1.
+128	Quasi! Segui gli obiettivi della missione.
+129	Quasi! Prendi tutte e 3 le stelle per superare questa missione.
+130	Missione compiuta! KAŞİF è fiero di te.
+131	Guarda l'esempio, poi prova il tuo percorso.
+132	Il tuo programma è pieno: togli un comando per aggiungerne uno nuovo.
+133	Cambia questo comando e riprova.
+134	Metti almeno un blocco dentro ogni Ripeti (un Ripeti non può stare dentro un altro).
+135	Vai avanti una volta per raggiungere la stazione di ricarica.
+136	Guida KAŞİF fino all'uscita.
+137	Fermati su ogni cristallo e usa Raccogli cristallo.
+138	Ricarica a una batteria lungo la strada.
+139	Raccogli le chiavi giuste prima di aprire le porte.
+140	Segui l'ordine cristallo, chiave, porta, batteria, poi decolla al razzo.
+141	Raccogli i pezzi del razzo e le parti di codice necessarie prima di raggiungere l'uscita.
+142	Home: bacheca delle missioni
+143	Torna alla bacheca delle missioni
+144	Via
+145	Suggerimento
+146	Tabellone dell'avventura
+147	Chiudi il suggerimento
+148	Un percorso da provare
+149	Fammi vedere
+150	Tabellone dell'avventura 2D
+151	{0}. KAŞİF alla riga {1}, colonna {2}; energia {3}
+152	Esempio finito: ora prova il tuo percorso.
+153	KAŞİF ha raggiunto il traguardo, ma ha lasciato indietro qualche cristallo. Raccogli ogni cristallo lungo la strada!
+154	KAŞİF ce l'ha fatta, ma con {0} blocchi. Un Ripeti lo fa con solo {1}. Trovi la strada più corta?
+155	KAŞİF ce l'ha fatta, ma con {0} blocchi. Si può fare con solo {1}. Trovi la strada più corta?
+156	{0} stelle su 3
+157	QUASI!
+158	Prendi tutte e 3 le stelle per superare questa missione
+159	Riprova
+160	Vola su Marte!
+161	Vola su Nettuno!
+162	Queste stelle le avevi già
+163	+{0} stelle nuove!
+164	Torna alla mappa delle missioni
+165	MISSIONE COMPIUTA
+166	KEŞFET-1 è pronto per lo spazio!
+167	Capitolo superato, esploratore!
+168	Bravissimo, esploratore
+169	Prendi il tuo attestato!
+170	Missione successiva
+171	Aggiornato
+172	Controllo in corso…
+173	Download in corso…
+174	Installazione in corso…
+175	Verrà installato alla prossima apertura dell'app
+176	Installa la nuova versione dell'app
+177	Niente internet
+178	Aggiornamento non riuscito
+179	App e aggiornamenti
+180	App
+181	Gioco
+182	Cerca aggiornamenti
+183	Ripeti
+184	Avanti
+185	A destra del robot
+186	Indietro
+187	A sinistra del robot
+188	Gira a destra
+189	Gira a sinistra
+190	Raccogli cristallo
+191	Premi il pulsante
+192	Decolla
+193	Su
+194	Giù
+195	Sinistra
+196	Destra
+197	Entra
+198	ATTESTATO DI MISSIONE SU NETTUNO
+199	Maestro del codice
+200	Questo attestato è assegnato con orgoglio a
+201	per tutte le {0} missioni sul gelido Nettuno, per aver usato Ripeti come un vero maestro del codice e aver aperto la porta della Stazione Nettuno!
+202	Data
+203	Il tuo amico robot
+204	Scrivi il tuo nome
+205	ATTESTATO DI MISSIONE SU MARTE
+206	Programmatore inventore
+207	per tutte le {0} missioni su Marte, per aver guidato KAŞİF in ogni curva come un vero programmatore e per il codice giusto sulla rampa di lancio!
+208	ATTESTATO DI MERITO SPECIALE
+209	Programmatore esploratore
+210	per tutte le {0} missioni Esploratore, per aver raccolto i cristalli di energia e lanciato il razzo di KAŞİF verso Marte!
+211	K
+212	D
+213	turnRight
+214	Ottimo! Ora premi il blocco giallo Via.
+215	Chiudi il suggerimento
+216	Trascina {0} sotto Via e lascialo agganciare. Puoi anche toccare il blocco.
+217	Ripetilo!
+218	Autostrada di Nettuno
+219	Angolo del ghiacciaio
+220	Cresta di ghiaccio
+221	Lago dell'inversione
+222	Scala di ghiaccio
+223	Svolta sbagliata?
+224	Strada del serpente
+225	Grandi gradini
+226	In riva al lago ghiacciato
+227	Onde di brina
+228	Chiave nel ghiaccio
+229	Vicoli ciechi
+230	Spirale di ghiaccio
+231	Stazione Nettuno
+232	Una strada lunga e dritta! Metti un blocco dentro Ripeti e tocca + finché basta.
+233	Due lunghi rettilinei e una curva. Fai lavorare un Ripeti per ogni rettilineo!
+234	KAŞİF ti guarda di nuovo. Conta le caselle e immagina di essere all'angolo al suo posto.
+235	Sulla cresta di ghiaccio: tre rettilinei. Quanti Ripeti ti servono?
+236	Intorno al lago: la strada gira due volte dalla stessa parte.
+237	Scala di ghiaccio! Gli stessi movimenti tornano più e più volte. Metti tutto lo schema dentro un Ripeti.
+238	Attenzione, alcune strade non portano da nessuna parte. Conta bene fin dove andare prima di girare.
+239	La strada del serpente è lunghissima. Ogni lungo rettilineo ha il suo Ripeti.
+240	Grandi gradini di ghiaccio! Trova i movimenti di un gradino e ripeti il gradino intero.
+241	Fai il giro del lago ghiacciato. Ogni lato è uguale, quindi un Ripeti fa quasi tutto!
+242	Le onde di brina salgono e scendono continuamente. Guarda bene da che parte va ogni svolta!
+243	Una porta chiusa! La chiave aspetta in un vicolo cieco. Prendila, girati e torna indietro.
+244	Vicoli ciechi ovunque! Ripeti esattamente le volte che servono, nemmeno una casella in più.
+245	La spirale di ghiaccio si accorcia verso l'interno. Conta ogni lato prima di costruire.
+246	Stazione Nettuno! Trova la chiave, apri la porta e raggiungi il cristallo, con meno blocchi possibile.
+247	niente voce, solo testo
+248	KAŞİF parla solo inglese e turco. Nelle altre lingue le sue parole appaiono come testo.
+249	Lingua
+250	Il robot si sveglia
+251	Laboratorio KEŞFET
+252	Il KEŞFET LAB ha costruito KAŞİF! «Posso muovermi, ma non so dove andare. Puoi programmare la mia strada?» Diventa il primo insegnante di programmazione di KAŞİF.
+253	Fantastico! Ora posso muovermi. Ma non tutte le strade sono dritte!
+254	Imparare le direzioni
+255	Area di allenamento
+256	Scegli i comandi su, destra, giù o sinistra per attraversare l'area di allenamento.
+257	Ora so trovare la mia strada! Siamo pronti per una vera avventura!
+258	Valle dell'Esploratore
+259	Le porte del laboratorio si aprono su una valle piena di rocce e cristalli nascosti. Pianifica un percorso sicuro, poi miglioralo per raccogliere ogni cristallo.
+260	Ogni scoperta comincia con un piano. Facciamo il pieno di energia per il prossimo compito!
+261	Centro Energia
+262	Ora ogni movimento costa un'energia. Cambiare direzione è gratis. Le batterie ricaricano KAŞİF una volta per tentativo; i cristalli sono tesori, non carburante.
+263	Le soste alle batterie e i percorsi ben pianificati ci fanno andare avanti. Ora tocca alla Base Robot!
+264	Base Robot
+265	Porte chiuse proteggono la base. Raccogli ogni chiave giusta prima di entrare dalla sua porta e usa tutto quello che hai imparato.
+266	La base è aperta! KEŞFET-1 ha bisogno del suo esploratore al Centro di Lancio.
+267	La missione KEŞFET-1
+268	Centro di Lancio
+269	Recupera i pezzi della navicella e il codice di lancio K–Ş–F. Il tuo ultimo algoritmo porta KAŞİF fino a KEŞFET-1!
+270	KAŞİF… mi senti? Abbiamo bisogno del tuo aiuto… Livello 2: Inventore sbloccato!
+271	Livello 1 – ESPLORATORE
+272	4–7 anni
+273	Direzioni, sequenze, algoritmi
+274	Livello 2 – INVENTORE
+275	7–10 anni
+276	Svolte, sequenze, trovare gli errori
+277	Percorso per i più grandi: blocchi avanti e gira
+278	Livello 3 – MAESTRO DEL CODICE
+279	10–12+ anni
+280	Cicli, ripetizione, schemi
+281	Svegliati, KAŞİF!
+282	Scegli Destra una volta per raggiungere la stazione di ricarica.
+283	Il primo viaggio
+284	Metti due comandi Destra nell'ordine giusto.
+285	Il lungo corridoio
+286	Segui una fila di quattro comandi Destra.
+287	Il cristallo di energia
+288	Vai sul tuo primo cristallo e usa Raccogli cristallo prima dell'uscita.
+289	Fuga dal laboratorio
+290	Raccogli due cristalli e finisci l'allenamento del laboratorio.
+291	Strada a destra
+292	Scegli destra e poi giù per seguire la strada a forma di L.
+293	Strada a sinistra
+294	Scegli su e poi destra per raggiungere il sentiero sopra KAŞİF.
+295	Dietro l'angolo
+296	Combina i comandi su, destra, giù e sinistra.
+297	Sentiero dei cristalli
+298	Scegli le direzioni per raggiungere entrambi i cristalli e raccoglierli.
+299	Percorso di allenamento
+300	Trova la strada nel primo labirinto di allenamento.
+301	C'è una roccia sulla strada!
+302	Scegli le direzioni per girare intorno alla roccia che blocca la strada diretta.
+303	Due strade
+304	Guarda entrambe le strade: una finisce contro una parete di roccia.
+305	Non dimenticare il cristallo
+306	L'uscita è vicina, ma per una missione perfetta fai la deviazione fino al cristallo.
+307	Labirinto di rocce
+308	Pianifica ogni angolo prima di avviare il tuo algoritmo del labirinto.
+309	I cristalli di energia perduti
+310	Trova tre cristalli e premi la console del percorso quando la raggiungi.
+311	Sto finendo l'energia!
+312	Ogni movimento costa un'energia; cambiare direzione non costa niente.
+313	Stazione di ricarica
+314	Raggiungi prima la batteria: con la carica iniziale non arrivi fino al cristallo.
+315	Quale strada è più corta?
+316	Scegli la strada corta; quella lunga richiede più di cinque energie.
+317	Cristallo o energia?
+318	Un'uscita diretta dà una stella. Trova la batteria per raccogliere anche il cristallo.
+319	Pianifica le soste alle batterie attraverso il Centro Energia pieno di cristalli.
+320	La porta chiusa
+321	Raccogli la chiave dorata; la sua porta si apre quando ci entri.
+322	Trova la chiave
+323	Prendi la chiave sotto di te prima di andare alla porta chiusa.
+324	La strada sbagliata
+325	La chiave è in un corridoio laterale. Pianifica il ritorno fino alla porta.
+326	Due chiavi
+327	Raccogli la chiave dorata e quella blu per aprire le loro porte.
+328	Fuga dalla Base Robot
+329	Combina cristalli, una chiave, una porta chiusa e soste alle batterie.
+330	Il pezzo del razzo
+331	Prendi il pezzo della navicella e portalo alla base.
+332	Pezzo del razzo
+333	Modulo energia
+334	Usa due soste alle batterie per prendere e consegnare il modulo energia.
+335	Modulo energia
+336	Modulo di navigazione
+337	Esplora la mappa più grande e torna con il modulo di navigazione.
+338	Modulo di navigazione
+339	Trova il codice di lancio
+340	Raccogli tutte e tre le parti del codice K–Ş–F per sbloccare il Centro di Lancio.
+341	KEŞFET-1: missione di lancio
+342	Cristallo → chiave → porta → batteria → KEŞFET-1. Usa DECOLLA al razzo!
+343	Primi passi
+344	Giù nel canyon
+345	La prima curva
+346	Angolo del canyon
+347	A destra del robot
+348	Sulla cresta
+349	Inversione
+350	Valle dell'inversione
+351	Scala del cratere
+352	Cresta a zigzag
+353	Base a spirale
+354	Rampa di lancio
+355	KAŞİF guarda già verso il cristallo. Quanti blocchi Avanti lo portano lì?
+356	Vedi da che parte guarda KAŞİF? Conta le caselle fino al cristallo, poi vai avanti!
+357	KAŞİF va avanti solo nella direzione in cui guarda. Giralo verso la strada, poi vai avanti!
+358	Al canyon la strada gira. Vai avanti fino all'angolo, poi gira per seguire la strada.
+359	Questa volta KAŞİF guarda verso di te! Immagina di essere al suo posto prima di girarlo.
+360	Sulla cresta! Questa strada gira prima da una parte e poi dall'altra.
+361	Oh no, KAŞİF guarda dalla parte sbagliata! Di quante svolte ha bisogno per guardare dall'altra parte?
+362	Valle dell'inversione: la strada gira due volte dalla stessa parte.
+363	Attenzione, alcune strade non portano da nessuna parte. Trova quella che arriva davvero al cristallo.
+364	Scala del cratere! Una casella, gira, una casella, gira… Guarda bene da che parte va ogni svolta.
+365	Questa volta, grandi gradini! Ogni gradino è qualche casella in avanti e una svolta.
+366	Vicoli ciechi ovunque! Gira proprio dove gira la strada, nemmeno una casella dopo.
+367	La cresta a zigzag passa sulla cima e torna indietro. A ogni curva, immagina di essere KAŞİF.
+368	La base è una spirale. Verso l'interno i lati si accorciano, quindi conta ogni lato!
+369	Ultima missione! Leggi ogni fila di blocchi e seguila con il dito. Solo una porta KAŞİF fino al cristallo.
+370	Esploriamo insieme! Guarda il sentiero d'erba e costruisci un programma che mi porti al nostro obiettivo.
+371	Il suggerimento di KAŞİF
+372	Pronto per il nostro primo viaggio? Aggiungi un blocco Avanti, poi premi Via così raggiungo la stazione di ricarica!
+373	La stazione di ricarica è un po' più lontana! Aggiungi un blocco Avanti e scegli due passi con +. Premi Via così la raggiungo.
+374	Questo corridoio è più lungo! Conta le caselle d'erba, poi guidami con i blocchi Avanti fino alla stazione di ricarica.
+375	Il nostro primo cristallo di energia! Portami sopra e usa Raccogli cristallo. Poi continuiamo fino all'uscita.
+376	Finiamo l'allenamento del laboratorio! Fermati su entrambi i cristalli di energia e usa Raccogli cristallo su ciascuno prima di portarmi all'uscita.
+377	Il nostro sentiero di allenamento ha un angolo! Segui le caselle d'erba nella curva e aiutami a raggiungere l'uscita senza lasciare il sentiero.
+378	L'uscita è sul sentiero sopra di me! Cerca l'angolo e pianifica un percorso che resti sulle caselle d'erba.
+379	Questa volta ci sono vari angoli! Segui il sentiero d'erba con gli occhi, poi metti i blocchi di direzione nell'ordine giusto.
+380	Due cristalli di energia aspettano su questo sentiero tortuoso! Usa Raccogli cristallo mentre sono su ciascuno, poi portami all'uscita.
+381	Superiamo il labirinto di allenamento! Trova il cristallo di energia, usa Raccogli cristallo sulla sua casella e segui il sentiero fino all'uscita.
+382	Una roccia blocca la strada diretta! Trova sul sentiero d'erba un passaggio sicuro per girarle intorno e aiutami a raggiungere l'uscita.
+383	Quale strada porta all'uscita? Prima guarda dove finisce ogni strada, così non resto bloccato contro una parete di roccia!
+384	L'uscita è vicina, ma prendiamo il cristallo di energia! Segui la sua strada e usa Raccogli cristallo prima di finire il viaggio.
+385	Questo labirinto di rocce richiede un buon piano! Segui ogni angolo del sentiero d'erba e costruisci un programma che mi porti all'uscita.
+386	Troviamo tutti e tre i cristalli di energia! Usa Raccogli cristallo su ciascuno e prova Premi il pulsante mentre sono sulla console del percorso.
+387	Ora la mia carica è limitata! Ogni passo costa un'energia. Conta il percorso e aiutami a raggiungere l'uscita prima che l'energia finisca.
+388	Devo ricaricarmi! Vai sulla batteria prima che l'energia finisca, usa Raccogli cristallo al cristallo, poi raggiungi l'uscita.
+389	Quale percorso risparmia la mia energia? Confronta le strade e scegli la più corta, così la carica mi basta fino all'uscita.
+390	Possiamo prendere anche il cristallo? Trova una sosta a una batteria, usa Raccogli cristallo al cristallo e tieni abbastanza energia per l'uscita.
+391	Il Centro Energia ha cristalli e stazioni di ricarica! Pianifica le visite alle batterie, usa Raccogli cristallo su ogni cristallo e raggiungi l'uscita.
+392	Una porta chiusa sorveglia l'uscita! Prima vai sulla chiave dorata. Così potrò aprire la sua porta entrandoci.
+393	Ci serve la chiave prima di questa porta chiusa! Esplora il sentiero laterale, prendi la chiave passandoci sopra e torna sulla strada per l'uscita.
+394	La chiave si nasconde in un corridoio laterale! Pianifica l'andata e il ritorno, poi portami attraverso la sua porta fino all'uscita.
+395	Due chiavi, due porte! Prendi la chiave dorata e quella blu prima delle loro porte e aiutami ad attraversare la base.
+396	Scappiamo dalla Base Robot! Usa Raccogli cristallo sui cristalli, trova la chiave prima della sua porta e ricarica alle batterie lungo la strada.
+397	KEŞFET-1 ha bisogno del suo pezzo del razzo! Vai sul pezzo per prenderlo e portalo all'uscita prima che l'energia finisca.
+398	Andiamo a prendere il modulo energia di KEŞFET-1! Passaci sopra per prenderlo e visita le batterie per consegnarlo sano e salvo.
+399	Il modulo di navigazione è da qualche parte su questa mappa! Trovalo, ricarica alle batterie e porta il modulo all'uscita, così KEŞFET-1 potrà navigare.
+400	Ci servono tutte e tre le parti del codice K–Ş–F! Vai su ogni lettera, ricarica se serve e porta il codice di lancio completo all'uscita.
+401	È ora del lancio! Usa Raccogli cristallo, poi visita la chiave, la sua porta e la batteria in quest'ordine. Usa Decolla a KEŞFET-1!
+402	Aiutami a raggiungere il cristallo luccicante! Guarda dov'è, aggiungi blocchi sotto Via e poi premi Via.
+403	Dov'è il cristallo adesso? Guarda bene, poi costruisci una strada fino a lui.
+404	Il cristallo si è spostato di nuovo! In che direzione devo andare?
+405	Una strada più lunga! Conta le caselle d'erba tra me e il cristallo.
+406	La strada gira l'angolo! Prima segui l'erba con il dito.
+407	Un altro angolo! Dove cambia direzione l'erba?
+408	La strada va a zigzag! Pianificala pezzo per pezzo.
+409	Un altro zigzag! Guarda bene dove l'erba cambia direzione.
+410	Qualcosa blocca la strada corta! Trovi un modo per girarci intorno?
+411	Una strada lunga e tortuosa! Conta le caselle d'erba di ogni pezzo prima di costruire.
+412	Cerca la strada intorno all'ostacolo per raggiungere il traguardo.
+413	C'è di nuovo qualcosa in mezzo! Quale lato è libero?
+414	Wow, questa strada è lunga! Conta con attenzione: ogni casella ha bisogno di un blocco.
+415	Conta le caselle di ogni pezzo della strada. Attento alla casella in più all'angolo!
+416	Il razzo aspetta! Conta i passi di ogni pezzo e non andare troppo lontano.
+417	Il tuo viaggio di missioni
+418	Missione {0} / {1}
+419	{0} / {1} completate
+420	completata, {0} stelle
+421	non completata
+422	Missione {0}, {1}, missione attuale
+423	Missione {0}, {1}
+424	Guida KAŞİF sull'erba fino al traguardo: {0}.
+425	La Terra è l'unico pianeta dove sappiamo che c'è la vita.
+426	Circa sette decimi della Terra sono coperti d'acqua.
+427	La Terra gira su se stessa una volta al giorno: è così che nascono il giorno e la notte!
+428	La Terra impiega 365 giorni, un anno intero, per fare il giro del Sole!
+429	La Luna è a circa 384 mila chilometri dalla Terra.
+430	La luce del Sole impiega circa 8 minuti per arrivare sulla Terra.
+431	L'Everest è la montagna più alta della Terra: alta quasi 9 chilometri!
+432	L'oceano Pacifico è più grande di tutte le terre emerse messe insieme!
+433	Solo circa un quinto dell'aria che respiriamo è ossigeno; la maggior parte è azoto!
+434	La Terra ha circa quattro miliardi e mezzo di anni!
+435	La Terra corre intorno al Sole a circa 30 chilometri al secondo!
+436	La Terra è come un'enorme calamita: per questo la bussola indica sempre il nord!
+437	La Terra è il più grande dei quattro pianeti rocciosi.
+438	La Terra è il terzo pianeta a partire dal Sole.
+439	Nel Sole entrerebbero circa un milione di Terre!
+440	Marte sembra rosso perché la sua polvere è piena di ruggine.
+441	Marte è largo più o meno la metà della Terra.
+442	Un giorno su Marte è un po' più lungo del nostro: circa 24 ore e 40 minuti.
+443	Un anno su Marte dura 687 giorni terrestri, quasi due dei nostri anni!
+444	L'Olympus Mons su Marte è il vulcano più grande del sistema solare!
+445	Marte ha due lune piccolissime: Phobos e Deimos.
+446	In media Marte è a circa 225 milioni di chilometri dalla Terra.
+447	Un razzo impiega circa sette mesi per andare dalla Terra a Marte.
+448	Su Marte peseresti solo circa un terzo di quanto pesi sulla Terra!
+449	Su Marte fa freddissimo: in media circa 60 gradi sotto zero!
+450	Robot esploratori come Curiosity e Perseverance girano su Marte, proprio come me!
+451	Le tempeste di polvere su Marte possono diventare così grandi da coprire tutto il pianeta.
+452	L'enorme canyon di Marte, la Valles Marineris, è lungo circa 4 mila chilometri!
+453	I tramonti su Marte sono blu!
+454	Marte ha calotte di ghiaccio ai poli nord e sud.
+455	Nettuno è il pianeta più lontano dal Sole.
+456	Nettuno è a circa quattro miliardi e mezzo di chilometri dal Sole.
+457	Un anno su Nettuno dura circa 165 anni terrestri!
+458	Su Nettuno soffiano i venti più veloci del sistema solare: oltre 2 mila chilometri all'ora!
+459	Nettuno è un gigante di ghiaccio senza un suolo solido su cui stare in piedi!
+460	Nettuno sembra blu per colpa di un gas chiamato metano.
+461	In Nettuno entrerebbero circa 57 Terre!
+462	Un giorno su Nettuno dura solo circa 16 ore.
+463	Nettuno ha anelli sottili e scuri.
+464	Tritone, la luna più grande di Nettuno, gli gira intorno al contrario!
+465	Tritone è uno dei posti più freddi che conosciamo: circa 235 gradi sotto zero!
+466	Nettuno è stato trovato con la matematica prima che qualcuno lo vedesse con un telescopio!
+467	Solo una navicella spaziale ha visitato Nettuno: la Voyager 2, nel 1989.
+468	La luce del Sole impiega circa quattro ore per arrivare su Nettuno.
+469	Nettuno ha più di una dozzina di lune!
+470	Lo sapevi?
+471	Salta
+472	Decollo!
+473	Terra
+474	Nettuno
+475	KAŞİF si sveglia
+476	Allenamento finito
+477	Il razzo si sveglia
+478	Continua: Livello 2 — INVENTORE
+479	Sistemi del KEŞFET LAB attivi. È arrivato un nuovo insegnante di programmazione!
+480	Bzzt… bip! Pronto? Oh! Ciao! Sei il mio nuovo insegnante?
+481	Sì! Sono il tuo insegnante.
+482	Ciao, KAŞİF! Andiamo!
+483	Evviva! Ho l'insegnante migliore di tutto il laboratorio!
+484	Uau! Mi piace la tua energia!
+485	Posso muovere i miei cingoli… ma non so dove andare!
+486	Il razzo KEŞFET-1 ha bisogno di cristalli di energia per partire. Sono sparsi fino alla rampa di lancio.
+487	Allora insegnami a programmare passo dopo passo, e li riporteremo a casa!
+488	Mi sono mosso! Il mio primissimo passo. Grazie, insegnante!
+489	Su, giù, sinistra, destra… Sto imparando le direzioni!
+490	Un codice è una lista di passi. Scriviamo liste insieme!
+491	I miei cingoli diventano più forti dopo ogni missione!
+492	Aria fresca! Be'… aria fresca per i miei sensori.
+493	Quanti cartelli! Per fortuna tu conosci la strada.
+494	Hai visto? Ho girato l'angolo alla perfezione!
+495	Altri cristalli! Al razzo piaceranno tantissimo.
+496	Uau, la valle è enorme! Guarda tutte quelle rocce.
+497	Una parete di roccia! Il tuo codice ha trovato un modo per girarci intorno.
+498	Mancano solo pochi cristalli. Sento già il razzo ronzare!
+499	Ancora una missione. La rampa di lancio è proprio lassù!
+500	Un'altra missione compiuta. Sei un insegnante fantastico!
+501	Passo dopo passo ci avviciniamo al razzo!
+502	I miei circuiti ronzano. Andiamo avanti!
+503	Allenamento finito! Ora KAŞİF sa seguire un algoritmo.
+504	Un al-go-rit-mo… Che cos'era?
+505	Passi nell'ordine giusto!
+506	Uno spuntino per robot?
+507	Esatto! Passi nell'ordine giusto. Ora mi ricordo!
+508	Ah ah! I robot non mangiano spuntini. Un algoritmo sono passi nell'ordine giusto!
+509	Cinque cristalli raccolti. Prossima fermata: il campo di allenamento!
+510	Andiamo a imparare nuove direzioni là fuori!
+511	L'energia dei cristalli sale! Il razzo KEŞFET-1 si sveglia.
+512	La nostra ultima fermata è la Valle dell'Esploratore. Rocce, alberi e cristalli nascosti!
+513	Ce la possiamo fare!
+514	Sono un po' agitato.
+515	Sì! Siamo una squadra!
+516	Anch'io! Ma andremo passo dopo passo, insieme.
+517	Tutti i cristalli di energia consegnati. KEŞFET-1 è pronto al decollo!
+518	Ce l'abbiamo fatta! Mi hai insegnato a programmare per tutta la strada fin qui!
+519	Inizia il conto alla rovescia!
+520	Tre… due… uno…
+521	Decollo! Alla prossima avventura!
+522	Tutti i cristalli sono qui! Prossima fermata: Marte!
+523	Tutti i cristalli sono qui! Prossima fermata: Nettuno!
+524	Guarda quante stelle! Marte, arriviamo!
+525	Nettuno è lontano lontano. Tieniti forte!
+526	Atterrati! Ciao, Marte!
+527	Atterrati! Ciao, gelido Nettuno!
+528	Siamo su Marte! Qui le strade sono molto più lunghe, così ho imparato un trucco nuovo: posso ripetere un movimento!
+529	Brr, siamo su Nettuno! Qui è tutto ghiacciato e blu, e le strade sono lunghissime, così ho imparato un trucco nuovo: posso ripetere i movimenti!
+530	Andiamo!
+531	Cristallo raccolto!
+532	Che luccichio!
+533	Ops! C'è qualcosa sulla strada.
+534	Ahi! Proviamo un'altra strada.
+535	Mmm, mi sono fermato prima del traguardo.
+536	Ce l'abbiamo fatta!
+537	Evviva! Missione compiuta!
+538	Tre stelle! Sei un vero programmatore!
+539	Uau, codice perfetto! Sono così fiero di te!
+540	Sì! Un altro cristallo per la nostra collezione!
+541	Potevamo prendere più stelle! È davvero tutto quello che sai fare?
+542	Niente male! Ma so che puoi fare ancora meglio. Riproviamo?
+543	Mmm, manca ancora una stella. Un vero programmatore non si arrende mai!
+544	Ce l'abbiamo fatta! Ma scommetto che possiamo fare ancora meglio. Cerchiamo insieme la strada migliore!
+545	Tre stelle luccicanti ci aspettano! Ancora un tentativo?
+546	Esci da schermo intero
+547	Schermo intero
+548	stelle
+549	cristalli
+550	Marte
+551	blocco
+552	blocchi
+553	volta
+554	volte
+555	PROGRAMMA
+556	completata

@@ -1,3 +1,4 @@
+import { localize } from './i18n.js';
 // Over-the-air updates for the Android app. Every launch (and every return to
 // the app) checks the website for a newer game; all tablets therefore run the
 // same version as soon as they are opened. The browser version ignores this.
@@ -89,7 +90,7 @@ async function fetchManifest(url, timeout = 8000) {
   } finally { clearTimeout(timer); }
 }
 
-const t = (lang, en, tr) => lang() === 'tr' ? tr : en;
+const t = (lang, en, tr) => localize(en, tr, lang());
 
 function overlay(lang, onSkip = () => {}) {
   const el = document.createElement('div');

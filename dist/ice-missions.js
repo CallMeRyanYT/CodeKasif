@@ -1,3 +1,4 @@
+import { localizePair } from './i18n.js';
 // World 3 (KOD USTASI / Code Master): fifteen missions on icy Neptune, on the 8×8 board.
 // KAŞİF keeps Forward, Turn left and Turn right from Mars and learns Repeat:
 // mission 1 teaches it (one block inside Repeat, then +), and the roads get long
@@ -51,7 +52,7 @@ const TIPS = {
 };
 
 /** KAŞİF's tip for an ice mission: what to look for, never the answer. */
-export const iceTip = (id, lang = 'en') => TIPS[id]?.[lang === 'tr' ? 1 : 0] || '';
+export const iceTip = (id, lang = 'en') => localizePair(TIPS[id], lang);
 
 /** A complete ice mission, built on top of the base level's id. */
 export function iceMission(baseLevel) {

@@ -1,3 +1,4 @@
+import { localize, localizePair } from './i18n.js';
 import { icon } from './icons.js';
 
 const directionLabels = {
@@ -19,14 +20,14 @@ export function guideStep({ chapter, missionId, blockCount, running, won, dismis
 
 export function guideMarkup(step, lang, direction = 'up') {
   if (step !== 'drag' && step !== 'run') return '';
-  const tr = lang === 'tr';
+  const say = (en, tr) => localize(en, tr, lang);
   if (step === 'run') {
-    const message = tr ? 'Harika! Şimdi sarı Başla bloğuna bas.' : 'Great! Now press the yellow Start block.';
-    return `<div class="first-mission-tip" data-guide-step="run"><span class="tip-number" aria-hidden="true">2</span><p role="status">${message}</p><button data-action="dismiss-guide" aria-label="${tr ? 'İpucunu kapat' : 'Dismiss tip'}">×</button><div class="tip-visual" aria-hidden="true" hidden>${handMarkup}</div></div>`;
+    const message = say('Great! Now press the yellow Start block.', 'Harika! Şimdi sarı Başla bloğuna bas.');
+    return `<div class="first-mission-tip" data-guide-step="run"><span class="tip-number" aria-hidden="true">2</span><p role="status">${message}</p><button data-action="dismiss-guide" aria-label="${say('Dismiss tip', 'İpucunu kapat')}">×</button><div class="tip-visual" aria-hidden="true" hidden>${handMarkup}</div></div>`;
   }
-  const action = guideDirection(direction), label = directionLabels[action][tr ? 1 : 0];
-  const message = tr ? `${label} bloğunu Başla bloğunun altına sürükleyip birleştir. İstersen bloğa tıklayabilirsin.` : `Drag ${label} below Start and snap it into place. You can also click the block.`;
-  return `<div class="first-mission-tip" data-guide-step="drag"><span class="tip-number" aria-hidden="true">1</span><p role="status">${message}</p><button data-action="dismiss-guide" aria-label="${tr ? 'İpucunu kapat' : 'Dismiss tip'}">×</button><div class="tip-visual" aria-hidden="true" hidden><div class="tip-ghost"><span class="puzzle-command">${icon(action)}<span>${label}</span></span></div>${handMarkup}</div></div>`;
+  const action = guideDirection(direction), label = localizePair(directionLabels[action], lang);
+  const message = say(`Drag ${label} below Start and snap it into place. You can also click the block.`, `${label} bloğunu Başla bloğunun altına sürükleyip birleştir. İstersen bloğa tıklayabilirsin.`);
+  return `<div class="first-mission-tip" data-guide-step="drag"><span class="tip-number" aria-hidden="true">1</span><p role="status">${message}</p><button data-action="dismiss-guide" aria-label="${say('Dismiss tip', 'İpucunu kapat')}">×</button><div class="tip-visual" aria-hidden="true" hidden><div class="tip-ghost"><span class="puzzle-command">${icon(action)}<span>${label}</span></span></div>${handMarkup}</div></div>`;
 }
 
 // This only positions decorative HTML. It never dispatches a drag, click, or

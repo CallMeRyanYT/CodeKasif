@@ -1,0 +1,26 @@
+/* The language button and its list (language-picker.js). */
+.lang-picker{position:relative;display:inline-flex;flex:none;z-index:60}
+.lang-picker .lang-picker-button{display:inline-flex;align-items:center;gap:7px;height:44px;min-width:44px;max-width:none;padding:0 12px;border:1px solid #a5d9ff75;border-radius:12px;background:#061a3bd9;color:#eafbff;font:800 16px/1 Outfit,system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:inset 0 0 12px #408dcd20,0 3px 10px #0003}
+.lang-picker .lang-picker-button:hover,.lang-picker .lang-picker-button[aria-expanded=true]{background:#104377}
+.lang-picker svg{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lang-globe{width:20px;height:20px}
+.lang-chevron{width:16px;height:16px;opacity:.8}
+.lang-mute{width:20px;height:20px}
+.lang-mute .lang-mute-box{fill:currentColor;stroke:none;opacity:.85}
+.lang-mute .lang-mute-cross{stroke:#ff6b5e;stroke-width:2.6}
+.lang-picker.is-compact .lang-picker-button{gap:4px;padding:0 8px;font-size:14px}
+.lang-picker.is-compact .lang-globe{width:18px;height:18px}
+.lang-picker.is-compact .lang-chevron{display:none}
+
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);display:grid;gap:2px;width:max-content;min-width:230px;max-width:min(320px,90vw);max-height:min(72vh,560px);overflow-y:auto;padding:8px;border:2px solid #27dfff;border-radius:16px;background:#061c3ef7;box-shadow:0 16px 40px #000b;z-index:61}
+.lang-menu[hidden]{display:none}
+.lang-picker .lang-menu button.lang-option{flex-direction:row;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:none;min-height:42px;padding:8px 12px;border:0;border-radius:10px;background:transparent;color:#eafbff;font:700 17px/1.2 Outfit,system-ui,sans-serif;text-align:start;cursor:pointer;box-shadow:none}
+.lang-picker .lang-menu button.lang-option:hover,.lang-picker .lang-menu button.lang-option:focus-visible{background:#104377;outline:none}
+.lang-picker .lang-menu button.lang-option.is-current{background:#ffd23f;color:#3a2100}
+.lang-picker .lang-option.is-current .lang-mute-cross{stroke:#b3261e}
+.lang-menu-note{display:flex;align-items:flex-start;gap:8px;margin:6px 4px 2px;padding-top:8px;border-top:1px solid #a5d9ff40;color:#b9e6ff;font:600 13px/1.35 Outfit,system-ui,sans-serif;white-space:normal}
+.lang-menu-note .lang-mute{width:18px;height:18px;margin-top:1px}
+
+/* Arabic: sentences read right to left; the board, blocks and map keep their layout. */
+html[data-rtl=true] :is(p,h1,h2,h3,li,small,strong,label,.companion-tip,.node-title,.map-fact-text,.lang-menu-note span){unicode-bidi:plaintext}
+html[data-rtl=true] :is(.companion-tip,.map-fact-bubble,.lang-menu-note,dialog p){text-align:start}

@@ -1,0 +1,3363 @@
+{
+ "Did you know?": {
+  "tr": "Biliyor muydun?",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "Tap for another fact": {
+  "tr": "Yeni bilgi için dokun",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "EXPLORER": {
+  "tr": "KAŞİF",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "INVENTOR": {
+  "tr": "MUCİT",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "CODE MASTER": {
+  "tr": "KOD USTASI",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "Turn sound off": {
+  "tr": "Sesi kapat",
+  "files": [
+   "adventure.js",
+   "app.js"
+  ]
+ },
+ "Turn sound on": {
+  "tr": "Sesi aç",
+  "files": [
+   "adventure.js",
+   "app.js"
+  ]
+ },
+ "Small steps. Extraordinary discoveries.": {
+  "tr": "Küçük adımlar. Büyük keşifler.",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "CodeKAŞİF coding adventure": {
+  "tr": "CodeKAŞİF kodlama macerası",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "PLAY": {
+  "tr": "OYUNA BAŞLA",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "RESET PROGRESS": {
+  "tr": "İLERLEMEYİ SIFIRLA",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "Watch the story": {
+  "tr": "Hikâyeyi izle",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "Code a better tomorrow.": {
+  "tr": "Daha iyi bir gelecek için kodla.",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "Choose your level": {
+  "tr": "Seviyeni seç",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "LEVEL": {
+  "tr": "SEVİYE",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "START": {
+  "tr": "BAŞLA",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "“Today’s little ideas build tomorrow’s wonderful world.”": {
+  "tr": "“Bugünün küçük fikirleri, yarının güzel dünyasını inşa eder.”",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "{x} of {x} stars, {x} of {x} crystals": {
+  "tr": "{x} yıldızdan {x}, {x} kristalden {x}",
+  "files": [
+   "adventure.js",
+   "app.js"
+  ]
+ },
+ "Your certificate": {
+  "tr": "Sertifikan",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "Certificate": {
+  "tr": "Sertifika",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "Back": {
+  "tr": "Geri",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "{x} MISSIONS · {x} WORLDS": {
+  "tr": "{x} GÖREV · {x} DÜNYA",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "Your adventure map": {
+  "tr": "Macera haritan",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "{x} missions": {
+  "tr": "{x} görev",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "One big adventure": {
+  "tr": "Büyük bir macera",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "Preview: this age path currently shares the Explorer missions, with extra turning commands.": {
+  "tr": "Önizleme: bu yaş yolu şu anda ek dönüş komutlarıyla Kâşif görevlerini kullanır.",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "Read the story": {
+  "tr": "Hikâyeyi oku",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "Mission map": {
+  "tr": "Görev haritası",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "Mission": {
+  "tr": "Görev",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "stars": {
+  "tr": "yıldız",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "Pick a mission. Build a route. Make a discovery.": {
+  "tr": "Bir görev seç. Bir rota oluştur. Yeni şeyler keşfet.",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "Main menu": {
+  "tr": "Ana menü",
+  "files": [
+   "adventure.js"
+  ]
+ },
+ "Updating KAŞİF…": {
+  "tr": "KAŞİF güncelleniyor…",
+  "files": [
+   "app-update.js"
+  ]
+ },
+ "Loading new adventures. Please wait.": {
+  "tr": "Yeni maceralar yükleniyor. Lütfen bekle.",
+  "files": [
+   "app-update.js"
+  ]
+ },
+ "Play now, update later": {
+  "tr": "Şimdi oyna, sonra güncelle",
+  "files": [
+   "app-update.js"
+  ]
+ },
+ "Close": {
+  "tr": "Kapat",
+  "files": [
+   "app-update.js",
+   "app.js"
+  ]
+ },
+ "A new version of the app is ready. Please install it (ask your teacher).": {
+  "tr": "Uygulamanın yeni sürümü hazır. Lütfen yükle (öğretmenine sor).",
+  "files": [
+   "app-update.js"
+  ]
+ },
+ "Download": {
+  "tr": "İndir",
+  "files": [
+   "app-update.js"
+  ]
+ },
+ "Update failed: {x}": {
+  "tr": "Güncelleme başarısız: {x}",
+  "files": [
+   "app-update.js"
+  ]
+ },
+ "Press Start!": {
+  "tr": "Başla’ya bas!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Turn KAŞİF to the road: tap Turn left": {
+  "tr": "KAŞİF’i yola çevir: Sola dön’e dokun",
+  "files": [
+   "app.js"
+  ]
+ },
+ "The road turns: tap Turn right": {
+  "tr": "Yol dönüyor: Sağa dön’e dokun",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Now tap Forward": {
+  "tr": "Şimdi İlerle’ye dokun",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Forward again": {
+  "tr": "Yine İlerle",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Tap Repeat": {
+  "tr": "Tekrarla’ya dokun",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Put Forward in here": {
+  "tr": "İlerle’yi buraya koy",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Tap + ({x})": {
+  "tr": "+’ya dokun ({x})",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Tap to see your map!": {
+  "tr": "Haritanı görmek için dokun!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Tap to get your certificate!": {
+  "tr": "Sertifikanı almak için dokun!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Back to the map": {
+  "tr": "Haritaya dön",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Tap to continue": {
+  "tr": "Devam etmek için dokun",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Tap PLAY!": {
+  "tr": "OYUNA BAŞLA’ya dokun!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Start here!": {
+  "tr": "Buradan başla!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Tap mission {x}": {
+  "tr": "{x}. göreve dokun",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Main navigation": {
+  "tr": "Ana menü",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Mission control": {
+  "tr": "Görev merkezi",
+  "files": [
+   "app.js"
+  ]
+ },
+ "How to play": {
+  "tr": "Nasıl oynanır",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Experiment. Discover. Create.": {
+  "tr": "Dene. Keşfet. Üret.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "2D adventure puzzle": {
+  "tr": "2D macera bulmacası",
+  "files": [
+   "app.js"
+  ]
+ },
+ "KAŞİF is a little robot built at KEŞFET LAB, and he dreams of flying all the way to Mars! But the rocket has no power. On the way across forests, rivers and crystal caves, there are 15 energy crystals to find: one in every mission. Teach KAŞİF to code, collect all 15 crystals, fill up the rocket and blast off to Mars!": {
+  "tr": "KAŞİF, KEŞFET LAB’da yapılmış küçük bir robot ve Mars’a uçmayı hayal ediyor! Ama roketin hiç enerjisi yok. Ormanlardan, nehirlerden ve kristal mağaralardan geçen yolda bulunacak 15 enerji kristali var: her görevde bir tane. KAŞİF’e kodlamayı öğret, 15 kristalin hepsini topla, roketi doldur ve Mars’a uç!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "KAŞİF’s story": {
+  "tr": "KAŞİF’in hikâyesi",
+  "files": [
+   "app.js"
+  ]
+ },
+ "crystals": {
+  "tr": "kristal",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Mars": {
+  "tr": "Mars",
+  "files": [
+   "app.js",
+   "rocket-trip.js"
+  ]
+ },
+ "Play the story": {
+  "tr": "Hikâyeyi oynat",
+  "files": [
+   "app.js"
+  ]
+ },
+ "The story video is coming soon!": {
+  "tr": "Hikâye videosu çok yakında!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "NEW ADVENTURE": {
+  "tr": "YENİ MACERA",
+  "files": [
+   "app.js"
+  ]
+ },
+ "What’s your name, explorer?": {
+  "tr": "Adın ne, kâşif?",
+  "files": [
+   "app.js"
+  ]
+ },
+ "KAŞİF will write it on your certificate.": {
+  "tr": "KAŞİF adını sertifikana yazacak.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Your name": {
+  "tr": "Adın",
+  "files": [
+   "app.js",
+   "certificate.js"
+  ]
+ },
+ "Let’s go!": {
+  "tr": "Haydi başlayalım!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Save as PDF": {
+  "tr": "PDF olarak kaydet",
+  "files": [
+   "app.js",
+   "certificate.js"
+  ]
+ },
+ "Making the PDF…": {
+  "tr": "PDF hazırlanıyor…",
+  "files": [
+   "app.js"
+  ]
+ },
+ "KAŞİF certificate": {
+  "tr": "KAŞİF sertifikası",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Install the newest app (v1.0.3) to save PDFs": {
+  "tr": "PDF kaydetmek için en yeni uygulamayı (v1.0.3) yükle",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Saved! Check your downloads": {
+  "tr": "Kaydedildi! İndirilenlere bak",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Saved!": {
+  "tr": "Kaydedildi!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Could not save the PDF": {
+  "tr": "PDF kaydedilemedi",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Start a new adventure?": {
+  "tr": "Yeni bir maceraya başla?",
+  "files": [
+   "app.js"
+  ]
+ },
+ "This clears your saved stars and mission results on this browser. You can still choose any chapter.": {
+  "tr": "Bu tarayıcıdaki kayıtlı yıldızların ve görev sonuçların silinir. Yine her seviyeyi seçebilirsin.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Reset my progress": {
+  "tr": "İlerlememi sıfırla",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Keep my adventure": {
+  "tr": "Maceramı koru",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Drop blocks here to delete them": {
+  "tr": "Blokları silmek için buraya bırak",
+  "files": [
+   "app.js"
+  ]
+ },
+ "BLOCKS": {
+  "tr": "BLOKLAR",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Add": {
+  "tr": "Ekle:",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Drop to delete": {
+  "tr": "Silmek için bırak",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Target for 3 stars: {x} coding block{x}. 1–4 extra blocks: 2 stars. 5 or more extra: 1 star.": {
+  "tr": "3 yıldız hedefi: {x} kod bloğu. 1–4 fazla blok: 2 yıldız. 5 veya daha fazla: 1 yıldız.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "{x} connected blocks; target {x} for 3 stars.": {
+  "tr": "{x} bağlı blok; 3 yıldız için hedef {x}.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "block": {
+  "tr": "blok",
+  "files": [
+   "app.js"
+  ]
+ },
+ "blocks": {
+  "tr": "blok",
+  "files": [
+   "app.js"
+  ]
+ },
+ "{x} repetitions": {
+  "tr": "{x} tekrar sayısı",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Decrease {x} count, block {x}": {
+  "tr": "{x} sayısını azalt, blok {x}",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Repetitions": {
+  "tr": "Tekrar sayısı",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Increase {x} count, block {x}": {
+  "tr": "{x} sayısını artır, blok {x}",
+  "files": [
+   "app.js"
+  ]
+ },
+ "{x} {x} times": {
+  "tr": "{x} kez {x}",
+  "files": [
+   "app.js"
+  ]
+ },
+ "How many times": {
+  "tr": "Kaç kez",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Fewer times": {
+  "tr": "Daha az",
+  "files": [
+   "app.js"
+  ]
+ },
+ "More times": {
+  "tr": "Daha çok",
+  "files": [
+   "app.js"
+  ]
+ },
+ "End of Repeat": {
+  "tr": "Tekrarla sonu",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Put a block here": {
+  "tr": "Bloğu buraya koy",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Remove Repeat": {
+  "tr": "Tekrarla’yı sil",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Done: new blocks go below the Repeat": {
+  "tr": "Tamam: yeni bloklar Tekrarla’nın altına gelir",
+  "files": [
+   "app.js"
+  ]
+ },
+ "time": {
+  "tr": "kez",
+  "files": [
+   "app.js"
+  ]
+ },
+ "times": {
+  "tr": "kez",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Remove block": {
+  "tr": "Bloğu sil",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Which block set is right?": {
+  "tr": "Hangi blok seti doğru cevap?",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Submit": {
+  "tr": "Gönder",
+  "files": [
+   "app.js"
+  ]
+ },
+ "PROGRAM": {
+  "tr": "PROGRAM",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Puzzle programming workspace. Connect blocks below Start to run them.": {
+  "tr": "Bulmaca kodlama alanı. Çalıştırmak için blokları Başla altına bağla.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Stop program": {
+  "tr": "Programı durdur",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Start program": {
+  "tr": "Programı başlat",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Stop": {
+  "tr": "Durdur",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Start": {
+  "tr": "Başla",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Connected program": {
+  "tr": "Bağlı program",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Detached blocks, not run": {
+  "tr": "Ayrı bloklar, çalıştırılmaz",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Snap a block here": {
+  "tr": "Bir bloğu buraya bağla",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Only blocks joined to Start will run.": {
+  "tr": "Yalnızca Başla’ya bağlı bloklar çalışır.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Ready, explorer? Build a route for KAŞİF.": {
+  "tr": "Hazır mısın kâşif? KAŞİF için bir rota oluştur.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "KAŞİF is following your algorithm…": {
+  "tr": "KAŞİF algoritmanı uyguluyor…",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Driving to the next square…": {
+  "tr": "Sonraki kareye sürüyor…",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Button pressed! KAŞİF is celebrating.": {
+  "tr": "Düğmeye basıldı! KAŞİF kutluyor.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "KAŞİF is turning to face the route.": {
+  "tr": "KAŞİF rotaya doğru dönüyor.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Paused — press the yellow Start block to start again.": {
+  "tr": "Durduruldu — yeniden başlamak için sarı Başla bloğuna bas.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "An obstacle! KAŞİF tips back, then gets up. Try another direction.": {
+  "tr": "Bir engel var! KAŞİF devrilip kalkıyor. Başka bir yön dene.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Out of energy! KAŞİF is asleep. Reach the battery to recharge.": {
+  "tr": "Enerji bitti! KAŞİF uykuya daldı. Şarj olmak için pile ulaş.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "There is no crystal here. Drive onto a crystal, then collect it.": {
+  "tr": "Burada kristal yok. Kristalin üzerine sür, sonra kristali topla.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "The door is locked. Find its key first.": {
+  "tr": "Kapı kilitli. Önce anahtarını bul.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "This door needs another key or item.": {
+  "tr": "Bu kapı başka bir anahtar veya eşya istiyor.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Follow the mission order to continue.": {
+  "tr": "Devam etmek için görev sırasını izle.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Crystal collected! KAŞİF is glowing with joy.": {
+  "tr": "Kristal toplandı! KAŞİF sevinçle parlıyor.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Recharge complete — keep driving!": {
+  "tr": "Şarj tamamlandı — sürmeye devam!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Key collected. A matching door can open now.": {
+  "tr": "Anahtar toplandı. Eşleşen kapı artık açılabilir.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Rocket component secured!": {
+  "tr": "Roket parçası alındı!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Launch-code fragment collected.": {
+  "tr": "Fırlatma kodu parçası toplandı.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Destination reached. KAŞİF is checking the final objectives.": {
+  "tr": "Hedefe ulaşıldı. KAŞİF son hedefleri kontrol ediyor.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "KEŞFET-1 is ready. Add LAUNCH to finish.": {
+  "tr": "KEŞFET-1 hazır. Bitirmek için FIRLAT ekle.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Liftoff! KAŞİF is launching KEŞFET-1.": {
+  "tr": "Fırlatma! KAŞİF KEŞFET-1’i uzaya gönderiyor.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Almost there — follow the mission objectives.": {
+  "tr": "Az kaldı — görev hedeflerini takip et.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Almost! Get all 3 stars to finish this mission.": {
+  "tr": "Az kaldı! Bu görevi bitirmek için 3 yıldızın hepsini topla.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Mission complete — KAŞİF is proud of you!": {
+  "tr": "Görev tamamlandı — KAŞİF seninle gurur duyuyor!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Watch the example, then try your own route.": {
+  "tr": "Örneği izle, sonra kendi rotanı dene.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Your program is full — remove a command to add another.": {
+  "tr": "Programın dolu — yeni komut için birini sil.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Try changing that command and run again.": {
+  "tr": "Bu komutu değiştirip yeniden çalıştır.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Put at least one block inside each Repeat (a Repeat cannot go inside another).": {
+  "tr": "Her Tekrarla’nın içine en az bir blok koy (bir Tekrarla başka bir Tekrarla’nın içine giremez).",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Move Forward once to reach the charging pad.": {
+  "tr": "Şarj alanına ulaşmak için bir kez İleri git.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Guide KAŞİF to the exit.": {
+  "tr": "KAŞİF’i çıkışa götür.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Stand on each crystal and use Collect crystal.": {
+  "tr": "Her kristalin üzerinde dur ve Kristali topla kullan.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Recharge at a battery along the way.": {
+  "tr": "Yolda bir pille enerjini doldur.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Store the matching keys before opening doors.": {
+  "tr": "Kapıları açmadan önce uygun anahtarları sakla.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Follow the crystal, key, door, and battery sequence, then launch at the rocket.": {
+  "tr": "Kristal, anahtar, kapı ve pil sırasını takip et, sonra roketten fırlat.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Collect the required rocket parts and code fragments before reaching the exit.": {
+  "tr": "Çıkışa ulaşmadan önce gerekli roket parçalarını ve kod parçalarını topla.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Home: mission board": {
+  "tr": "Ana sayfa: görev haritası",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Back to mission board": {
+  "tr": "Görev haritasına dön",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Home": {
+  "tr": "Ana sayfa",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Hint": {
+  "tr": "İpucu",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Adventure board": {
+  "tr": "Macera tahtası",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Close hint": {
+  "tr": "İpucunu kapat",
+  "files": [
+   "app.js"
+  ]
+ },
+ "A route to try": {
+  "tr": "Deneyebileceğin bir rota",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Show me": {
+  "tr": "Bana göster",
+  "files": [
+   "app.js"
+  ]
+ },
+ "2D adventure board": {
+  "tr": "2D macera tahtası",
+  "files": [
+   "app.js"
+  ]
+ },
+ "{x}. KAŞİF at row {x}, column {x}; energy {x}": {
+  "tr": "{x}. KAŞİF {x}. satır, {x}. sütunda; enerji {x}",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Demo complete — now try your own route.": {
+  "tr": "Demo tamamlandı — şimdi kendi rotanı dene.",
+  "files": [
+   "app.js"
+  ]
+ },
+ "KAŞİF reached the goal, but some crystals were left behind. Collect every crystal on the way!": {
+  "tr": "KAŞİF hedefe ulaştı ama bazı kristaller geride kaldı. Yoldaki bütün kristalleri topla!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "KAŞİF made it, but with {x} blocks. A Repeat can do the same with only {x}. Can you find the shorter way?": {
+  "tr": "KAŞİF başardı ama {x} blokla. Bir Tekrarla aynısını sadece {x} blokla yapabilir. Daha kısa yolu bulabilir misin?",
+  "files": [
+   "app.js"
+  ]
+ },
+ "KAŞİF made it, but with {x} blocks. It can be done with only {x}. Can you find the shorter way?": {
+  "tr": "KAŞİF başardı ama {x} blokla. Bu görev sadece {x} blokla yapılabilir. Daha kısa yolu bulabilir misin?",
+  "files": [
+   "app.js"
+  ]
+ },
+ "{x} of 3 stars": {
+  "tr": "3 yıldızdan {x}",
+  "files": [
+   "app.js"
+  ]
+ },
+ "ALMOST THERE!": {
+  "tr": "AZ KALDI!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Get all 3 stars to finish this mission": {
+  "tr": "Bu görevi bitirmek için 3 yıldızın hepsini topla",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Try again": {
+  "tr": "Tekrar dene",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Fly to Mars!": {
+  "tr": "Mars’a uç!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Fly to Neptune!": {
+  "tr": "Neptün’e uç!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "You already collected these stars": {
+  "tr": "Bu yıldızları zaten topladın",
+  "files": [
+   "app.js"
+  ]
+ },
+ "+{x} new star{x}!": {
+  "tr": "+{x} yeni yıldız!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Back to mission map": {
+  "tr": "Görev haritasına dön",
+  "files": [
+   "app.js"
+  ]
+ },
+ "MISSION COMPLETE": {
+  "tr": "GÖREV TAMAMLANDI",
+  "files": [
+   "app.js"
+  ]
+ },
+ "KEŞFET-1 is ready for space!": {
+  "tr": "KEŞFET-1 uzaya hazır!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Chapter complete, explorer!": {
+  "tr": "Bölüm tamamlandı, kâşif!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Brilliant work, explorer": {
+  "tr": "Harika iş, kâşif",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Get your certificate!": {
+  "tr": "Sertifikanı al!",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Next mission": {
+  "tr": "Sonraki görev",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Up to date": {
+  "tr": "Güncel",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Checking…": {
+  "tr": "Kontrol ediliyor…",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Downloading…": {
+  "tr": "İndiriliyor…",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Installing…": {
+  "tr": "Yükleniyor…",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Installs next time the app opens": {
+  "tr": "Uygulama bir sonraki açılışta güncellenecek",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Install the new app version": {
+  "tr": "Yeni uygulama sürümünü yükle",
+  "files": [
+   "app.js"
+  ]
+ },
+ "No internet": {
+  "tr": "İnternet yok",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Update failed": {
+  "tr": "Güncelleme başarısız",
+  "files": [
+   "app.js"
+  ]
+ },
+ "App & updates": {
+  "tr": "Uygulama ve güncellemeler",
+  "files": [
+   "app.js"
+  ]
+ },
+ "App": {
+  "tr": "Uygulama",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Game": {
+  "tr": "Oyun",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Check for updates": {
+  "tr": "Güncellemeleri denetle",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Repeat": {
+  "tr": "Tekrarla",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Forward": {
+  "tr": "İleri",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Robot’s right": {
+  "tr": "Robotun sağı",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Backward": {
+  "tr": "Geri",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Robot’s left": {
+  "tr": "Robotun solu",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Turn right": {
+  "tr": "Sağa dön",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Turn left": {
+  "tr": "Sola dön",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Collect crystal": {
+  "tr": "Kristali topla",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Press button": {
+  "tr": "Düğmeye bas",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Launch": {
+  "tr": "Fırlat",
+  "files": [
+   "app.js"
+  ]
+ },
+ "Up": {
+  "tr": "Yukarı",
+  "files": [
+   "app.js",
+   "first-mission-guide.js",
+   "opening-missions.js"
+  ]
+ },
+ "Down": {
+  "tr": "Aşağı",
+  "files": [
+   "app.js",
+   "first-mission-guide.js",
+   "opening-missions.js"
+  ]
+ },
+ "Left": {
+  "tr": "Sol",
+  "files": [
+   "app.js",
+   "first-mission-guide.js",
+   "opening-missions.js"
+  ]
+ },
+ "Right": {
+  "tr": "Sağ",
+  "files": [
+   "app.js",
+   "first-mission-guide.js",
+   "opening-missions.js"
+  ]
+ },
+ "Enter": {
+  "tr": " ",
+  "files": [
+   "app.js"
+  ]
+ },
+ "NEPTUNE MISSION CERTIFICATE": {
+  "tr": "NEPTÜN GÖREVİ SERTİFİKASI",
+  "files": [
+   "certificate.js"
+  ]
+ },
+ "Code Master": {
+  "tr": "Kod Ustası",
+  "files": [
+   "certificate.js"
+  ]
+ },
+ "This certificate is proudly given to": {
+  "tr": "Bu sertifika gururla verilir:",
+  "files": [
+   "certificate.js"
+  ]
+ },
+ "for finishing all {x} missions on icy Neptune, using Repeat like a real code master and opening the gate of the Neptune Station!": {
+  "tr": "Buzlu Neptün’deki {x} görevin hepsini bitirdiği, Tekrarla’yı gerçek bir kod ustası gibi kullandığı ve Neptün İstasyonu’nun kapısını açtığı için!",
+  "files": [
+   "certificate.js"
+  ]
+ },
+ "Date": {
+  "tr": "Tarih",
+  "files": [
+   "certificate.js"
+  ]
+ },
+ "Your robot friend": {
+  "tr": "Robot arkadaşın",
+  "files": [
+   "certificate.js"
+  ]
+ },
+ "Write your name": {
+  "tr": "Adını yaz",
+  "files": [
+   "certificate.js"
+  ]
+ },
+ "MARS MISSION CERTIFICATE": {
+  "tr": "MARS GÖREVİ SERTİFİKASI",
+  "files": [
+   "certificate.js"
+  ]
+ },
+ "Inventor Coder": {
+  "tr": "Mucit Kodlayıcı",
+  "files": [
+   "certificate.js"
+  ]
+ },
+ "for finishing all {x} Mars missions, steering KAŞİF through every turn like a real coder and choosing the right code at the launch pad!": {
+  "tr": "{x} Mars görevinin hepsini bitirdiği, KAŞİF’i her dönüşte gerçek bir kodlayıcı gibi yönlendirdiği ve fırlatma rampasında doğru kodu seçtiği için!",
+  "files": [
+   "certificate.js"
+  ]
+ },
+ "CERTIFICATE OF ACHIEVEMENT": {
+  "tr": "BAŞARI SERTİFİKASI",
+  "files": [
+   "certificate.js"
+  ]
+ },
+ "Explorer Coder": {
+  "tr": "Kâşif Kodlayıcı",
+  "files": [
+   "certificate.js"
+  ]
+ },
+ "for finishing all {x} Explorer missions, collecting the energy crystals and launching KAŞİF’s rocket to Mars!": {
+  "tr": "{x} Kâşif görevinin hepsini bitirdiği, enerji kristallerini topladığı ve KAŞİF’in roketini Mars’a fırlattığı için!",
+  "files": [
+   "certificate.js"
+  ]
+ },
+ "K": {
+  "tr": "L",
+  "files": [
+   "classroom2d.js"
+  ]
+ },
+ "D": {
+  "tr": "F",
+  "files": [
+   "classroom2d.js"
+  ]
+ },
+ "turnRight": {
+  "tr": "turnLeft",
+  "files": [
+   "engine.js"
+  ]
+ },
+ "Great! Now press the yellow Start block.": {
+  "tr": "Harika! Şimdi sarı Başla bloğuna bas.",
+  "files": [
+   "first-mission-guide.js"
+  ]
+ },
+ "Dismiss tip": {
+  "tr": "İpucunu kapat",
+  "files": [
+   "first-mission-guide.js"
+  ]
+ },
+ "Drag {x} below Start and snap it into place. You can also click the block.": {
+  "tr": "{x} bloğunu Başla bloğunun altına sürükleyip birleştir. İstersen bloğa tıklayabilirsin.",
+  "files": [
+   "first-mission-guide.js"
+  ]
+ },
+ "Repeat It!": {
+  "tr": "Tekrarla!",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Neptune Highway": {
+  "tr": "Neptün Otoyolu",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Glacier Corner": {
+  "tr": "Buzul Köşesi",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Frozen Ridge": {
+  "tr": "Donmuş Sırt",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "U-Turn Lake": {
+  "tr": "U Dönüşü Gölü",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Ice Stairs": {
+  "tr": "Buz Merdiveni",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Wrong Turn?": {
+  "tr": "Yanlış Dönüş?",
+  "files": [
+   "ice-missions.js",
+   "mars-missions.js"
+  ]
+ },
+ "Snake Road": {
+  "tr": "Yılan Yolu",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Big Steps": {
+  "tr": "Büyük Basamaklar",
+  "files": [
+   "ice-missions.js",
+   "mars-missions.js"
+  ]
+ },
+ "Frozen Lake Rim": {
+  "tr": "Donmuş Göl Kıyısı",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Frost Waves": {
+  "tr": "Kırağı Dalgaları",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Key in the Ice": {
+  "tr": "Buzdaki Anahtar",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Dead Ends": {
+  "tr": "Çıkmaz Yollar",
+  "files": [
+   "ice-missions.js",
+   "mars-missions.js"
+  ]
+ },
+ "Ice Spiral": {
+  "tr": "Buz Sarmalı",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Neptune Station": {
+  "tr": "Neptün İstasyonu",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "A long straight road! Put one block inside Repeat and tap + until it is enough.": {
+  "tr": "Uzun, dümdüz bir yol! Tekrarla’nın içine bir blok koy ve yetene kadar +’ya dokun.",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Two long straight parts and one turn. Let a Repeat do each straight part!": {
+  "tr": "İki uzun düz parça ve bir dönüş. Her düz parçayı bir Tekrarla yapsın!",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "KAŞİF is facing you again. Count the tiles, then picture yourself in his place at the corner.": {
+  "tr": "KAŞİF yine sana bakıyor. Kareleri say, sonra köşede kendini onun yerinde hayal et.",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Over the frozen ridge: three straight parts, so how many Repeats?": {
+  "tr": "Donmuş sırtın üstünden: üç düz parça, peki kaç Tekrarla?",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Around the lake: the road turns twice the same way.": {
+  "tr": "Gölün etrafında: yol iki kez aynı yöne dönüyor.",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Ice stairs! The same few moves happen again and again. Put that whole pattern inside one Repeat.": {
+  "tr": "Buz merdiveni! Aynı birkaç hareket tekrar tekrar oluyor. O desenin tamamını tek bir Tekrarla’nın içine koy.",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Careful, some roads lead nowhere. Count exactly how far to go before you turn.": {
+  "tr": "Dikkat, bazı yollar bir yere çıkmıyor. Dönmeden önce tam olarak ne kadar gideceğini say.",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Snake Road is very long. Each long straight part deserves its own Repeat.": {
+  "tr": "Yılan Yolu çok uzun. Her uzun düz parça kendi Tekrarla’sını hak ediyor.",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Big icy steps! Find the moves of one step and repeat the whole step.": {
+  "tr": "Büyük buzlu basamaklar! Bir basamağın hareketlerini bul ve basamağın tamamını tekrarla.",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Walk around the frozen lake. Every side looks the same, so one Repeat can do most of the work!": {
+  "tr": "Donmuş gölün çevresinde yürü. Her kenar aynı görünüyor, yani işin çoğunu bir Tekrarla yapabilir!",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Frost waves rise and fall again and again. Watch which way each turn goes!": {
+  "tr": "Kırağı dalgaları tekrar tekrar yükselip iniyor. Her dönüşün hangi yöne olduğuna dikkat et!",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "A locked gate! The key waits in a dead end. Fetch it, turn round, and come back.": {
+  "tr": "Kilitli bir kapı! Anahtar bir çıkmazın sonunda. Onu al, arkanı dön ve geri gel.",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Dead ends everywhere! Repeat exactly enough, not one tile too many.": {
+  "tr": "Her yerde çıkmaz yollar! Tam yetecek kadar tekrarla, bir kare bile fazla değil.",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "The ice spiral gets shorter as you go in. Count every side before you build.": {
+  "tr": "Buz sarmalı içeri girdikçe kısalıyor. Kodlamadan önce her kenarı say.",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "Neptune Station! Find the key, open the gate and reach the crystal, with as few blocks as you can.": {
+  "tr": "Neptün İstasyonu! Anahtarı bul, kapıyı aç ve kristale ulaş, hem de olabildiğince az blokla.",
+  "files": [
+   "ice-missions.js"
+  ]
+ },
+ "no voice, text only": {
+  "tr": "ses yok, yalnızca yazı",
+  "files": [
+   "language-picker.js"
+  ]
+ },
+ "KAŞİF speaks only in English and Turkish. In the other languages his words appear as text.": {
+  "tr": "KAŞİF yalnızca İngilizce ve Türkçe konuşur. Diğer dillerde sözleri yazı olarak görünür.",
+  "files": [
+   "language-picker.js"
+  ]
+ },
+ "Language": {
+  "tr": "Dil",
+  "files": [
+   "language-picker.js"
+  ]
+ },
+ "The Robot Awakens": {
+  "tr": "Robot Uyanıyor",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "KEŞFET Laboratory": {
+  "tr": "KEŞFET Laboratuvarı",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "KEŞFET LAB has built KAŞİF! “I can move, but I do not know where to go. Can you code my path?” Become KAŞİF’s first coding instructor.": {
+  "tr": "KEŞFET LAB, KAŞİF’i geliştirdi! “Hareket edebiliyorum ama nereye gideceğimi bilmiyorum. Yolumu kodlar mısın?” KAŞİF’in ilk kodlama öğretmeni ol.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Amazing! Now I can move. But not every path is straight!": {
+  "tr": "Harika! Artık hareket edebiliyorum. Ama her yol düz değil!",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Learning Directions": {
+  "tr": "Yönleri Öğreniyorum",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Training Zone": {
+  "tr": "Eğitim Alanı",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Choose up, right, down, or left commands to navigate the training zone.": {
+  "tr": "Yukarı, sağ, aşağı veya sol komutlarını seçerek eğitim alanında ilerle.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Now I can find my way! We are ready for a real adventure!": {
+  "tr": "Artık yolumu bulabiliyorum! Gerçek bir maceraya hazırız!",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Discovery Valley": {
+  "tr": "Keşif Vadisi",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "The laboratory doors open onto a valley of rocks and hidden crystals. Plan a safe route, then improve it to collect every crystal.": {
+  "tr": "Laboratuvar kapıları kayalar ve gizli kristallerle dolu bir vadiye açılıyor. Güvenli bir yol planla, sonra tüm kristalleri toplamak için çözümünü geliştir.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Every discovery starts with a plan. Let us power up for the next challenge!": {
+  "tr": "Her keşif bir planla başlar. Sıradaki görev için enerji toplayalım!",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Energy Center": {
+  "tr": "Enerji Merkezi",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Each directional move now uses one energy. Changing direction is free. Batteries refill KAŞİF once per run; crystals are treasures, not fuel.": {
+  "tr": "Artık her yön komutu bir enerji harcar. Yön değiştirmek ücretsizdir. Piller her çalıştırmada bir kez KAŞİF’i doldurur; kristaller hazinedir, yakıt değildir.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Battery stops and careful routes keep us moving. The robot base is next!": {
+  "tr": "Pil durakları ve dikkatli rotalarla ilerliyoruz. Sırada robot üssü var!",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Robot Base": {
+  "tr": "Robot Üssü",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Locked doors protect the base. Collect each matching key before entering its door, then combine everything you have learned.": {
+  "tr": "Üssü kilitli kapılar koruyor. Her kapıdan önce ona uyan anahtarı topla, sonra öğrendiğin her şeyi birleştir.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "The base is open! KEŞFET-1 needs its explorer at the launch center.": {
+  "tr": "Üs açıldı! KEŞFET-1, kâşifini fırlatma merkezinde bekliyor.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "The KEŞFET-1 Mission": {
+  "tr": "KEŞFET-1 Görevi",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Launch Center": {
+  "tr": "Fırlatma Merkezi",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Recover the spacecraft components and the K–Ş–F launch code. Your final algorithm will bring KAŞİF to KEŞFET-1!": {
+  "tr": "Uzay aracının parçalarını ve K–Ş–F fırlatma kodunu topla. Son algoritman KAŞİF’i KEŞFET-1’e ulaştıracak!",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "KAŞİF… can you hear me? We need your help… Level 2: Inventor unlocked!": {
+  "tr": "KAŞİF… beni duyuyor musun? Yardımına ihtiyacımız var… Seviye 2: Mucit açıldı!",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Level 1 – EXPLORER": {
+  "tr": "Seviye 1 – KAŞİF",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Ages 4–7": {
+  "tr": "4–7 yaş",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Directions, sequencing, algorithms": {
+  "tr": "Yön, sıralama, algoritma",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Level 2 – INVENTOR": {
+  "tr": "Seviye 2 – MUCİT",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Ages 7–10": {
+  "tr": "7–10 yaş",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Turning, sequencing, debugging": {
+  "tr": "Dönüşler, sıralama, hata ayıklama",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Older path: Forward + Turn blocks": {
+  "tr": "Büyük yaş yolu: İleri + Dönüş blokları",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Level 3 – CODE MASTER": {
+  "tr": "Seviye 3 – KOD USTASI",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Ages 10–12+": {
+  "tr": "10–12+ yaş",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Loops, repetition, patterns": {
+  "tr": "Döngüler, tekrarlar, desenler",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Wake Up, KAŞİF!": {
+  "tr": "Uyan, KAŞİF!",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Choose Right once to reach the charging pad.": {
+  "tr": "Şarj alanına ulaşmak için bir kez Sağ seç.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "The First Journey": {
+  "tr": "İlk Yolculuk",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Put two Right commands in order.": {
+  "tr": "İki Sağ komutunu sıraya koy.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "The Long Corridor": {
+  "tr": "Uzun Koridor",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Follow a sequence of four Right commands.": {
+  "tr": "Dört Sağ komutundan oluşan bir sıra oluştur.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "The Energy Crystal": {
+  "tr": "Enerji Kristali",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Drive onto your first crystal, then use Collect crystal before the exit.": {
+  "tr": "İlk kristalin üzerine sür, sonra çıkıştan önce Kristali topla bloğunu kullan.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Escape from the Laboratory": {
+  "tr": "Laboratuvardan Çıkış",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Collect two crystals and complete laboratory training.": {
+  "tr": "İki kristali topla ve laboratuvar eğitimini tamamla.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Right Route": {
+  "tr": "Sağ Rota",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Choose right, then down, to follow the L-shaped route.": {
+  "tr": "L şeklindeki rotayı izlemek için sağ ve aşağı komutlarını seç.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Left Route": {
+  "tr": "Sol Rota",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Choose up, then right, to reach the path above KAŞİF.": {
+  "tr": "KAŞİF’in üstündeki yola ulaşmak için yukarı ve sağ komutlarını seç.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Around the Corner": {
+  "tr": "Köşeyi Dön",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Combine direct up, right, down, and left commands.": {
+  "tr": "Yukarı, sağ, aşağı ve sol komutlarını doğrudan birleştir.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Crystal Path": {
+  "tr": "Kristal Yolu",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Choose direct directions to reach and collect both crystals.": {
+  "tr": "İki kristale ulaşıp toplamak için doğrudan yönleri seç.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Training Course": {
+  "tr": "Eğitim Parkuru",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Find your way through the first training maze.": {
+  "tr": "İlk eğitim labirentinde yolunu bul.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "There’s a Rock in My Way!": {
+  "tr": "Yolumda Bir Kaya Var!",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Choose directions around the rock that blocks the direct route.": {
+  "tr": "Düz yolu kapatan kayanın etrafından yönlerle dolaş.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Two Paths": {
+  "tr": "İki Yol",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Inspect both paths: one ends at a rock wall.": {
+  "tr": "İki yolu incele: biri kaya duvarında bitiyor.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Don’t Forget the Crystal": {
+  "tr": "Kristali Unutma",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "The exit is nearby, but a perfect mission takes the crystal detour.": {
+  "tr": "Çıkış yakında ama kusursuz bir görev için kristalli yoldan dolaş.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Rock Maze": {
+  "tr": "Kaya Labirenti",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Plan every corner before running your maze algorithm.": {
+  "tr": "Labirent algoritmanı çalıştırmadan önce her köşeyi planla.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "The Lost Energy Crystals": {
+  "tr": "Kayıp Enerji Kristalleri",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Discover three crystals, and press the route console when you reach it.": {
+  "tr": "Üç kristali keşfet ve rotadaki konsola ulaştığında düğmeye bas.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "I’m Running Out of Energy!": {
+  "tr": "Enerjim Azalıyor!",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Every directional move costs one energy; changing direction costs nothing.": {
+  "tr": "Her yön komutu bir enerji harcar; yön değiştirmek enerji harcamaz.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Charging Station": {
+  "tr": "Şarj İstasyonu",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Reach the battery first: your starting charge cannot reach the crystal.": {
+  "tr": "Önce pile ulaş: başlangıç enerjin kristale yetmiyor.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Which Path Is Shorter?": {
+  "tr": "Hangi Yol Daha Kısa?",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Choose the short route; the long route needs more than five energy.": {
+  "tr": "Kısa yolu seç; uzun yol beşten fazla enerji gerektiriyor.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Crystal or Energy?": {
+  "tr": "Kristal mi, Enerji mi?",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "A direct exit earns one star. Find the battery to collect the crystal too.": {
+  "tr": "Doğrudan çıkış bir yıldız kazandırır. Kristali de toplamak için pili bul.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Plan battery stops through the crystal-filled energy center.": {
+  "tr": "Kristallerle dolu enerji merkezinde pil duraklarını planla.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "The Locked Door": {
+  "tr": "Kilitli Kapı",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Collect the gold key; its door opens when you drive into it.": {
+  "tr": "Altın anahtarı topla; kapısına ilerlediğinde kapı açılır.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Find the Key": {
+  "tr": "Anahtarı Bul",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Retrieve the key below you before approaching the locked door.": {
+  "tr": "Kilitli kapıya gitmeden önce altındaki anahtarı al.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "The Wrong Path": {
+  "tr": "Yanlış Yol",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "The key is in a side corridor. Plan your return to the door.": {
+  "tr": "Anahtar yan koridorda. Kapıya geri dönüşünü planla.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Two Keys": {
+  "tr": "İki Anahtar",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Collect the gold and blue keys to unlock their matching doors.": {
+  "tr": "Altın ve mavi anahtarları toplayıp eşleşen kapıları aç.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Escape from the Robot Base": {
+  "tr": "Robot Üssünden Kaçış",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Combine crystals, a key, a locked door, and battery stops.": {
+  "tr": "Kristalleri, anahtarı, kilitli kapıyı ve pil duraklarını birleştir.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "The Rocket Component": {
+  "tr": "Roket Parçası",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Recover the spacecraft component before delivering it to the base.": {
+  "tr": "Uzay aracı parçasını bul ve üsse teslim et.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Rocket component": {
+  "tr": "Roket parçası",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Energy Module": {
+  "tr": "Enerji Modülü",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Use two battery stops to recover and deliver the energy module.": {
+  "tr": "Enerji modülünü alıp teslim etmek için iki pil durağını kullan.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Energy module": {
+  "tr": "Enerji modülü",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Navigation Module": {
+  "tr": "Navigasyon Modülü",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Explore the larger map and return with the navigation module.": {
+  "tr": "Büyük haritayı keşfet ve navigasyon modülüyle geri dön.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Navigation module": {
+  "tr": "Navigasyon modülü",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Find the Launch Code": {
+  "tr": "Fırlatma Kodunu Bul",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Collect all three K–Ş–F code fragments to unlock the Launch Center.": {
+  "tr": "Fırlatma Merkezi’ni açmak için K–Ş–F kodunun üç parçasını da topla.",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "KEŞFET-1: Launch Mission": {
+  "tr": "KEŞFET-1: Fırlatma Görevi",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "Crystal → key → door → battery → KEŞFET-1. At the rocket, use LAUNCH!": {
+  "tr": "Kristal → anahtar → kapı → pil → KEŞFET-1. Rokette FIRLAT komutunu kullan!",
+  "files": [
+   "levels.js"
+  ]
+ },
+ "First Steps": {
+  "tr": "İlk Adımlar",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "Down the Canyon": {
+  "tr": "Kanyondan Aşağı",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "First Turn": {
+  "tr": "İlk Dönüş",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "Canyon Corner": {
+  "tr": "Kanyon Köşesi",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "Robot’s Right": {
+  "tr": "Robotun Sağı",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "Over the Ridge": {
+  "tr": "Tepenin Ötesi",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "About Turn": {
+  "tr": "Geri Dönüş",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "U-Turn Valley": {
+  "tr": "U Dönüşü Vadisi",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "Crater Stairs": {
+  "tr": "Krater Merdiveni",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "Zigzag Ridge": {
+  "tr": "Zikzak Sırt",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "Spiral Base": {
+  "tr": "Sarmal Üs",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "Launch Pad": {
+  "tr": "Fırlatma Rampası",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "KAŞİF is already facing the crystal. How many Forward blocks will get him there?": {
+  "tr": "KAŞİF zaten kristale bakıyor. Oraya kaç İlerle bloğu götürür?",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "See which way KAŞİF is looking? Count the tiles to the crystal, then go forward!": {
+  "tr": "KAŞİF’in nereye baktığını görüyor musun? Kristale kadar kareleri say, sonra ilerle!",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "KAŞİF only goes the way he is looking. Turn him to face the road, then go forward!": {
+  "tr": "KAŞİF sadece baktığı yöne gider. Onu yola çevir, sonra ilerle!",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "The road bends at the canyon. Go forward to the corner, then turn to follow the road.": {
+  "tr": "Yol kanyonda kıvrılıyor. Köşeye kadar ilerle, sonra yolu takip etmek için dön.",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "KAŞİF is facing you this time! Imagine you are standing in his place before you turn him.": {
+  "tr": "KAŞİF bu sefer sana bakıyor! Onu döndürmeden önce kendini onun yerinde hayal et.",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "Over the ridge! This road turns one way and then the other way.": {
+  "tr": "Tepenin ötesine! Bu yol önce bir yöne, sonra öbür yöne dönüyor.",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "Oh no, KAŞİF is looking the wrong way! How many turns does it take to face the other way?": {
+  "tr": "Eyvah, KAŞİF ters yöne bakıyor! Arkasını dönmek için kaç kez dönmesi gerekir?",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "U-Turn Valley: the road turns twice the same way.": {
+  "tr": "U Dönüşü Vadisi: yol iki kez aynı yöne dönüyor.",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "Careful, some roads lead nowhere. Find the one that really reaches the crystal.": {
+  "tr": "Dikkat, bazı yollar bir yere çıkmıyor. Kristale gerçekten ulaşanı bul.",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "Crater stairs! Go a tile, turn, go a tile, turn… Watch which way each turn goes.": {
+  "tr": "Krater merdiveni! Bir kare git, dön, bir kare git, dön… Her dönüşün hangi yöne olduğuna dikkat et.",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "Big steps this time! Each step is a few tiles forward and a turn.": {
+  "tr": "Bu sefer büyük basamaklar! Her basamak birkaç kare ilerleme ve bir dönüş.",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "Dead ends everywhere! Turn just where the road bends, not a tile too late.": {
+  "tr": "Her yerde çıkmaz yollar! Yol kıvrıldığı yerde dön, bir kare bile geç kalma.",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "Zigzag Ridge climbs over the top and comes back again. Imagine you are KAŞİF at every bend.": {
+  "tr": "Zikzak Sırt tepeyi aşıp yine iniyor. Her kıvrımda kendini KAŞİF’in yerinde hayal et.",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "The base is a spiral. The sides get shorter as you go in, so count every side!": {
+  "tr": "Üs bir sarmal. İçeri girdikçe kenarlar kısalıyor, her kenarı say!",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "Last mission! Read each block set and follow it with your finger. Only one gets KAŞİF to the crystal.": {
+  "tr": "Son görev! Her blok setini oku ve parmağınla takip et. KAŞİF’i kristale sadece biri götürür.",
+  "files": [
+   "mars-missions.js"
+  ]
+ },
+ "Let’s explore together! Look at the grass path and build a program that helps me reach our mission goal.": {
+  "tr": "Birlikte keşfedelim! Çim yolunu incele ve beni görevimizin hedefine ulaştıracak bir program hazırla.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "KAŞİF’s mission tip": {
+  "tr": "KAŞİF’in görev ipucu",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Ready for our first journey? Add one Forward block, then press Start to help me reach the charging pad!": {
+  "tr": "İlk yolculuğumuza hazır mısın? Bir İleri bloğu ekle, sonra Başla’ya basıp beni şarj alanına ulaştır!",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "The charging pad is a little farther away! Add one Forward block, then use + to choose 2 moves. Press Start to help me reach it.": {
+  "tr": "Şarj alanı biraz daha uzakta! Bir İleri bloğu ekle, ardından + ile hareket sayısını 2 yap. Başla’ya basıp beni oraya ulaştır.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "This corridor is longer! Count the grass tiles, then use Forward blocks to guide me all the way to the charging pad.": {
+  "tr": "Bu koridor daha uzun! Çim karelerini say, sonra İleri bloklarıyla beni şarj alanına kadar götür.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Our first energy crystal! Guide me onto it and use Collect crystal. Then keep going until we reach the exit.": {
+  "tr": "İlk enerji kristalimiz! Beni üzerine götürüp Kristali topla bloğunu kullan. Sonra çıkışa kadar ilerle.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Let’s finish our laboratory training! Stop on both energy crystals and use Collect crystal on each before guiding me to the exit.": {
+  "tr": "Laboratuvar eğitimini tamamlayalım! İki enerji kristalinin de üzerinde durup Kristali topla bloğunu kullan. Sonra beni çıkışa ulaştır.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Our training path has a corner! Follow the grass tiles around the bend and help me reach the exit without leaving the path.": {
+  "tr": "Eğitim yolumuzda bir köşe var! Çim karelerini izleyip köşeyi dön. Yoldan çıkmadan beni çıkışa ulaştır.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "The exit is on the path above me! Look for the corner and plan a route that stays on the grass tiles.": {
+  "tr": "Çıkış üstümdeki yolda! Köşeyi bul ve çim karelerinden ayrılmadan beni çıkışa götürecek bir rota hazırla.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "There are several corners this time! Trace the grass path with your eyes, then put the direction blocks in order to reach the exit.": {
+  "tr": "Bu kez birkaç köşe var! Çim yolunu gözlerinle takip et, sonra çıkışa ulaşmak için yön bloklarını sıraya koy.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Two energy crystals are waiting along this winding path! Use Collect crystal while I stand on each one, then guide me to the exit.": {
+  "tr": "Kıvrımlı yolda iki enerji kristali bizi bekliyor! Her birinin üzerinde Kristali topla bloğunu kullan, sonra beni çıkışa ulaştır.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Let’s complete the training maze! Find the energy crystal, use Collect crystal on its tile, and follow the path to the exit.": {
+  "tr": "Eğitim labirentini tamamlayalım! Enerji kristalini bul, karesinde Kristali topla bloğunu kullan ve yolu izleyerek çıkışa ulaş.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "A rock blocks the direct route! Find a safe way around it on the grass path and help me reach the exit.": {
+  "tr": "Bir kaya düz yolu kapatıyor! Çim yolunda kayanın etrafından güvenle dolaşabileceğimiz bir rota bul ve beni çıkışa ulaştır.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Which path reaches the exit? Check where each path ends before you start, so I don’t get stuck at a rock wall!": {
+  "tr": "Hangi yol çıkışa ulaşıyor? Başlamadan önce yolların sonuna bak. Böylece kaya duvarında kalmadan çıkışa ulaşabilirim!",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "The exit is close, but let’s bring the energy crystal too! Take its path and use Collect crystal before finishing our journey.": {
+  "tr": "Çıkış yakında ama enerji kristalini de alalım! Kristalli yoldan dolaş ve yolculuğu bitirmeden önce Kristali topla bloğunu kullan.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "This rock maze needs a careful plan! Follow every corner on the grass path and build a program that brings me to the exit.": {
+  "tr": "Bu kaya labirenti dikkatli bir plan istiyor! Çim yolundaki her köşeyi izle ve beni çıkışa ulaştıran bir program hazırla.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Let’s find all three energy crystals! Use Collect crystal on each, and try Press button while I’m standing on the route console.": {
+  "tr": "Üç enerji kristalini de bulalım! Her birinde Kristali topla bloğunu kullan. Yol konsolunun üzerinde de Düğmeye bas bloğunu dene.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "My charge is limited now! Each move uses one energy. Count the path and help me reach the exit before my energy runs out.": {
+  "tr": "Artık enerjim sınırlı! Her hareket bir enerji harcıyor. Yolun karelerini say ve enerjim bitmeden beni çıkışa ulaştır.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "I need a recharge! Drive onto the battery before my energy runs out, use Collect crystal on the crystal, then reach the exit.": {
+  "tr": "Şarja ihtiyacım var! Enerjim bitmeden pilin üzerine git. Kristalde Kristali topla bloğunu kullan, sonra çıkışa ulaş.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Which route saves my energy? Compare the paths and choose the shorter one so I have enough charge to reach the exit.": {
+  "tr": "Hangi rota enerjimi korur? Yolları karşılaştır ve kısa olanı seç. Böylece çıkışa ulaşmak için yeterli şarjım kalır.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Can we bring the crystal home too? Find a battery stop, use Collect crystal on the crystal, and keep enough energy for the exit.": {
+  "tr": "Kristali de yanımıza alabilir miyiz? Bir pil durağı bul, kristalde Kristali topla bloğunu kullan ve çıkış için yeterli enerji bırak.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "The energy center has crystals and charging stops! Plan visits to the batteries, use Collect crystal on each crystal, and reach the exit.": {
+  "tr": "Enerji merkezinde kristaller ve şarj durakları var! Pil duraklarını planla, her kristalde Kristali topla bloğunu kullan ve çıkışa ulaş.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "A locked door guards the exit! Drive onto the gold key first. Then I can open its matching door by moving onto it.": {
+  "tr": "Kilitli kapı çıkışı koruyor! Önce altın anahtarın üzerine git. Sonra eşleşen kapının üzerine ilerleyerek kapıyı açabilirim.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "We need the key before that locked door! Explore the side path, pick up the key by driving onto it, then return to the exit route.": {
+  "tr": "Kilitli kapıdan önce anahtarı bulmalıyız! Yan yolu keşfet, anahtarın üzerine giderek onu al, sonra çıkış yoluna geri dön.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "The key is hiding in a side corridor! Plan the trip there and back, then guide me through its door to the exit.": {
+  "tr": "Anahtar yan koridorda saklanıyor! Gidiş ve dönüş yolunu planla, sonra beni anahtarın açtığı kapıdan geçirip çıkışa ulaştır.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Two keys, two matching doors! Pick up the gold and blue keys before their doors, and help me make it through the base.": {
+  "tr": "İki anahtar, iki eşleşen kapı! Kapılara gelmeden altın ve mavi anahtarları al, sonra beni üssün içinden geçirip çıkışa ulaştır.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Let’s escape the robot base! Use Collect crystal on the crystals, find the key before its door, and recharge at batteries along the way.": {
+  "tr": "Robot üssünden çıkalım! Kristallerde Kristali topla bloğunu kullan, kapıdan önce anahtarı bul ve yol boyunca pillerle şarj ol.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "KEŞFET-1 needs its rocket component! Drive onto the part to pick it up, then deliver it to the exit before my energy runs out.": {
+  "tr": "KEŞFET-1’in roket parçasına ihtiyacı var! Parçanın üzerine giderek onu al, sonra enerjim bitmeden çıkışa teslim et.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Let’s recover the energy module for KEŞFET-1! Drive onto it to pick it up, and visit the batteries so we can deliver it safely.": {
+  "tr": "KEŞFET-1’in enerji modülünü bulalım! Üzerine giderek modülü al ve güvenle teslim edebilmek için yol üzerindeki pilleri kullan.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "The navigation module is somewhere on this map! Find it, recharge at batteries, and bring the module to the exit so KEŞFET-1 can navigate.": {
+  "tr": "Navigasyon modülü bu haritada bir yerde! Modülü bul, pillerle şarj ol ve KEŞFET-1’in yolunu bulabilmesi için modülü çıkışa getir.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "We need all three K–Ş–F code fragments! Drive onto each letter, recharge when needed, then bring the complete launch code to the exit.": {
+  "tr": "K–Ş–F kodunun üç parçası da gerekli! Her harfin üzerine git, gerektiğinde şarj ol ve tamamlanan fırlatma kodunu çıkışa getir.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Launch time! Use Collect crystal, then visit the key, its door, and the battery in that order. At KEŞFET-1, use Launch!": {
+  "tr": "Fırlatma zamanı! Kristali topla bloğunu kullan; sonra sırayla anahtara, kapısına ve pile git. KEŞFET-1’e ulaşınca Fırlat bloğunu kullan!",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Help me reach the shiny crystal! Look where it is, add blocks under Start, then press Start.": {
+  "tr": "Parlak kristale ulaşmama yardım et! Nerede olduğuna bak, Başla’nın altına bloklar ekle, sonra Başla’ya bas.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Where is the crystal now? Look carefully, then build a path to it.": {
+  "tr": "Kristal şimdi nerede? Dikkatlice bak, sonra ona giden yolu kodla.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "The crystal moved again! Which way do I need to go?": {
+  "tr": "Kristal yine yer değiştirdi! Hangi yöne gitmeliyim?",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "A longer path! Count the grass tiles between me and the crystal.": {
+  "tr": "Daha uzun bir yol! Benimle kristal arasındaki çim karelerini say.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "The path turns a corner! Follow the grass with your finger first.": {
+  "tr": "Yol köşe dönüyor! Önce çimleri parmağınla takip et.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Another corner! Where does the grass change direction?": {
+  "tr": "Bir köşe daha! Çimler nerede yön değiştiriyor?",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "The path zigzags! Plan it piece by piece.": {
+  "tr": "Yol zikzak yapıyor! Her parçasını tek tek planla.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Another zigzag! Watch where the grass changes direction.": {
+  "tr": "Bir zikzak daha! Çimlerin nerede yön değiştirdiğine dikkat et.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Something blocks the short way! Can you find a way around it?": {
+  "tr": "Kısa yolu bir engel kapatıyor! Etrafından dolaşan bir yol bulabilir misin?",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "A long winding path! Count the grass tiles in each part before you build.": {
+  "tr": "Uzun ve kıvrımlı bir yol! Kodlamadan önce her parçadaki çim karelerini say.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Look for the way around the obstacle to reach the goal.": {
+  "tr": "Hedefe ulaşmak için engelin etrafından dolaşan yolu ara.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Something is in the way again! Which side is open?": {
+  "tr": "Yine bir engel var! Hangi taraf açık?",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Wow, this path is long! Count carefully: every tile needs a block.": {
+  "tr": "Vay, bu yol çok uzun! Dikkatlice say: her kare bir blok ister.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Count the tiles in each part of the path. Watch out for the extra tile at the corner!": {
+  "tr": "Yolun her parçasındaki kareleri say. Köşedeki fazla kareye dikkat et!",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "The rocket is waiting! Count the steps in each part, and do not go too far.": {
+  "tr": "Roket bizi bekliyor! Her parçadaki adımları say ve fazla ileri gitme.",
+  "files": [
+   "mission-companion.js"
+  ]
+ },
+ "Your mission journey": {
+  "tr": "Görev yolculuğun",
+  "files": [
+   "mission-road.js"
+  ]
+ },
+ "Mission {x} / {x}": {
+  "tr": "Görev {x} / {x}",
+  "files": [
+   "mission-road.js"
+  ]
+ },
+ "{x} / {x} complete": {
+  "tr": "{x} / {x} tamamlandı",
+  "files": [
+   "mission-road.js"
+  ]
+ },
+ "completed, {x} {x}": {
+  "tr": "tamamlandı, {x} yıldız",
+  "files": [
+   "mission-road.js"
+  ]
+ },
+ "completed": {
+  "tr": "tamamlandı",
+  "files": [
+   "mission-road.js"
+  ]
+ },
+ "not completed": {
+  "tr": "tamamlanmadı",
+  "files": [
+   "mission-road.js"
+  ]
+ },
+ "Mission {x}, {x}, current mission": {
+  "tr": "Görev {x}, {x}, şu anki görev",
+  "files": [
+   "mission-road.js"
+  ]
+ },
+ "Mission {x}, {x}": {
+  "tr": "Görev {x}, {x}",
+  "files": [
+   "mission-road.js"
+  ]
+ },
+ "Guide KAŞİF along the grass to the goal: {x}.": {
+  "tr": "KAŞİF’i çimenlerden hedefe götür: {x}.",
+  "files": [
+   "opening-missions.js"
+  ]
+ },
+ "Earth is the only planet we know of that has life on it.": {
+  "tr": "Dünya, üzerinde canlılar olduğunu bildiğimiz tek gezegen.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "About seven tenths of Earth is covered by water.": {
+  "tr": "Dünya’nın yaklaşık onda yedisi suyla kaplı.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Earth spins round once a day, and that gives us day and night!": {
+  "tr": "Dünya günde bir kez döner ve bize gece ile gündüzü verir!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Earth takes 365 days, one whole year, to travel around the Sun!": {
+  "tr": "Dünya, Güneş’in etrafını 365 günde, yani tam bir yılda dolaşır!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "The Moon is about 384 thousand kilometres away from Earth.": {
+  "tr": "Ay, Dünya’dan yaklaşık 384 bin kilometre uzakta.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Light from the Sun takes about 8 minutes to reach Earth.": {
+  "tr": "Güneş’in ışığı Dünya’ya yaklaşık 8 dakikada ulaşır.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Mount Everest is the tallest mountain on Earth: almost 9 kilometres high!": {
+  "tr": "Everest, Dünya’nın en yüksek dağı: neredeyse 9 kilometre!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "The Pacific Ocean is bigger than all of Earth’s land put together!": {
+  "tr": "Pasifik Okyanusu, Dünya’daki bütün karaların toplamından daha büyük!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Only about one fifth of the air we breathe is oxygen; most of it is nitrogen!": {
+  "tr": "Soluduğumuz havanın sadece beşte biri oksijen, çoğu ise azot!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Earth is about four and a half billion years old!": {
+  "tr": "Dünya yaklaşık dört buçuk milyar yaşında!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Earth races around the Sun at about 30 kilometres every second!": {
+  "tr": "Dünya, Güneş’in etrafında saniyede yaklaşık 30 kilometre hızla yol alır!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Earth acts like a giant magnet, so a compass always points north!": {
+  "tr": "Dünya dev bir mıknatıs gibidir, bu yüzden pusula hep kuzeyi gösterir!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Earth is the biggest of the four rocky planets.": {
+  "tr": "Dünya, dört kayalık gezegenin en büyüğü.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Earth is the third planet from the Sun.": {
+  "tr": "Dünya, Güneş’e en yakın üçüncü gezegen.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "About one million Earths could fit inside the Sun!": {
+  "tr": "Güneş’in içine yaklaşık bir milyon Dünya sığar!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Mars looks red because its dust is full of rust.": {
+  "tr": "Mars kırmızı görünür, çünkü tozu pas doludur.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Mars is only about half as wide as Earth.": {
+  "tr": "Mars, Dünya’nın sadece yaklaşık yarısı genişliğinde.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "A day on Mars is a little longer than ours: about 24 hours and 40 minutes.": {
+  "tr": "Mars’ta bir gün bizimkinden biraz uzun: yaklaşık 24 saat 40 dakika.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "A year on Mars lasts 687 Earth days, almost two of our years!": {
+  "tr": "Mars’ta bir yıl 687 Dünya günü, yani neredeyse bizim iki yılımız sürer!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Olympus Mons on Mars is the biggest volcano in the Solar System!": {
+  "tr": "Mars’taki Olympus Dağı, Güneş Sistemi’nin en büyük yanardağı!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Mars has two tiny moons, called Phobos and Deimos.": {
+  "tr": "Mars’ın Phobos ve Deimos adında iki minik ayı var.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "On average, Mars is about 225 million kilometres away from Earth.": {
+  "tr": "Mars, Dünya’dan ortalama 225 milyon kilometre uzakta.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "A rocket takes about seven months to fly from Earth to Mars.": {
+  "tr": "Bir roket Dünya’dan Mars’a yaklaşık yedi ayda uçar.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "On Mars you would weigh only about one third of what you weigh on Earth!": {
+  "tr": "Mars’ta Dünya’daki ağırlığının sadece üçte biri kadar olurdun!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Mars is very cold: about minus 60 degrees on average!": {
+  "tr": "Mars çok soğuk: ortalama eksi 60 derece civarında!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Robot rovers like Curiosity and Perseverance drive around Mars, just like me!": {
+  "tr": "Curiosity ve Perseverance gibi gezgin robotlar Mars’ta dolaşıyor, tıpkı benim gibi!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Dust storms on Mars can grow so big that they cover the whole planet.": {
+  "tr": "Mars’taki toz fırtınaları bütün gezegeni kaplayacak kadar büyüyebilir.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "The giant canyon on Mars, Valles Marineris, is about 4 thousand kilometres long!": {
+  "tr": "Mars’taki dev kanyon Valles Marineris, yaklaşık 4 bin kilometre uzunluğunda!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Sunsets on Mars look blue!": {
+  "tr": "Mars’ta gün batımı mavi görünür!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Mars has ice caps at its north and south poles.": {
+  "tr": "Mars’ın kuzey ve güney kutuplarında buz örtüleri var.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Neptune is the farthest planet from the Sun.": {
+  "tr": "Neptün, Güneş’ten en uzak gezegen.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Neptune is about four and a half billion kilometres from the Sun.": {
+  "tr": "Neptün, Güneş’ten yaklaşık dört buçuk milyar kilometre uzakta.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "One year on Neptune lasts about 165 Earth years!": {
+  "tr": "Neptün’de bir yıl yaklaşık 165 Dünya yılı sürer!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Neptune has the fastest winds in the Solar System: more than 2 thousand kilometres an hour!": {
+  "tr": "Neptün’de Güneş Sistemi’nin en hızlı rüzgârları eser: saatte 2 bin kilometreden fazla!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Neptune is an ice giant with no solid ground to stand on!": {
+  "tr": "Neptün, üzerinde durulacak sağlam zemini olmayan bir buz devi!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Neptune looks blue because of a gas called methane.": {
+  "tr": "Neptün, metan adlı bir gaz yüzünden mavi görünür.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "About 57 Earths could fit inside Neptune!": {
+  "tr": "Neptün’ün içine yaklaşık 57 Dünya sığar!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "A day on Neptune lasts only about 16 hours.": {
+  "tr": "Neptün’de bir gün sadece yaklaşık 16 saat sürer.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Neptune has thin, dark rings around it.": {
+  "tr": "Neptün’ün etrafında ince, koyu renkli halkalar var.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Neptune’s biggest moon, Triton, goes around it backwards!": {
+  "tr": "Neptün’ün en büyük ayı Triton, onun etrafında ters yönde döner!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Triton is one of the coldest places we know: about minus 235 degrees!": {
+  "tr": "Triton, bildiğimiz en soğuk yerlerden biri: yaklaşık eksi 235 derece!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Neptune was found with maths before anyone saw it in a telescope!": {
+  "tr": "Neptün, teleskopla görülmeden önce matematikle bulundu!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Only one spacecraft has ever visited Neptune: Voyager 2, in 1989.": {
+  "tr": "Neptün’ü bugüne kadar sadece bir uzay aracı ziyaret etti: 1989’da Voyager 2.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Sunlight takes about four hours to reach Neptune.": {
+  "tr": "Güneş ışığı Neptün’e yaklaşık dört saatte ulaşır.",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Neptune has more than a dozen moons!": {
+  "tr": "Neptün’ün bir düzineden fazla ayı var!",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Did you know? ": {
+  "tr": "Biliyor muydun? ",
+  "files": [
+   "planet-facts.js"
+  ]
+ },
+ "Skip": {
+  "tr": "Geç",
+  "files": [
+   "rocket-trip.js"
+  ]
+ },
+ "Liftoff!": {
+  "tr": "Kalkış!",
+  "files": [
+   "rocket-trip.js",
+   "story-script.js"
+  ]
+ },
+ "Earth": {
+  "tr": "Dünya",
+  "files": [
+   "rocket-trip.js"
+  ]
+ },
+ "Neptune": {
+  "tr": "Neptün",
+  "files": [
+   "rocket-trip.js"
+  ]
+ },
+ "KAŞİF wakes up": {
+  "tr": "KAŞİF uyanıyor",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Training complete": {
+  "tr": "Eğitim tamamlandı",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "The rocket wakes up": {
+  "tr": "Roket uyanıyor",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "To be continued: Level 2 — INVENTOR": {
+  "tr": "Devam edecek: Seviye 2 — MUCİT",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "KEŞFET LAB systems online. A new coding instructor has arrived!": {
+  "tr": "KEŞFET LAB sistemleri açık. Yeni bir kodlama eğitmeni geldi!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Bzzt… beep! Hello? Oh! Hi there! Are you my new teacher?": {
+  "tr": "Bzzt… bip! Merhaba? Aa! Selam! Yeni öğretmenim sen misin?",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Yes! I’m your teacher.": {
+  "tr": "Evet! Senin öğretmeninim.",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Hi KAŞİF! Let’s go!": {
+  "tr": "Merhaba KAŞİF! Hadi başlayalım!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Yay! I have the best teacher in the whole lab!": {
+  "tr": "Yaşasın! Bütün laboratuvarın en iyi öğretmeni benim öğretmenim!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Wheee! I love your energy!": {
+  "tr": "Yihuu! Enerjine bayıldım!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "I can move my tracks… but I don’t know where to go!": {
+  "tr": "Paletlerimi oynatabiliyorum… ama nereye gideceğimi bilmiyorum!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "The KEŞFET-1 rocket needs energy crystals to launch. They are scattered all the way to the launch pad.": {
+  "tr": "KEŞFET-1 roketinin kalkmak için enerji kristallerine ihtiyacı var. Kristaller fırlatma alanına kadar her yere dağılmış.",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Then teach me to code, step by step, and we’ll bring them home!": {
+  "tr": "O zaman bana adım adım kodlamayı öğret, kristalleri birlikte toplayalım!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "I moved! My very first step. Thank you, teacher!": {
+  "tr": "Hareket ettim! İlk adımım! Teşekkürler öğretmenim!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Up, down, left, right… I’m learning my directions!": {
+  "tr": "Yukarı, aşağı, sol, sağ… Yönleri öğreniyorum!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "A code is a list of steps. We are writing lists together!": {
+  "tr": "Kod, adımlardan oluşan bir listedir. Birlikte liste yazıyoruz!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "My tracks feel stronger after every mission!": {
+  "tr": "Her görevden sonra paletlerim daha da güçleniyor!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Fresh air! Well… fresh air for my sensors.": {
+  "tr": "Temiz hava! Yani… sensörlerim için temiz hava.",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "So many signposts! Good thing you know the way.": {
+  "tr": "Ne çok tabela var! İyi ki yolu sen biliyorsun.",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Did you see that? I turned the corner perfectly!": {
+  "tr": "Gördün mü? Köşeyi kusursuz döndüm!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "More crystals! The rocket is going to love these.": {
+  "tr": "Daha fazla kristal! Roket bunlara bayılacak.",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Whoa, the valley is huge! Look at all those rocks.": {
+  "tr": "Vay, vadi kocaman! Şu kayalara bak.",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "A wall of rocks! Your code found the way around it.": {
+  "tr": "Kayalardan bir duvar! Kodun etrafından dolaşmanın yolunu buldu.",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Only a few crystals left. I can hear the rocket humming!": {
+  "tr": "Sadece birkaç kristal kaldı. Roketin uğultusunu duyabiliyorum!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "One more mission. The launch pad is right up the path!": {
+  "tr": "Bir görev daha! Fırlatma alanı yolun hemen yukarısında!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Another mission done. You’re a great teacher!": {
+  "tr": "Bir görev daha bitti. Harika bir öğretmensin!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Step by step, we’re getting closer to the rocket!": {
+  "tr": "Adım adım rokete yaklaşıyoruz!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "My circuits are buzzing. Let’s keep going!": {
+  "tr": "Devrelerim vızıldıyor. Devam edelim!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Training complete! KAŞİF can now follow an algorithm.": {
+  "tr": "Eğitim tamamlandı! KAŞİF artık bir algoritmayı takip edebilir.",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "An al-go-rith-m… Teacher, what is that again?": {
+  "tr": "Al-go-rit-ma… Öğretmenim, o neydi?",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Steps in the right order!": {
+  "tr": "Doğru sırada adımlar!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "A robot snack?": {
+  "tr": "Robot atıştırmalığı mı?",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Exactly! Steps in the right order. I remember now!": {
+  "tr": "Aynen öyle! Doğru sırada adımlar. Şimdi hatırladım!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Ha ha! Robots don’t eat snacks. An algorithm means steps in the right order!": {
+  "tr": "Ha ha! Robotlar atıştırmalık yemez. Algoritma, doğru sırada adımlar demek!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Five crystals collected. Next stop: the training yard!": {
+  "tr": "Beş kristal toplandı. Sıradaki durak: eğitim alanı!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Let’s go and learn new directions outside!": {
+  "tr": "Hadi dışarıda yeni yönler öğrenelim!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Crystal energy rising! The KEŞFET-1 rocket is waking up.": {
+  "tr": "Kristal enerjisi yükseliyor! KEŞFET-1 roketi uyanıyor.",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Our last stop is Discovery Valley. Rocks, trees and hidden crystals!": {
+  "tr": "Son durağımız Keşif Vadisi. Kayalar, ağaçlar ve saklı kristaller!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "We can do it!": {
+  "tr": "Başarabiliriz!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "I’m a little nervous.": {
+  "tr": "Biraz heyecanlıyım.",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Yes! We are a team!": {
+  "tr": "Evet! Biz bir takımız!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Me too! But we’ll go step by step, together.": {
+  "tr": "Ben de! Ama adım adım, birlikte gideceğiz.",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "All energy crystals delivered. KEŞFET-1 is ready for launch!": {
+  "tr": "Tüm enerji kristalleri teslim edildi. KEŞFET-1 fırlatmaya hazır!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "We did it! You taught me to code all the way here!": {
+  "tr": "Başardık! Bana buraya kadar kodlamayı sen öğrettin!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Start the countdown!": {
+  "tr": "Geri sayımı başlat!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Three… two… one…": {
+  "tr": "Üç… iki… bir…",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Liftoff! See you on the next adventure, teacher!": {
+  "tr": "Kalkış! Bir sonraki macerada görüşürüz öğretmenim!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "All the crystals are in! Next stop: Mars!": {
+  "tr": "Bütün kristaller tamam! Sıradaki durak: Mars!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "All the crystals are in! Next stop: Neptune!": {
+  "tr": "Bütün kristaller tamam! Sıradaki durak: Neptün!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Look at all the stars! Mars, here we come!": {
+  "tr": "Şu yıldızlara bak! Mars, geliyoruz!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Neptune is very far away. Hold on tight!": {
+  "tr": "Neptün çok uzakta. Sıkı tutun!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Touchdown! Hello, Mars!": {
+  "tr": "İniş tamam! Merhaba Mars!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Touchdown! Hello, icy Neptune!": {
+  "tr": "İniş tamam! Merhaba buz gibi Neptün!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "We made it to Mars! The roads here are much longer, so I learned a new trick: I can repeat a move!": {
+  "tr": "Mars’a vardık! Buradaki yollar çok daha uzun, o yüzden yeni bir numara öğrendim: bir hareketi tekrarlayabiliyorum!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Brr, we made it to Neptune! It is icy and blue here, and the roads are really long, so I learned a new trick: I can repeat moves!": {
+  "tr": "Brr, Neptün’e vardık! Burası buz gibi ve masmavi. Yollar çok uzun, o yüzden yeni bir numara öğrendim: hareketleri tekrarlayabiliyorum!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Here I go!": {
+  "tr": "İşte gidiyorum!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Crystal collected!": {
+  "tr": "Kristal toplandı!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Shiny!": {
+  "tr": "Pırıl pırıl!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Oops! Something is in the way.": {
+  "tr": "Hop! Yolda bir engel var.",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Ouch! Let’s try another route.": {
+  "tr": "Ay! Başka bir rota deneyelim.",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Hmm, I stopped before the goal.": {
+  "tr": "Hmm, hedefe varmadan durdum.",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "We did it!": {
+  "tr": "Başardık!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Woo-hoo! Mission complete!": {
+  "tr": "Yuppi! Görev tamam!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Three stars! You are a real coder!": {
+  "tr": "Üç yıldız! Sen gerçek bir kodlayıcısın!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Wow, perfect code! I am so proud of you!": {
+  "tr": "Vay, kusursuz kod! Seninle gurur duyuyorum!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Yes! Another crystal for our collection!": {
+  "tr": "Evet! Koleksiyonumuza bir kristal daha!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "We could have gotten more stars! Is that really your true potential?": {
+  "tr": "Daha fazla yıldız toplayabilirdik! Gerçek potansiyelin bu mu sence?",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Not bad! But I know you can do even better. Shall we try again?": {
+  "tr": "Fena değil! Ama daha da iyisini yapabileceğini biliyorum. Tekrar deneyelim mi?",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Hmm, a star is still missing. A real coder never gives up!": {
+  "tr": "Hmm, hâlâ eksik bir yıldız var. Gerçek bir kodlayıcı asla pes etmez!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "We made it! But I bet we can do it even better. Let’s find the best way together!": {
+  "tr": "Başardık! Ama bahse girerim daha da iyisini yapabiliriz. En iyi yolu birlikte bulalım!",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Three shiny stars are waiting for us! One more try?": {
+  "tr": "Üç parlak yıldız bizi bekliyor! Bir kez daha deneyelim mi?",
+  "files": [
+   "story-script.js"
+  ]
+ },
+ "Exit full screen": {
+  "tr": "Tam ekrandan çık",
+  "files": [
+   "tablet.js"
+  ]
+ },
+ "Full screen": {
+  "tr": "Tam ekran",
+  "files": [
+   "tablet.js"
+  ]
+ }
+}
