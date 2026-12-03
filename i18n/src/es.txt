@@ -246,7 +246,7 @@
 245	La espiral de hielo se hace más corta hacia dentro. Cuenta cada lado antes de construir.
 246	¡Estación Neptuno! Encuentra la llave, abre la puerta y llega al cristal, con los menos bloques posibles.
 247	sin voz, solo texto
-248	KAŞİF solo habla en inglés y turco. En los demás idiomas, sus palabras aparecen como texto.
+248	KAŞİF solo habla en inglés, turco y rumano. En los demás idiomas, sus palabras aparecen como texto.
 249	Idioma
 250	El robot despierta
 251	Laboratorio KEŞFET

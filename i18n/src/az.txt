@@ -246,7 +246,7 @@
 245	Buz spiralı içəriyə doğru qısalır. Qurmazdan əvvəl hər tərəfi say.
 246	Neptun Stansiyası! Açarı tap, darvazanı aç və kristala mümkün qədər az blokla çat.
 247	səs yoxdur, yalnız mətn
-248	KAŞİF yalnız ingilis və türk dillərində danışır. Digər dillərdə onun sözləri mətn kimi görünür.
+248	KAŞİF yalnız ingilis, türk və rumın dillərində danışır. Digər dillərdə onun sözləri mətn kimi görünür.
 249	Dil
 250	Robot oyanır
 251	KEŞFET laboratoriyası

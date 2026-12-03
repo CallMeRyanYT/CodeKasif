@@ -8,20 +8,22 @@ const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'
 const keys = JSON.parse(read('i18n/keys.json'));
 const english = Object.values(keys);
 const TEXT_ONLY = LANGUAGES.filter(language => !language.voice).map(language => language.code);
+// Every language but English and Turkish (written in the code) has a dictionary, Romanian too.
+const DICTIONARY = LANGUAGES.map(language => language.code).filter(code => code !== 'en' && code !== 'tr');
 const dictionary = code => JSON.parse(read(`dist/lang/${code}.json`));
-for (const code of TEXT_ONLY) setDictionary(code, dictionary(code));
+for (const code of DICTIONARY) setDictionary(code, dictionary(code));
 
 test('The game has English, Turkish, Romanian and the text-only languages', () => {
   assert.deepEqual(LANGUAGES.map(language => language.code), ['en', 'tr', 'de', 'es', 'fr', 'it', 'pt', 'ro', 'ru', 'az', 'ar', 'zh']);
   assert.equal(languagePickerMarkup('ro').includes('Română'), true);
-  assert.deepEqual(LANGUAGES.filter(language => language.voice).map(language => language.code), ['en', 'tr']);
+  assert.deepEqual(LANGUAGES.filter(language => language.voice).map(language => language.code), ['en', 'tr', 'ro']);
   for (const code of TEXT_ONLY) assert.equal(hasVoice(code), false, code);
   assert.equal(isRtl('ar'), true);
   assert.equal(isRtl('de'), false);
 });
 
 test('Every language translates every text, keeping its {x} values', () => {
-  for (const code of TEXT_ONLY) {
+  for (const code of DICTIONARY) {
     const words = dictionary(code);
     for (const key of english) {
       assert.ok(Object.hasOwn(words, key), `${code} is missing “${key}”`);
@@ -40,7 +42,7 @@ test('Every English text in the game code has a translation key', async () => {
 });
 
 test('Texts with values find their own template and put the values in place', () => {
-  for (const code of TEXT_ONLY) {
+  for (const code of DICTIONARY) {
     const words = dictionary(code);
     for (const key of english.filter(text => text.includes('{x}'))) {
       if (key.replace(/\{x\}/g, '').replace(/[\s\W]/g, '').length < 3) continue;
@@ -73,10 +75,10 @@ test('The language button lists every language and crosses out the speaker where
   const options = html.match(/<button[^>]*class="lang-option[\s\S]*?<\/button>/g);
   assert.equal(options.length, LANGUAGES.length);
   for (const option of options) {
-    const voiced = /data-lang="(en|tr)"/.test(option);
+    const voiced = /data-lang="(en|tr|ro)"/.test(option);
     assert.equal(option.includes(MUTED_SPEAKER), !voiced, option.slice(0, 80));
   }
-  assert.match(html, /KAŞİF speaks only in English and Turkish/);
+  assert.match(html, /KAŞİF speaks only in English, Turkish and Romanian/);
   // The button itself shows the crossed speaker while a text-only language is chosen.
   const button = lang => languagePickerMarkup(lang).match(/<button[^>]*lang-picker-button[\s\S]*?<\/button>/)[0];
   assert.ok(button('de').includes(MUTED_SPEAKER));

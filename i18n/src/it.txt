@@ -246,7 +246,7 @@
 245	La spirale di ghiaccio si accorcia verso l'interno. Conta ogni lato prima di costruire.
 246	Stazione Nettuno! Trova la chiave, apri la porta e raggiungi il cristallo, con meno blocchi possibile.
 247	niente voce, solo testo
-248	KAŞİF parla solo inglese e turco. Nelle altre lingue le sue parole appaiono come testo.
+248	KAŞİF parla solo inglese, turco e rumeno. Nelle altre lingue le sue parole appaiono come testo.
 249	Lingua
 250	Il robot si sveglia
 251	Laboratorio KEŞFET

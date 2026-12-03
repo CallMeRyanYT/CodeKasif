@@ -63,8 +63,6 @@ test('Every scene and reaction refers to written lines in both languages, with v
   }
   for (const [id, line] of Object.entries(LINES)) {
     if (line.who === 'you') continue;
-    // Earth facts are all voiced; Mars and Neptune facts 4–15 wait for the next ElevenLabs quota.
-    if (/^fact-(mars|neptune)-(\d+)$/.test(id) && Number(id.split('-').pop()) > 3) continue;
     // Every language marked as voiced (Romanian once its files are made) needs every line.
     for (const lang of LANGUAGES.filter(language => language.voice).map(language => language.code)) assert.ok(existsSync(`dist${voicePath(id, lang)}`), `${lang} voice for ${id}`);
   }

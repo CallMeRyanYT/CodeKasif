@@ -1,6 +1,6 @@
 // The game's languages. English and Turkish are written inline in the code as
 // (English, Türkçe) pairs. KAŞİF's recorded voice exists for the languages marked
-// voice: true (Romanian gets it once its voice files are made: scripts/voices.mjs).
+// voice: true; Romanian's voice files are made from its dictionary by scripts/voices.mjs.
 // Every other language is a dictionary in /lang/<code>.json keyed by the English
 // text (scripts/i18n-extract.mjs lists them all). A text not yet translated shows
 // in English rather than not at all.
@@ -17,7 +17,7 @@ export const LANGUAGES = [
   { code: 'fr', name: 'Français' },
   { code: 'it', name: 'Italiano' },
   { code: 'pt', name: 'Português' },
-  { code: 'ro', name: 'Română' },
+  { code: 'ro', name: 'Română', voice: true },
   { code: 'ru', name: 'Русский' },
   { code: 'az', name: 'Azərbaycanca' },
   { code: 'ar', name: 'العربية', rtl: true },

@@ -881,12 +881,6 @@
    "app.js"
   ]
  },
- "Hint": {
-  "tr": "İpucu",
-  "files": [
-   "app.js"
-  ]
- },
  "Adventure board": {
   "tr": "Macera tahtası",
   "files": [
@@ -1516,8 +1510,8 @@
    "language-picker.js"
   ]
  },
- "KAŞİF speaks only in English and Turkish. In the other languages his words appear as text.": {
-  "tr": "KAŞİF yalnızca İngilizce ve Türkçe konuşur. Diğer dillerde sözleri yazı olarak görünür.",
+ "KAŞİF speaks only in English, Turkish and Romanian. In the other languages his words appear as text.": {
+  "tr": "KAŞİF yalnızca İngilizce, Türkçe ve Rumence konuşur. Diğer dillerde sözleri yazı olarak görünür.",
   "files": [
    "language-picker.js"
   ]

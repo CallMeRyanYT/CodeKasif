@@ -246,7 +246,7 @@
 245	Spirala de gheață devine mai scurtă cu cât intri mai adânc. Numără fiecare latură înainte să construiești.
 246	Stația Neptun! Găsește cheia, deschide poarta și ajungi la cristal, cu cât mai puține blocuri poți.
 247	fără voce, doar text
-248	KAŞİF vorbește doar în engleză și turcă. În celelalte limbi, cuvintele lui apar ca text.
+248	KAŞİF vorbește doar în engleză, turcă și română. În celelalte limbi, cuvintele lui apar ca text.
 249	Limbă
 250	Robotul se trezește
 251	Laboratorul KEŞFET

@@ -246,7 +246,7 @@
 245	Die Eisspirale wird nach innen immer kürzer. Zähl jede Seite, bevor du baust.
 246	Neptun-Station! Finde den Schlüssel, öffne das Tor und erreiche den Kristall – mit so wenigen Blöcken wie möglich.
 247	keine Stimme, nur Text
-248	KAŞİF spricht nur Englisch und Türkisch. In den anderen Sprachen erscheinen seine Worte als Text.
+248	KAŞİF spricht nur Englisch, Türkisch und Rumänisch. In den anderen Sprachen erscheinen seine Worte als Text.
 249	Sprache
 250	Der Roboter erwacht
 251	KEŞFET-Labor

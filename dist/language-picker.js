@@ -12,7 +12,7 @@ export function languagePickerMarkup(lang, { compact = false } = {}) {
   const say = (en, tr) => localize(en, tr, lang);
   const noVoice = say('no voice, text only', 'ses yok, yalnızca yazı');
   const items = LANGUAGES.map(language => `<button type="button" class="lang-option${language.code === current.code ? ' is-current' : ''}" role="menuitemradio" aria-checked="${language.code === current.code}" data-lang="${language.code}" lang="${language.code}" dir="${language.rtl ? 'rtl' : 'ltr'}"><span class="lang-option-name">${language.name}</span>${language.voice ? '' : `${MUTED_SPEAKER}<span class="sr-only">(${noVoice})</span>`}</button>`).join('');
-  const note = say('KAŞİF speaks only in English and Turkish. In the other languages his words appear as text.', 'KAŞİF yalnızca İngilizce ve Türkçe konuşur. Diğer dillerde sözleri yazı olarak görünür.');
+  const note = say('KAŞİF speaks only in English, Turkish and Romanian. In the other languages his words appear as text.', 'KAŞİF yalnızca İngilizce, Türkçe ve Rumence konuşur. Diğer dillerde sözleri yazı olarak görünür.');
   return `<div class="lang-picker${compact ? ' is-compact' : ''}"><button type="button" class="lang-picker-button" data-action="lang-menu" aria-haspopup="menu" aria-expanded="false" aria-label="${say('Language', 'Dil')}: ${current.name}${current.voice ? '' : ` (${noVoice})`}">${GLOBE}<span class="lang-picker-name">${compact ? current.code.toUpperCase() : current.name}</span>${current.voice ? '' : MUTED_SPEAKER}${CHEVRON}</button><div class="lang-menu" role="menu" hidden>${items}<p class="lang-menu-note">${MUTED_SPEAKER}<span>${note}</span></p></div></div>`;
 }
 

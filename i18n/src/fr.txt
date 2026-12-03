@@ -246,7 +246,7 @@
 245	La spirale de glace raccourcit vers l’intérieur. Compte chaque côté avant de construire.
 246	Station Neptune ! Trouve la clé, ouvre la porte et atteins le cristal, avec le moins de blocs possible.
 247	pas de voix, texte seulement
-248	KAŞİF ne parle qu’anglais et turc. Dans les autres langues, ses paroles s’affichent en texte.
+248	KAŞİF ne parle qu’anglais, turc et roumain. Dans les autres langues, ses paroles s’affichent en texte.
 249	Langue
 250	Le robot se réveille
 251	Laboratoire KEŞFET
