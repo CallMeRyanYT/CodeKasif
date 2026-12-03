@@ -109,13 +109,13 @@ html[data-scenery-motion=off] .tr-dizzy-stars i,html[data-scenery-motion=off] .t
 
 /* ---------- A friendlier speech bubble for KAŞİF ---------- */
 .mission-companion .companion-bubble{border:3px solid #ffb238;border-radius:28px 28px 28px 10px;background:linear-gradient(170deg,#ffffff 0%,#fff8ea 100%);box-shadow:0 6px 0 #f0c167,0 12px 26px #3a250a33;padding-top:26px}
-.mission-companion .companion-bubble:after{background:#fff8ea;border-color:#ffb238;border-width:0 3px 3px 0}
+.mission-companion .companion-bubble{--tail-bg:#fff8ea;--tail-line:#ffb238;--tail-line-w:3px;--tail-drop:#f0c167}
 .mission-companion .companion-name{position:absolute;top:-14px;left:18px;margin:0;padding:5px 14px;border-radius:999px;background:linear-gradient(#ff9b2f,#f07a12);color:#fff;font:900 12px/1 Outfit,system-ui,sans-serif;letter-spacing:1.6px;box-shadow:0 3px 0 #a84a0c}
 .mission-companion .companion-tip{color:#3b2a14;font:700 16px/1.45 Outfit,system-ui,sans-serif}
 .mission-companion.is-speaking .companion-bubble{animation:bubble-pop .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes bubble-pop{0%{transform:scale(.92)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
 html[data-theme=dark] .mission-companion .companion-bubble{background:linear-gradient(170deg,#1c3a52,#12293d);border-color:#ffb238;box-shadow:0 6px 0 #a8740f,0 12px 26px #0006}
-html[data-theme=dark] .mission-companion .companion-bubble:after{background:#12293d}
+html[data-theme=dark] .mission-companion .companion-bubble{--tail-bg:#12293d;--tail-line:#ffb238;--tail-drop:#a8740f}
 html[data-theme=dark] .mission-companion .companion-tip{color:#f3f8ff}
 
 
@@ -168,6 +168,14 @@ dialog.game-dialog.certificate-dialog{width:min(820px,calc(100vw - 24px));max-wi
 .certificate-name input{width:100%;box-sizing:border-box;border:0;border-bottom:3px solid #f0c75e;background:transparent;color:#fff;text-align:center;font:800 clamp(24px,4.4vw,42px)/1.2 Outfit,system-ui,sans-serif;padding:4px 8px;outline:none}
 .certificate-name input::placeholder{color:#f0c75e88;font-weight:700}
 .certificate-name input:focus{border-bottom-color:#fff;background:#ffffff0d;border-radius:8px 8px 0 0}
+/* An empty name line glows softly to say "write here"; tapping Save without a name gives it a shake. */
+.certificate-name{position:relative}
+.certificate-name.is-empty:after{content:'';position:absolute;left:8%;right:8%;bottom:-2px;height:6px;border-radius:6px;background:#f0c75e;filter:blur(5px);opacity:.3;animation:name-line-glow 1.4s ease-in-out infinite;pointer-events:none}
+.certificate-world-1 .certificate-name.is-empty:after{background:#ffb27a}
+.certificate-world-2 .certificate-name.is-empty:after{background:#9fe3ff}
+.certificate-name.needs-name input{animation:name-shake .45s ease-in-out}
+@keyframes name-line-glow{0%,100%{opacity:.25}50%{opacity:.95}}
+@keyframes name-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .certificate-stats{display:flex;justify-content:center;gap:12px;margin:10px 0 4px}
 .certificate-stats span{display:flex;align-items:center;gap:6px;padding:5px 14px 5px 8px;border-radius:999px;background:#ffffff12;border:1px solid #f0c75e55;font:900 clamp(17px,2.4vw,24px)/1 Outfit,system-ui,sans-serif;color:#fff}
 .certificate-stats img{width:1.4em;height:1.4em}
@@ -198,14 +206,6 @@ html[data-theme=dark] .success-totals .success-total-crystals{background:linear-
 .success-totals b small{font-size:17px;font-weight:800;opacity:.75;margin-left:2px}
 html[data-scenery-motion=on] .success-totals .glossy-icon{animation:certificate-seal-in .7s cubic-bezier(.3,1.6,.5,1) .15s both}
 
-/* "What's your name, explorer?" at the start of a new adventure. */
-dialog.game-dialog.name-dialog{width:min(460px,calc(100vw - 32px))}
-.name-form{display:grid;gap:12px;margin-top:14px}
-.name-form input{box-sizing:border-box;width:100%;padding:14px 16px;border-radius:14px;border:2px solid #f0c75e88;background:#0b2548;color:#fff;font:800 24px/1.2 Outfit,system-ui,sans-serif;text-align:center;outline:none}
-.name-form input:focus{border-color:#f0c75e;box-shadow:0 0 0 4px #f0c75e33}
-.name-form input::placeholder{color:#f0c75e88}
-.name-form .primary{margin:0}
-.name-form .primary:disabled{opacity:.45;filter:grayscale(.5);cursor:not-allowed}
 .certificate-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:14px}
 .certificate-actions .certificate-done{margin:0}
 .certificate-pdf{padding:12px 22px;border:0;border-radius:14px;background:linear-gradient(#ffd75e,#f0a312);color:#4a2400;font:800 18px/1 Outfit,system-ui,sans-serif;box-shadow:0 4px 0 #a8650a;cursor:pointer}

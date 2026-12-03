@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { TRIP_PLANETS, TRIP_TIMELINE, rocketTripMarkup } from '../dist/rocket-trip.js';
 import { adventureMenu } from '../dist/adventure.js';
 import { normalizeProgress } from '../dist/engine.js';
-import { PLANET_FACTS } from '../dist/planet-facts.js';
+import { PLANET_FACTS, nextFactId, markFactTold } from '../dist/planet-facts.js';
 import { LINES } from '../dist/story-script.js';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -53,6 +53,51 @@ test('KAŞİF tells the planet fact during the mission, not at the end', () => {
   has("if (running || companion.busy || document.querySelector('dialog[open]'))");
   has('popUpCompanion(nudge || cheer);'); // the success box has only the cheer
   assert.doesNotMatch(app, /popUpCompanion\([^)]*factId/);
+});
+
+test('A fact never comes twice until every fact of that planet has been told', () => {
+  assert.equal(nextFactId(0, 4, []), 'fact-earth-4'); // the mission's own fact first
+  let told = [];
+  const heard = [];
+  // Replaying the same Mars mission again and again still brings a new fact each time.
+  for (let n = 0; n < PLANET_FACTS.mars.length; n++) {
+    const id = nextFactId(1, 2, told);
+    assert.ok(!heard.includes(id), `${id} repeated`);
+    heard.push(id);
+    told = markFactTold(told, id);
+  }
+  assert.equal(new Set(heard).size, PLANET_FACTS.mars.length);
+  // Then the round starts again, but not with the fact just told.
+  assert.notEqual(nextFactId(1, 2, told), heard.at(-1));
+  // Other planets keep their own lists.
+  told = markFactTold(markFactTold([], 'fact-earth-1'), 'fact-mars-1');
+  assert.equal(nextFactId(0, 1, told), 'fact-earth-2');
+  assert.equal(nextFactId(2, 1, told), 'fact-neptune-1');
+  assert.deepEqual(markFactTold('broken', 'fact-earth-3'), ['fact-earth-3']);
+  const app = read('dist/app.js');
+  assert.ok(app.includes('save(TOLD_FACTS, markFactTold(told, id));'));
+});
+
+test('PLAY starts right away; the name is written on the certificate', () => {
+  const app = read('dist/app.js');
+  assert.doesNotMatch(app, /askNameFirst|data-explorer-name/);
+  assert.ok(app.includes("classList.toggle('is-empty', !input.value.trim())"), 'an empty name line glows');
+  assert.ok(app.includes("if (input && !input.value.trim()) { input.focus();"), 'Save as PDF asks for the name first');
+  assert.match(read('dist/certificate.js'), /data-certificate-name/);
+});
+
+test('Too many blocks: the counter pulses and glows red', () => {
+  const css = read('dist/puzzle-workspace.css');
+  assert.ok(css.includes('.program-budget.is-over-target{animation:budget-pulse'));
+  assert.ok(/\.program-budget\.is-over-target:after\{[^}]*animation:budget-glow/.test(css));
+});
+
+test('The speech bubble tail is one turned square in the bubble’s own colours', () => {
+  const css = ['mission-companion', 'puzzle-workspace', 'level-viewport', 'tablet', 'story'].map(name => read(`dist/${name}.css`)).join('\n');
+  assert.ok(!css.includes('skewY'));
+  assert.ok(!/companion-bubble:after\{[^}]*background:#/.test(css), 'tail colours come from --tail-bg');
+  assert.ok(css.includes('.mission-companion .companion-bubble{--tail-bg:#fff8ea;--tail-line:#ffb238'));
+  assert.ok(css.includes('html[data-theme=dark] .mission-companion .companion-bubble{--tail-bg:#12293d;--tail-line:#ffb238'));
 });
 
 test('The maps have no extra robot standing on them', () => {

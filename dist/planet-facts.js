@@ -70,6 +70,30 @@ export const factId = (chapter, missionId) => {
   return `fact-${planet}-${((missionId - 1) % list.length) + 1}`;
 };
 
+/** The fact KAŞİF tells on a mission: the mission's own, or the next one on this planet
+ *  the child has not heard yet, so no fact comes twice until all of them have been told. */
+export function nextFactId(chapter, missionId, told = []) {
+  const first = factId(chapter, missionId);
+  if (!first) return null;
+  const planet = PLANETS[chapter], count = PLANET_FACTS[planet].length;
+  const start = Number(first.split('-').pop()) - 1, heard = new Set(Array.isArray(told) ? told : []);
+  for (let step = 0; step < count; step++) {
+    const id = `fact-${planet}-${((start + step) % count) + 1}`;
+    if (!heard.has(id)) return id;
+  }
+  return first;
+}
+
+/** The told list after a fact: once a planet's facts have all been heard, its round starts again. */
+export function markFactTold(told, id) {
+  const list = Array.isArray(told) ? told.filter(item => typeof item === 'string' && item !== id) : [];
+  const planet = /^fact-([a-z]+)-\d+$/.exec(id || '')?.[1];
+  if (!planet || !PLANET_FACTS[planet]) return list;
+  list.push(id);
+  const ofPlanet = list.filter(item => item.startsWith(`fact-${planet}-`));
+  return ofPlanet.length >= PLANET_FACTS[planet].length ? list.filter(item => !item.startsWith(`fact-${planet}-`) || item === id) : list;
+}
+
 /** Every fact as a KAŞİF voice line, for story-script's LINES. */
 export function factLines() {
   const lines = {};
