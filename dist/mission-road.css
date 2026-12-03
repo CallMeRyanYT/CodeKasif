@@ -22,3 +22,7 @@
 .mission-road-step:is(:first-child,:last-child) .mission-road-node:focus-visible:after{transform:none}
 @media(hover:hover){.mission-road-step:is(:first-child,:last-child) .mission-road-node:hover:after{transform:none}}
 @media(max-width:760px){.mission-road{--dot:7px;padding:2px 8px}.mission-road-node{width:12px;height:24px}.mission-road-step.is-current .mission-road-node{width:26px;min-width:26px}.mission-road-step.is-current .mission-road-node:before{width:20px;height:20px;margin:-10px 0 0 -10px}.mission-road-node{font-size:11px}}
+/* Wide screens: the bar lies just above the board, as wide as its frame (placed by alignMissionRoad). */
+.play-page .play-header{position:relative}
+.mission-road.is-over-board{position:absolute;margin:0;max-width:none;padding:3px 14px}
+.mission-road.is-over-board .mission-road-track{justify-content:space-between}

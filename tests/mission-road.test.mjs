@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { missionRoadSteps, missionRoadMarkup } from '../dist/mission-road.js';
+import { missionRoadSteps, missionRoadMarkup, alignMissionRoad } from '../dist/mission-road.js';
 
 test('The road includes every mission, marks saved completions including gaps, and keeps one current mission', () => {
   const stars = [3, 0, 2, 0, 1];
@@ -50,6 +50,32 @@ test('Partly finished missions are yellow dots, fully finished ones green', () =
 test('The play screen passes every mission name to the bar', () => {
   const app = readFileSync(new URL('../dist/app.js', import.meta.url), 'utf8');
   assert.match(app, /names: LEVELS\.slice\(0, chapterMissionCount\(activeChapter\)\)\.map\(item => localized\(missionNames\(chapterMission\(item, activeChapter\), activeChapter\)\)\)/);
+});
+
+function boardFixture(wideScreen) {
+  const listeners = new Map(), classes = new Set();
+  const road = { style: {}, offsetHeight: 36, classList: { add: c => classes.add(c), remove: c => classes.delete(c) }, offsetParent: { getBoundingClientRect: () => ({ left: 26, top: 40 }) } };
+  const plane = { clientWidth: 516, getBoundingClientRect: () => ({ left: 299, top: 200, width: 516, height: 516 }) };
+  const host = { querySelector: selector => selector === '.mission-road' ? road : plane };
+  const query = { matches: wideScreen, addEventListener: (type, fn) => listeners.set(`media-${type}`, fn), removeEventListener: type => listeners.delete(`media-${type}`) };
+  const win = { matchMedia: () => query, addEventListener: (type, fn) => listeners.set(type, fn), removeEventListener: type => listeners.delete(type) };
+  return { host, road, classes, listeners, win };
+}
+
+test('On wide screens the bar sits just above the board, as wide as its frame', () => {
+  const wide = boardFixture(true);
+  const stop = alignMissionRoad(wide.host, wide.win);
+  assert.ok(wide.classes.has('is-over-board'));
+  // Board frame is 8px; the bar is 10px above it: 200 - 8 - 10 - 36 = 146 on screen.
+  assert.deepEqual(wide.road.style, { left: '265px', top: '106px', width: '532px' });
+  assert.ok(wide.listeners.has('resize'));
+  stop();
+  assert.equal(wide.listeners.size, 0);
+  const narrow = boardFixture(false);
+  alignMissionRoad(narrow.host, narrow.win)();
+  assert.equal(narrow.classes.has('is-over-board'), false, 'portrait and phones keep the bar in the header');
+  assert.equal(narrow.road.style.left, '');
+  assert.doesNotThrow(() => alignMissionRoad(null)());
 });
 
 test('Invalid inputs still produce a bounded road with exactly one current mission', () => {

@@ -28,3 +28,38 @@ export function missionRoadMarkup({ currentMission = 1, stars = [], lang = 'en',
     return `<li class="mission-road-step${step.completed ? ' is-complete' : ''}${partial ? ' is-partial' : ''}${step.current ? ' is-current' : ''}"><button class="mission-road-node" data-level="${step.mission - 1}" data-tip="${tip}" aria-label="${label}"${step.current ? ' aria-current="step"' : ''}>${step.current ? `<span aria-hidden="true">${step.mission}</span>` : ''}</button></li>`;
   }).join('')}</ol></nav>`;
 }
+
+// On wide screens the bar sits just above the board, as wide as the board's frame,
+// so it lines up with the map instead of floating in the header. The board is sized
+// by script (classroom2d.js), so the bar follows it whenever the board resizes.
+// Narrow and portrait screens keep the bar in the header row.
+const BOARD_FRAME = 8, BOARD_GAP = 10;
+export function alignMissionRoad(host, win = globalThis) {
+  const road = host?.querySelector?.('.mission-road');
+  if (!road || typeof win?.matchMedia !== 'function') return () => {};
+  const wide = win.matchMedia('(min-width:761px) and (orientation:landscape)');
+  const place = () => {
+    const board = host.querySelector('.classroom-board .classroom-plane');
+    road.classList.remove('is-over-board');
+    road.style.left = road.style.top = road.style.width = '';
+    if (!wide.matches || !board?.clientWidth) return;
+    road.classList.add('is-over-board');
+    const plane = board.getBoundingClientRect();
+    const parent = (road.offsetParent || road.parentElement).getBoundingClientRect();
+    const top = Math.max(4, plane.top - BOARD_FRAME - BOARD_GAP - road.offsetHeight);
+    road.style.left = `${plane.left - BOARD_FRAME - parent.left}px`;
+    road.style.top = `${top - parent.top}px`;
+    road.style.width = `${plane.width + BOARD_FRAME * 2}px`;
+  };
+  place();
+  const board = host.querySelector('.classroom-board .classroom-plane');
+  const observer = board && typeof win.ResizeObserver === 'function' ? new win.ResizeObserver(place) : null;
+  observer?.observe(board);
+  win.addEventListener?.('resize', place);
+  wide.addEventListener?.('change', place);
+  return () => {
+    observer?.disconnect();
+    win.removeEventListener?.('resize', place);
+    wide.removeEventListener?.('change', place);
+  };
+}

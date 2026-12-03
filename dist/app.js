@@ -3,7 +3,7 @@ import { chapterMission, isOpeningMission } from './opening-missions.js';
 import { isFirstMission, guideStep, guideMarkup, mountFirstMissionGuide } from './first-mission-guide.js';
 import { brandMarkup } from './brand.js';
 import { missionCompanionMarkup, missionTip } from './mission-companion.js';
-import { missionRoadMarkup } from './mission-road.js';
+import { missionRoadMarkup, alignMissionRoad } from './mission-road.js';
 import { scrollTopForBlock } from './program-layout.js';
 import { PUZZLE_GEOMETRY, CONNECTED_STACK, createPuzzleWorkspace, puzzleBlockCount, puzzleStackBlocks, puzzleStacks, movePuzzleStack, removePuzzleBlock, mountPuzzleInteractions } from './puzzle-workspace.js';
 import { AmbientMusic } from './ambient.js';
@@ -24,7 +24,7 @@ import { CompanionVoice, tipVoicePath } from './companion-voice.js';
 import { startBlinking, talkingRobotMarkup } from './talking-robot.js';
 import { Coach } from './coach.js';
 import { mountMapTravel, resetPositions } from './map-travel.js';
-let disposeIllustrations = () => {};
+let disposeIllustrations = () => {}, disposeRoad = () => {};
 let disposeGuide = () => {}, guideDismissed = false;
 let reducedRobotMotion = false;
 import { icon } from './icons.js';
@@ -397,7 +397,7 @@ function render({ preserveCanvas = true } = {}) {
   const canvasScroll = preserveCanvas && view === 'game' && oldCanvas?.dataset.mission === `${activeChapter}:${level().id}`
     ? { top: oldCanvas.scrollTop, left: oldCanvas.scrollLeft } : null;
   music.setTheme(view === 'game' ? ['forest','mars','ice'][activeChapter] : menuPage === 'map' ? ['forest','mars','ice'][selectedChapter] : 'menu');
-  disposeGuide(); disposeIllustrations(); disposePuzzle();
+  disposeGuide(); disposeIllustrations(); disposePuzzle(); disposeRoad();
   activeBoard().setReducedMotion(reducedRobotMotion);
   document.documentElement.lang = lang;
   // Arabic reads right to left; the board and blocks keep their layout.
@@ -409,6 +409,7 @@ function render({ preserveCanvas = true } = {}) {
   const sceneHost = document.querySelector('.scene-host');
   if (sceneHost) activeBoard().attach(sceneHost, { mode: view, level: level(), state, theme, lang });
   if (view === 'game') updateBoard();
+  disposeRoad = alignMissionRoad(app);
   disposeIllustrations = mountIllustrations(app);
   updateRunAvailability();
   if (canvasScroll) app.querySelector('.puzzle-canvas')?.scrollTo(canvasScroll);
