@@ -14,7 +14,7 @@ export function jpegPdf(jpeg, width, height, title = 'Certificate') {
     enc.encode(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`),
     [enc.encode(`<< /Type /XObject /Subtype /Image /Width ${width} /Height ${height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`), jpeg, enc.encode('\nendstream')],
     [enc.encode(`<< /Length ${content.length} >>\nstream\n`), content, enc.encode('\nendstream')],
-    enc.encode(`<< /Title (${safeTitle}) /Producer (Kesfet Code) >>`)
+    enc.encode(`<< /Title (${safeTitle}) /Producer (Code KASIF) >>`)
   ];
   const parts = [enc.encode('%PDF-1.4\n%\xe2\xe3\xcf\xd3\n')];
   let length = parts[0].length;

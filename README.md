@@ -1,4 +1,4 @@
-# Keşfet Code
+# Code KAŞİF
 
 Made by Keşfet Lab — a bilingual 3D block-coding game for children.
 

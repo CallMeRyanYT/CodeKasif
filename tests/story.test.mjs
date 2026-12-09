@@ -85,9 +85,9 @@ test('The Android updater installs new game files, or asks for a new app when ne
 });
 
 test('Update downloads always carry the checksum the Android updater requires', () => {
-  const manifest = { version: 'game-abc123', url: '/app-update/kesfet-code-game-abc123.zip', sha256: 'f'.repeat(64) };
-  assert.deepEqual(downloadOptions(manifest, 'https://kesfetcode.vercel.app/app-update.json'), {
-    url: 'https://kesfetcode.vercel.app/app-update/kesfet-code-game-abc123.zip', version: 'game-abc123', checksum: 'f'.repeat(64)
+  const manifest = { version: 'game-abc123', url: '/app-update/code-kasif-game-abc123.zip', sha256: 'f'.repeat(64) };
+  assert.deepEqual(downloadOptions(manifest, 'https://codekasif.vercel.app/app-update.json'), {
+    url: 'https://codekasif.vercel.app/app-update/code-kasif-game-abc123.zip', version: 'game-abc123', checksum: 'f'.repeat(64)
   });
   // Apps from 1.0.0 cannot install updates, so the site asks them for the new APK.
   assert.equal(updatePlan({ ...manifest, minNativeVersion: MIN_NATIVE_VERSION }, { running: 'game-old', native: '1.0.0' }).action, 'native');

@@ -5,7 +5,7 @@ import { localize } from './i18n.js';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { BUILD } from './build-info.js';
 
-export const UPDATE_MANIFEST = 'https://kesfetcode.vercel.app/app-update.json';
+export const UPDATE_MANIFEST = 'https://codekasif.vercel.app/app-update.json';
 const STATUS_KEY = 'kesfet-update-status';
 
 /** Compares dotted versions numerically: "1.10.0" is newer than "1.9.2". */
@@ -24,6 +24,12 @@ export function updatePlan(manifest, { running = BUILD.version, native = '0' } =
   if (compareVersions(native, manifest.minNativeVersion || '0') < 0) return { action: 'native', url: manifest.apkUrl };
   if (manifest.version === running) return { action: 'none' };
   return { action: 'bundle', version: manifest.version };
+}
+
+/** A newer APK that this app could install, while the game keeps updating as usual. */
+export function newerApp(manifest, native = '0') {
+  if (!native || !manifest?.latestNativeVersion || !manifest?.apkUrl) return null;
+  return compareVersions(native, manifest.latestNativeVersion) < 0 ? { url: manifest.apkUrl, version: manifest.latestNativeVersion } : null;
 }
 
 /**
@@ -141,6 +147,9 @@ export async function runUpdateCheck(deps, { launch = false, manual = false } = 
       deps.banner?.('native', t(lang, 'A new version of the app is ready. Please install it (ask your teacher).', 'Uygulamanın yeni sürümü hazır. Lütfen yükle (öğretmenine sor).'), { url: plan.url, label: t(lang, 'Download', 'İndir') });
       return write({ latest: manifest.version, result: 'needs-new-app' });
     }
+    // A newer app exists (a new name or icon, say): say so once per start, and keep going.
+    const app = newerApp(manifest, state.native);
+    if (app && (launch || manual)) deps.banner?.('native', t(lang, 'A new version of the app is ready. Please install it (ask your teacher).', 'Uygulamanın yeni sürümü hazır. Lütfen yükle (öğretmenine sor).'), { url: app.url, label: t(lang, 'Download', 'İndir') });
     if (plan.action !== 'bundle') return write({ latest: manifest.version, result: 'up-to-date' });
 
     const bundles = (await Updater.list().catch(() => ({ bundles: [] }))).bundles || [];

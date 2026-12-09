@@ -19,6 +19,10 @@ const UPDATE_DIR = 'app-update';
 // shell changes in a way new web code depends on, such as a new plugin.
 // 1.0.1: 1.0.0's updater sent no checksum, so it can never install an update.
 export const MIN_NATIVE_VERSION = '1.0.1';
+// The newest APK on GitHub. Older apps keep updating the game as usual, but show a
+// small "new version of the app" banner with the download link. Raise it only once
+// that APK release has finished building, so the link never gives an older APK.
+export const LATEST_NATIVE_VERSION = '1.0.3';
 const GENERATED = new Set(['build-info.js', 'app-update.json']);
 /** SHA-256 of a file's bytes, hex: the name the tablets ask for and check. */
 export const fileHash = data => createHash('sha256').update(data).digest('hex');
@@ -117,7 +121,7 @@ async function main() {
     await writeFile(join(ROOT, UPDATE_DIR, 'files', fileList[i].file_hash), entries[i].data);
   }
   // The whole game as one zip, still used by app code from before file updates.
-  const bundle = `${UPDATE_DIR}/kesfet-code-${version}.zip`;
+  const bundle = `${UPDATE_DIR}/code-kasif-${version}.zip`;
   const archive = zip(entries);
   await writeFile(join(ROOT, bundle), archive);
   const manifest = {
@@ -126,8 +130,9 @@ async function main() {
     size: archive.length,
     sha256: createHash('sha256').update(archive).digest('hex'),
     minNativeVersion: MIN_NATIVE_VERSION,
+    latestNativeVersion: LATEST_NATIVE_VERSION,
     files: fileList,
-    apkUrl: 'https://github.com/CallMeRyanYT/KesfetCode/releases/latest/download/KesfetCode.apk'
+    apkUrl: 'https://github.com/CallMeRyanYT/CodeKasif/releases/latest/download/CodeKasif.apk'
   };
   await writeFile(join(ROOT, 'app-update.json'), JSON.stringify(manifest, null, 2));
   console.log(`Update bundle ${bundle}: ${(archive.length / 1e6).toFixed(1)} MB; ${fileList.length} files for fast updates.`);

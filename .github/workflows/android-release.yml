@@ -83,8 +83,8 @@ jobs:
 
       - name: Name the APK
         run: |
-          cp android/app/build/outputs/apk/release/app-release.apk KesfetCode.apk
-          cp KesfetCode.apk "KesfetCode-${{ steps.version.outputs.name }}.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk CodeKasif.apk
+          cp CodeKasif.apk "CodeKasif-${{ steps.version.outputs.name }}.apk"
 
       - name: Publish the GitHub release
         env:
@@ -92,8 +92,8 @@ jobs:
         run: |
           TAG="v${{ steps.version.outputs.name }}"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" KesfetCode.apk "KesfetCode-${{ steps.version.outputs.name }}.apk" --clobber
+            gh release upload "$TAG" CodeKasif.apk "CodeKasif-${{ steps.version.outputs.name }}.apk" --clobber
           else
-            gh release create "$TAG" KesfetCode.apk "KesfetCode-${{ steps.version.outputs.name }}.apk" \
-              --target "$GITHUB_SHA" --title "Keşfet Code $TAG" --notes-file .github/release-notes.md
+            gh release create "$TAG" CodeKasif.apk "CodeKasif-${{ steps.version.outputs.name }}.apk" \
+              --target "$GITHUB_SHA" --title "Code KAŞİF $TAG" --notes-file .github/release-notes.md
           fi

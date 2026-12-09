@@ -8,7 +8,7 @@
 # every tablet must uninstall and reinstall the app.
 
 $ErrorActionPreference = 'Stop'
-$repo = 'CallMeRyanYT/KesfetCode'
+$repo = 'CallMeRyanYT/CodeKasif'
 $folder = Join-Path (Split-Path $PSScriptRoot -Parent | Split-Path -Parent) 'KesfetCode-android-signing'
 $keystore = Join-Path $folder 'kesfet-release.jks'
 $keytool = 'C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe'
@@ -27,7 +27,7 @@ $password = -join ($bytes | ForEach-Object { $chars[$_ % $chars.Length] })
   -storepass $password -keypass $password -dname 'CN=Kesfet Lab, OU=Kesfet Code, O=Kesfet Lab, C=TR' | Out-Null
 
 @"
-Keşfet Code Android signing key
+Code KAŞİF Android signing key
 ================================
 Back this folder up (for example on a USB stick) and save the password in a password manager.
 If this key is lost, installed tablets cannot receive new APK versions.

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { downloadOptions, readyBundle, staleBundles, stallGuard, STALL_MS } from '../dist/app-update.js';
 import { fileManifest, fileHash } from '../scripts/build-update.mjs';
 
-const SITE = 'https://kesfetcode.vercel.app/app-update.json';
+const SITE = 'https://codekasif.vercel.app/app-update.json';
 
 test('Fast updates: the site lists every file by hash and tablets fetch only what they lack', () => {
   const entries = [{ name: 'index.html', data: Buffer.from('<p>hi</p>') }, { name: 'assets/a.webp', data: Buffer.from([1, 2, 3]) }];
@@ -13,13 +13,13 @@ test('Fast updates: the site lists every file by hash and tablets fetch only wha
   // The same bytes always get the same address, so unchanged files stay cached.
   assert.equal(fileManifest([{ name: 'other/name.webp', data: Buffer.from([1, 2, 3]) }])[0].download_url, files[1].download_url);
 
-  const manifest = { version: 'game-abc', url: '/app-update/kesfet-code-game-abc.zip', sha256: 'f'.repeat(64), files };
+  const manifest = { version: 'game-abc', url: '/app-update/code-kasif-game-abc.zip', sha256: 'f'.repeat(64), files };
   const options = downloadOptions(manifest, SITE);
   assert.equal(options.manifest.length, 2);
-  assert.equal(options.manifest[0].download_url, `https://kesfetcode.vercel.app/app-update/files/${files[0].file_hash}`);
+  assert.equal(options.manifest[0].download_url, `https://codekasif.vercel.app/app-update/files/${files[0].file_hash}`);
   assert.equal(options.manifest[0].file_name, 'index.html');
   // The zip stays available as the fallback.
-  assert.equal(options.url, 'https://kesfetcode.vercel.app/app-update/kesfet-code-game-abc.zip');
+  assert.equal(options.url, 'https://codekasif.vercel.app/app-update/code-kasif-game-abc.zip');
   assert.equal(downloadOptions({ ...manifest, files: [] }, SITE).manifest, undefined);
 });
 
@@ -70,7 +70,7 @@ test('A big update on a slow phone is given four minutes between progress report
 });
 
 // --- The whole update check, run like a tablet runs it --------------------
-import { runUpdateCheck, browserTimers } from '../dist/app-update.js';
+import { runUpdateCheck, browserTimers, newerApp, UPDATE_MANIFEST } from '../dist/app-update.js';
 
 /** Android's WebView: setTimeout called as a method of another object throws. */
 function withWebViewTimers(fn) {
@@ -114,6 +114,38 @@ test('A tablet downloads only changed files and installs them, with WebView-stri
   assert.ok(calls.overlay && calls.overlayRemoved);
   assert.deepEqual(calls.banners, []);
 }));
+
+test('A newer app (Code KAŞİF) is offered with a banner while the game keeps updating', () => withWebViewTimers(async () => {
+  const manifest = { latestNativeVersion: '1.0.4', apkUrl: 'https://github.com/CallMeRyanYT/CodeKasif/releases/latest/download/CodeKasif.apk' };
+  assert.deepEqual(newerApp(manifest, '1.0.3'), { url: manifest.apkUrl, version: '1.0.4' });
+  assert.equal(newerApp(manifest, '1.0.4'), null);
+  assert.equal(newerApp(manifest, ''), null, 'the website is not an app');
+  assert.equal(newerApp({ apkUrl: manifest.apkUrl }, '1.0.1'), null);
+  const { deps, calls, status } = fakeTablet();
+  const plain = deps.fetchManifest;
+  deps.fetchManifest = async () => ({ ...(await plain()), ...manifest });
+  await runUpdateCheck(deps, { launch: true });
+  assert.equal(calls.banners.length, 1);
+  assert.equal(calls.banners[0][0], 'native');
+  assert.deepEqual(calls.set, ['fresh'], 'the new game files are still installed');
+  assert.equal(status.result, 'installing');
+  const quiet = fakeTablet();
+  quiet.deps.fetchManifest = deps.fetchManifest;
+  await runUpdateCheck(quiet.deps, {});
+  assert.equal(quiet.calls.banners.length, 0, 'checks while playing never interrupt with a banner');
+}));
+
+test('The game, website and app are called Code KAŞİF, and updates come from its new address', () => {
+  const read = path => readBytes(new URL(`../${path}`, import.meta.url), 'utf8');
+  assert.equal(UPDATE_MANIFEST, 'https://codekasif.vercel.app/app-update.json');
+  assert.ok(read('dist/index.html').includes('<title>Code KAŞİF · Coding Adventure</title>'));
+  assert.equal(JSON.parse(read('dist/manifest.webmanifest')).short_name, 'Code KAŞİF');
+  assert.equal(JSON.parse(read('capacitor.config.json')).appName, 'Code KAŞİF');
+  assert.equal(JSON.parse(read('capacitor.config.json')).appId, 'com.kesfetlab.code', 'the hidden app ID stays, so tablets keep updating and keep progress');
+  assert.ok(read('android/app/src/main/res/values/strings.xml').includes('<string name="app_name">Code KAŞİF</string>'));
+  assert.ok(read('scripts/build-update.mjs').includes('/CodeKasif/releases/latest/download/CodeKasif.apk'));
+  assert.ok(read('.github/workflows/android-release.yml').includes('cp KesfetCode.apk') === false);
+});
 
 test('A copy downloaded before a restart is installed without downloading again', () => withWebViewTimers(async () => {
   const { deps, calls } = fakeTablet({ bundles: [{ id: 'done', version: 'game-new', status: 'pending' }] });
