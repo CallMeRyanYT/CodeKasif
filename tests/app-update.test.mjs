@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { downloadOptions, readyBundle, staleBundles, stallGuard } from '../dist/app-update.js';
+import { downloadOptions, readyBundle, staleBundles, stallGuard, STALL_MS } from '../dist/app-update.js';
 import { fileManifest, fileHash } from '../scripts/build-update.mjs';
 
 const SITE = 'https://kesfetcode.vercel.app/app-update.json';
@@ -58,6 +58,17 @@ test('A stalled download gives up instead of showing the update screen forever',
   assert.deepEqual(await ok.promise, { id: 'b' });
 });
 
+test('A big update on a slow phone is given four minutes between progress reports', async () => {
+  // The plugin reports nothing for the last third of the files, so one minute was too short.
+  assert.equal(STALL_MS, 240000);
+  const pending = [];
+  const timers = { set: (fn, ms) => { pending.push({ fn, ms }); return pending.length; }, clear: () => {} };
+  const guard = stallGuard(new Promise(() => {}), undefined, timers);
+  assert.equal(pending[0].ms, 240000);
+  pending[0].fn();
+  await assert.rejects(guard.promise, /no progress for 4 minutes/);
+});
+
 // --- The whole update check, run like a tablet runs it --------------------
 import { runUpdateCheck, browserTimers } from '../dist/app-update.js';
 
@@ -92,7 +103,8 @@ function fakeTablet({ bundles = [], download, running = 'game-old', manifestVers
 }
 
 test('A tablet downloads only changed files and installs them, with WebView-strict timers', () => withWebViewTimers(async () => {
-  assert.doesNotThrow(() => stallGuard(new Promise(() => {})).promise.catch(() => {}), 'the default timers never cause "Illegal invocation"');
+  // A download that finishes sets and clears the real timers, so none is left waiting.
+  assert.deepEqual(await stallGuard(Promise.resolve({ id: 'done' })).promise, { id: 'done' }, 'the default timers never cause "Illegal invocation"');
   const { deps, calls, status } = fakeTablet({ download: listeners => new Promise(resolve => { listeners.forEach(fn => fn({ percent: 50 })); resolve({ id: 'fresh', version: 'game-new' }); }) });
   await runUpdateCheck(deps, { launch: true });
   assert.equal(calls.download, 1);

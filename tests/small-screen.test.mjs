@@ -11,6 +11,19 @@ test('Phones are blocked; tablets and computers, in either orientation, are not'
   assert.equal(isSmallScreen({ width: 0, height: 0 }), false);
 });
 
+test('A tiny window on a laptop is blocked too, but a tablet keyboard shrinking the window never is', () => {
+  const laptop = { width: 1920, height: 1080 };
+  const mouse = (innerWidth, innerHeight) => ({ innerWidth, innerHeight, matchMedia: query => ({ matches: query === '(pointer: fine)' }) });
+  const touch = (innerWidth, innerHeight) => ({ innerWidth, innerHeight, matchMedia: () => ({ matches: false }) });
+  assert.equal(isSmallScreen(laptop, mouse(500, 800)), true, 'narrow window');
+  assert.equal(isSmallScreen(laptop, mouse(1200, 380)), true, 'short window');
+  assert.equal(isSmallScreen(laptop, mouse(1280, 720)), false);
+  assert.equal(isSmallScreen(laptop, mouse(600, 420)), false, 'the limits themselves are allowed');
+  // An Honor tablet with the keyboard up: the window is short, the screen is not.
+  assert.equal(isSmallScreen({ width: 1280, height: 800 }, touch(1280, 360)), false);
+  assert.equal(isSmallScreen(laptop, { innerWidth: 300, innerHeight: 300, matchMedia: () => { throw new Error('old browser'); } }), false);
+});
+
 function fakeDocument() {
   const children = [];
   const body = { append: node => children.push(node) };

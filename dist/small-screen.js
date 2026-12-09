@@ -1,16 +1,27 @@
-// The game is made for tablets and computers. On a phone the board, the blocks and
-// the program do not fit, so the game is blocked with a friendly message instead.
+// The game is made for tablets and computers. On a phone, or in a tiny window on a
+// computer, the board, the blocks and the program do not fit, so the game is blocked
+// with a friendly message instead.
 //
-// The check uses the device's screen, not the window: on a tablet the on-screen
+// Phones are found by the device's screen, not the window: on a tablet the on-screen
 // keyboard (typing a name on the certificate) shrinks the window but not the screen,
 // and that must never block the game. Phones have a shorter side of at most about
 // 430 CSS pixels; the smallest tablets have 600 or more.
+// Tiny windows are checked only on devices driven by a mouse or trackpad (laptops and
+// desktops), where the window size is the player's choice, never a keyboard popping up.
 export const MIN_SCREEN_SIDE = 520;
+export const MIN_WINDOW = { width: 600, height: 420 };
 
-export function isSmallScreen(screen = globalThis.screen) {
+const usesMouse = win => {
+  try { return Boolean(win?.matchMedia?.('(pointer: fine)')?.matches); } catch { return false; }
+};
+
+export function isSmallScreen(screen = globalThis.screen, win = globalThis) {
   const width = Number(screen?.width), height = Number(screen?.height);
-  if (!(width > 0) || !(height > 0)) return false;
-  return Math.min(width, height) < MIN_SCREEN_SIDE;
+  if (width > 0 && height > 0 && Math.min(width, height) < MIN_SCREEN_SIDE) return true;
+  if (!usesMouse(win)) return false;
+  const innerWidth = Number(win?.innerWidth), innerHeight = Number(win?.innerHeight);
+  if (!(innerWidth > 0) || !(innerHeight > 0)) return false;
+  return innerWidth < MIN_WINDOW.width || innerHeight < MIN_WINDOW.height;
 }
 
 export function smallScreenMarkup(say) {
@@ -18,9 +29,9 @@ export function smallScreenMarkup(say) {
 }
 
 /** Shows or hides the notice and keeps its text in the current language. */
-export function updateSmallScreenNotice(doc = globalThis.document, say, screen = globalThis.screen) {
+export function updateSmallScreenNotice(doc = globalThis.document, say, screen = globalThis.screen, win = globalThis) {
   if (!doc?.body) return false;
-  const small = isSmallScreen(screen);
+  const small = isSmallScreen(screen, win);
   doc.documentElement.dataset.smallScreen = String(small);
   let notice = doc.getElementById('small-screen');
   if (!small) { notice?.remove(); return false; }

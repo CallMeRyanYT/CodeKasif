@@ -61,15 +61,23 @@ export function staleBundles(bundles = [], currentId = '') {
 /** Timers called as plain functions: `obj.set = setTimeout; obj.set()` throws "Illegal invocation" in Android's WebView. */
 export const browserTimers = { set: (fn, ms) => setTimeout(fn, ms), clear: id => clearTimeout(id) };
 
-export function stallGuard(promise, stallMs = 60000, timers = browserTimers) {
+// The updater plugin reports progress only when a whole file finishes, and its
+// percent is held at 10 for the first tenth of the files and at 70 for the last
+// third (capgo DownloadService.calcTotalPercent). A big update (hundreds of files,
+// ~20 MB) on a phone or slow Wi-Fi can go well over a minute without a single
+// report while it is still downloading, so the guard waits four minutes. The
+// "Play now, update later" button shows after 12 seconds, so nobody waits on it.
+export const STALL_MS = 4 * 60000;
+
+export function stallGuard(promise, stallMs = STALL_MS, timers = browserTimers) {
   let timer = 0, fail = () => {};
   const stalled = new Promise((_, reject) => { fail = reject; });
-  const alive = () => { timers.clear(timer); timer = timers.set(() => fail(new Error('the download stopped (no progress for a minute)')), stallMs); };
+  const minutes = Math.round(stallMs / 60000);
+  const alive = () => { timers.clear(timer); timer = timers.set(() => fail(new Error(`the download stopped (no progress for ${minutes === 1 ? 'a minute' : `${minutes} minutes`})`)), stallMs); };
   alive();
   promise.catch(() => {});
   return { promise: Promise.race([promise, stalled]).finally(() => timers.clear(timer)), alive };
 }
-export const STALL_MS = 60000;
 
 export function readUpdateStatus(storage = globalThis.localStorage) {
   try { return JSON.parse(storage?.getItem(STATUS_KEY) || 'null') || {}; } catch { return {}; }
