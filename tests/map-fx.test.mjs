@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { mapFxMarkup, EARTH_FX, MARS_FX, NEPTUNE_FX } from '../dist/map-fx.js';
 import { adventureMenu } from '../dist/adventure.js';
 
@@ -13,7 +13,7 @@ test('Every world map has its own living effects', () => {
   assert.match(mapFxMarkup(0), /fx-fly/);
   assert.match(mapFxMarkup(1), /class="map-fx fx-mars"/);
   assert.match(mapFxMarkup(1), /fx-devil/);
-  assert.match(mapFxMarkup(1), /fx-gust/);
+  assert.match(mapFxMarkup(1), /fx-ribbon/);
   assert.match(mapFxMarkup(2), /class="map-fx fx-neptune"/);
   assert.match(mapFxMarkup(2), /fx-swirl/);
   assert.match(mapFxMarkup(2), /fx-snow/);
@@ -46,4 +46,19 @@ test('Effects switch off with scenery motion and reduced motion, and rest while 
   assert.match(css, /\.motion-resting \.map-fx i[^{]*\{animation-play-state:paused\}/);
   assert.match(css, /\.map-fx\{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;contain:strict\}/);
   assert.match(readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8'), /<link rel="stylesheet" href="\/map-fx\.css">/);
+});
+
+test('Map effects use painted textures that exist and are decoded ahead on the world picker', async () => {
+  const { MAP_PICTURES } = await import('../dist/map-fx.js');
+  const css = readFileSync(new URL('../dist/map-fx.css', import.meta.url), 'utf8');
+  const used = [...new Set([...css.matchAll(/url\('([^']+)'\)/g)].map(m => m[1]))];
+  assert.ok(used.length >= 10, 'effects are drawn from textures');
+  for (const src of used) {
+    assert.ok(existsSync(new URL(`../dist${src}`, import.meta.url)), `${src} exists (npm: node scripts/make-fx-textures.mjs)`);
+    assert.ok(MAP_PICTURES.includes(src), `${src} is warmed up before a map opens`);
+  }
+  for (const src of MAP_PICTURES) assert.ok(existsSync(new URL(`../dist${src}`, import.meta.url)), src);
+  // Rotated clips and masks force extra GPU surfaces on the tablet.
+  assert.doesNotMatch(css, /mask:|mask-image|filter:\s*blur/);
+  assert.match(readFileSync(new URL('../dist/app.js', import.meta.url), 'utf8'), /prewarmPictures\(MAP_PICTURES\)/);
 });

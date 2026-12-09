@@ -383,8 +383,8 @@ html[data-scenery-motion=off] .map-traveler img{animation:none}
 .map-weather .wx-b{animation-duration:115s;animation-direction:reverse}
 .weather-neptune .wx-a{background-image:radial-gradient(ellipse 40% 17% at 45% 55%,#e4f3ffa6,#e4f3ffa6 22%,transparent 75%),radial-gradient(ellipse 30% 14% at 62% 20%,#d6ecff99,#d6ecff99 22%,transparent 75%),radial-gradient(ellipse 36% 12% at 42% 92%,#e4f3ff8c,#e4f3ff8c 22%,transparent 75%)}
 .weather-neptune .wx-b{background-image:radial-gradient(ellipse 38% 16% at 55% 38%,#e8f5ff8c,#e8f5ff8c 22%,transparent 75%),radial-gradient(ellipse 32% 14% at 36% 72%,#d6ecff99,#d6ecff99 22%,transparent 75%),radial-gradient(ellipse 28% 12% at 66% 6%,#cfe8ff80,#cfe8ff80 22%,transparent 75%)}
-.weather-mars .wx-a{background-image:radial-gradient(ellipse 40% 16% at 45% 52%,#ffd9b080,#ffd9b080 22%,transparent 75%),radial-gradient(ellipse 30% 13% at 62% 82%,#ffcf9f80,#ffcf9f80 22%,transparent 75%),radial-gradient(ellipse 34% 12% at 40% 20%,#ffc89470,#ffc89470 22%,transparent 75%)}
-.weather-mars .wx-b{background-image:radial-gradient(ellipse 36% 14% at 58% 88%,#ffcb9a73,#ffcb9a73 22%,transparent 75%),radial-gradient(ellipse 38% 14% at 40% 38%,#ffdab47a,#ffdab47a 22%,transparent 75%),radial-gradient(ellipse 26% 11% at 70% 64%,#ffc28c66,#ffc28c66 22%,transparent 75%)}
+.weather-mars .wx-a{background-image:url('/assets/fx/mars-haze.png');background-size:50% 70%;background-position:0 35%;opacity:.75}
+.weather-mars .wx-b{background-image:url('/assets/fx/mars-haze.png');background-size:25% 45%;background-position:0 88%;opacity:.55}
 .weather-mars .wx-a{animation-duration:55s}.weather-mars .wx-b{animation-duration:75s}
 .weather-earth .wx-a{background-image:radial-gradient(ellipse 18% 5% at 25% 12%,#ffffffb3,transparent 70%),radial-gradient(ellipse 14% 4% at 70% 7%,#ffffff99,transparent 70%),radial-gradient(ellipse 16% 5% at 55% 92%,#ffffff80,transparent 70%)}
 .weather-earth .wx-b{background-image:radial-gradient(ellipse 15% 4% at 40% 20%,#ffffff8c,transparent 70%),radial-gradient(ellipse 18% 5% at 85% 88%,#ffffff73,transparent 70%),radial-gradient(ellipse 12% 4% at 10% 75%,#ffffff66,transparent 70%)}

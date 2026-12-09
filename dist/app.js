@@ -7,7 +7,8 @@ import { missionRoadMarkup, alignMissionRoad } from './mission-road.js';
 import { scrollTopForBlock } from './program-layout.js';
 import { PUZZLE_GEOMETRY, CONNECTED_STACK, createPuzzleWorkspace, puzzleBlockCount, puzzleStackBlocks, puzzleStacks, movePuzzleStack, removePuzzleBlock, mountPuzzleInteractions } from './puzzle-workspace.js';
 import { AmbientMusic } from './ambient.js';
-import { mountIllustrations } from './illustration-motion.js';
+import { mountIllustrations, prewarmPictures } from './illustration-motion.js';
+import { MAP_PICTURES } from './map-fx.js';
 import { mountTabletSupport } from './tablet.js';
 import { updateSmallScreenNotice } from './small-screen.js';
 import { mountMotionBudget } from './motion-budget.js';
@@ -413,6 +414,9 @@ function render({ preserveCanvas = true } = {}) {
   if (view === 'game') updateBoard();
   disposeRoad = alignMissionRoad(app);
   disposeIllustrations = mountIllustrations(app);
+  // On the world picker, get the map paintings and effect textures decoded in idle
+  // time, so tapping a world does not freeze while they are decoded.
+  if (view === 'menu' && menuPage === 'chapters') prewarmPictures(MAP_PICTURES);
   updateRunAvailability();
   if (canvasScroll) app.querySelector('.puzzle-canvas')?.scrollTo(canvasScroll);
   disposeGuide = mountFirstMissionGuide(app, firstDirection());

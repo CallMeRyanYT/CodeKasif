@@ -1,8 +1,22 @@
 /** Animates pixels of the illustrations, not stand-in 3D characters or dotted lines. */
 const cache = new Map();
+// Pictures are decoded off the main thread (decode()) before first use: decoding a
+// 1536×1024 map painting while drawing froze the tablet for a few hundred ms.
 function load(src) {
-  if (!cache.has(src)) cache.set(src, new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src;}));
+  if (!cache.has(src)) cache.set(src, new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>(img.decode?img.decode().catch(()=>{}):Promise.resolve()).then(()=>resolve(img));img.onerror=reject;img.src=src;}));
   return cache.get(src);
+}
+/** Fetches and decodes pictures in idle time, one at a time, so they are ready before they are shown. */
+export function prewarmPictures(srcs) {
+  const idle = globalThis.requestIdleCallback || (f => setTimeout(f, 200));
+  const next = i => { if (i < srcs.length) idle(() => load(srcs[i]).catch(() => {}).finally(() => next(i + 1))); };
+  next(0);
+}
+/** Runs jobs one per idle slot (never one long freeze). */
+function inIdleTime(jobs) {
+  const idle = globalThis.requestIdleCallback || (f => setTimeout(f, 60));
+  const next = () => { const job = jobs.shift(); if (job) idle(() => { job(); next(); }, { timeout: 1500 }); };
+  next();
 }
 // Trace the actual forearm and four fingers. The upper arm stays attached to
 // the body; a rigid rotation at the elbow cannot stretch the painted armor.
@@ -134,21 +148,40 @@ function streakTile(fall, seed = 7) {
  * `source` is either a black-and-white mask picture (the world card) or, with
  * `traced`, the painting itself, whose water pixels are found by colour.
  */
+const tracedMasks = new Map();
 function waterRegions(source, regions, traced = false) {
   const fallTile = streakTile(true), riverTile = streakTile(false, 19);
+  if (traced) {
+    // Tracing the painting's water is real work: one region per idle slot, after the
+    // map is on screen, and remembered, so opening the map again traces nothing.
+    // A bitmap made from the file's bytes is decoded off the main thread; drawing the
+    // <img> into the tracing canvas decoded the whole painting again on the main thread.
+    const ready = [], picture = source.src;
+    const bitmap = typeof createImageBitmap === 'function'
+      ? fetch(picture).then(r => r.blob()).then(blob => createImageBitmap(blob)).catch(() => source)
+      : Promise.resolve(source);
+    bitmap.then(art => inIdleTime(regions.map(region => () => {
+      const key = picture + region.r.join();
+      if (!tracedMasks.has(key)) tracedMasks.set(key, waterMask(art, region));
+      ready.push(waterRegion(region, tracedMasks.get(key), fallTile, riverTile));
+    })));
+    return ready;
+  }
   return regions.map(region => {
     const [x0, y0, x1, y1] = region.r, w = x1 - x0, h = y1 - y0;
-    let mask;
-    if (traced) mask = waterMask(source, region);
-    else { mask = document.createElement('canvas'); mask.width = w; mask.height = h; mask.getContext('2d').drawImage(source, x0, y0, w, h, 0, 0, w, h); }
-    const layer = document.createElement('canvas'); layer.width = w; layer.height = h;
-    const l = layer.getContext('2d');
-    const [dx, dy] = region.flow, len = Math.hypot(dx, dy);
-    const tile = region.fall ? fallTile : riverTile;
-    return { ...region, x: x0, y: y0, w, h, mask, layer, l,
-      angle: Math.atan2(-dx / len, dy / len) * 180 / Math.PI,
-      patterns: [l.createPattern(tile, 'repeat'), l.createPattern(tile, 'repeat')] };
+    const mask = document.createElement('canvas'); mask.width = w; mask.height = h; mask.getContext('2d').drawImage(source, x0, y0, w, h, 0, 0, w, h);
+    return waterRegion(region, mask, fallTile, riverTile);
   });
+}
+function waterRegion(region, mask, fallTile, riverTile) {
+  const [x0, y0, x1, y1] = region.r, w = x1 - x0, h = y1 - y0;
+  const layer = document.createElement('canvas'); layer.width = w; layer.height = h;
+  const l = layer.getContext('2d');
+  const [dx, dy] = region.flow, len = Math.hypot(dx, dy);
+  const tile = region.fall ? fallTile : riverTile;
+  return { ...region, x: x0, y: y0, w, h, mask, layer, l,
+    angle: Math.atan2(-dx / len, dy / len) * 180 / Math.PI,
+    patterns: [l.createPattern(tile, 'repeat'), l.createPattern(tile, 'repeat')] };
 }
 function paintWater(c, regions, time, overlay = true) {
   for (const p of regions) {
