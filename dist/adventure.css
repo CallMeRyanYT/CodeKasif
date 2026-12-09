@@ -367,7 +367,6 @@ html[data-scenery-motion=off] .map-traveler img{animation:none}
   .adventure-map:has(.all-missions.mars-map){background:#2a0f08 url('/assets/mars-map-blur.webp') center/cover no-repeat!important}
   .adventure-map:has(.all-missions.ice-map){background:#0b1f3a url('/assets/ice-map-blur.webp') center/cover no-repeat!important}
 }
-}
 
 /* The fact robot on every world map: top left, under the icon strip, where no
    mission sits on any map. Tap: the next fact pops in. */
