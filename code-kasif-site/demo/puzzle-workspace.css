@@ -1,0 +1,303 @@
+/* The guide, play board, and right-hand puzzle canvas share one screen. */
+.play-page.puzzle-mode{--puzzle-card-width:164px;--puzzle-card-height:58px;--puzzle-guide-width:clamp(220px,19vw,365px);padding:10px 2vw;grid-template-rows:78px minmax(0,1fr);gap:10px}
+.puzzle-mode .play-header{height:78px;max-width:none}
+.puzzle-mode .play-header>.mission-road{align-self:center}
+@media(min-width:761px){
+  .play-page.puzzle-mode .wood-sign{display:flex;flex-direction:column;justify-content:center;gap:3px;height:100%;min-height:0;padding:4px 14px}
+  .play-page.puzzle-mode .wood-sign h1{margin:0;line-height:1.15}
+  .play-page.puzzle-mode .wood-sign>span,.play-page.puzzle-mode .wood-sign small{display:block;font-size:9px;line-height:1.2}
+}
+.puzzle-mode .play-layout,.puzzle-mode.play-chapter-0 .play-layout{max-width:none;grid-template-columns:var(--puzzle-guide-width) minmax(0,1fr) clamp(350px,32vw,610px);grid-template-rows:minmax(0,1fr);gap:16px}
+.puzzle-mode .play-stage{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+.puzzle-mode .play-stage>.scene-wrap{flex:1;min-height:0}
+.puzzle-mode .scene-topline{top:3px;left:10px;right:10px;justify-content:flex-end}
+.puzzle-mode .scene-tag{font-size:9px}
+.puzzle-editor{grid-column:3;grid-row:1;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #b5a080;border-radius:20px;background:#fffaf1ed;box-shadow:0 5px 18px #5f3b2026}
+.puzzle-heading{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;flex:0 0 auto;min-height:47px;padding:8px 13px;border-bottom:1px solid #cbb99b;background:#fff8eefa;color:#294d5e}
+.puzzle-heading h2{margin:0;font:800 13px 'DM Sans',sans-serif;letter-spacing:.8px}
+.puzzle-heading>.program-budget{grid-column:2;min-width:112px;padding:7px 14px;border:1px solid #ffe69a;border-bottom:3px solid #bb780e;border-radius:9px;background:#ffbd36;color:#5c3707;text-align:center;font-size:12px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.puzzle-heading>.program-budget.is-over-target{background:#ffe0dc;color:#aa241f;border-color:#ef9690;border-bottom-color:#c43c37}
+/* Too many blocks: the counter beats gently with a red glow, so the child sees it at once.
+   Only transform and opacity move (cheap on tablets); the glow is a ring behind the badge. */
+.puzzle-heading>.program-budget{position:relative}
+.puzzle-heading>.program-budget.is-over-target{animation:budget-pulse 1.1s ease-in-out infinite}
+.puzzle-heading>.program-budget.is-over-target:after{content:'';position:absolute;inset:-3px;z-index:-1;border-radius:12px;box-shadow:0 0 12px 3px #ff4a3d,0 0 0 2px #ff6b5e99;opacity:.35;animation:budget-glow 1.1s ease-in-out infinite;pointer-events:none}
+@keyframes budget-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes budget-glow{0%,100%{opacity:.3}50%{opacity:1}}
+.puzzle-heading .icon-button{width:30px;height:30px;flex-shrink:0;background:#e8dfce;color:#795a37}
+.puzzle-heading .icon-button .icon{width:18px;height:18px}
+.puzzle-editor>.first-mission-tip{flex:0 0 auto;margin:8px;border-radius:10px;padding:7px 9px;background:#e9f6ef;color:#27556a;box-shadow:none}
+.puzzle-editor>.first-mission-tip p{font-size:11px;line-height:1.35}
+.puzzle-body{display:grid;grid-template-columns:104px minmax(0,1fr);flex:1;min-height:0;min-width:0;overflow:hidden}
+.puzzle-toolbox{min-height:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 7px;background:#e3eeeceb;border-right:1px solid #afc7c4;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.puzzle-toolbox{position:relative}
+.puzzle-trash-overlay{display:none;position:absolute;top:50%;left:50%;z-index:10;transform:translate(-50%,-50%);align-items:center;justify-content:center;color:#d93c38;pointer-events:none;filter:drop-shadow(0 2px 1px #fff9)}
+.puzzle-trash-overlay .icon{width:64px;height:64px}
+.puzzle-trash-overlay span{display:none}
+.puzzle-toolbox.puzzle-trash-active{background:#ffd5ce;border-color:#d93c38}
+.puzzle-toolbox.puzzle-trash-active .puzzle-trash-overlay{display:flex}
+.puzzle-toolbox h2,.puzzle-toolbox-title{font:800 10px 'DM Sans',sans-serif;letter-spacing:1px;color:#3c6972;text-align:center}
+.puzzle-mode .puzzle-toolbox .block-palette{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:12px;width:100%;padding:0 0 8px;overflow:visible}
+.puzzle-mode .puzzle-toolbox .palette-block{position:relative;flex:0 0 58px;min-width:0;width:88px;min-height:58px;height:58px;margin:0;padding:7px 4px;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;border:0!important;border-bottom:4px solid #007f94!important;border-radius:8px 8px 5px 5px;background:linear-gradient(#17c9cf,#08a6b8)!important;box-shadow:inset 0 2px 1px #b7fcff80;color:#fff!important;font-size:10px;line-height:1.1;cursor:grab;touch-action:none;user-select:none}
+.puzzle-mode .puzzle-toolbox .palette-block .icon{width:26px;height:26px;flex-shrink:0}
+.puzzle-mode .puzzle-toolbox .palette-block:before{display:none!important}
+.puzzle-mode .puzzle-toolbox .palette-block:after{content:'';position:absolute;left:24px;right:auto;top:auto;bottom:-7px;width:21px;height:8px;background:#08a6b8!important;border-radius:0 0 5px 5px}
+.puzzle-mode .puzzle-toolbox .palette-block.collect{background:linear-gradient(#678ef0,#4268c9)!important;border-bottom-color:#2a428e!important}
+.puzzle-mode .puzzle-toolbox .palette-block.collect:after{background:#4268c9!important}
+.puzzle-trash{margin-top:auto;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:72px;min-height:61px;border:2px dashed #92abaa;border-radius:13px;background:#f4f9f5b3;color:#577b7b;font-size:10px;text-align:center}
+.puzzle-trash .icon{width:26px;height:26px}
+.puzzle-trash.puzzle-trash-active{background:#ffe0d6;border-color:#c45b43;color:#a1392c}
+.puzzle-mode .puzzle-canvas{position:relative;display:block;flex:1;width:100%;height:100%;min-height:0;max-height:none;margin:0;padding:0;border:0;border-radius:0;background-color:#fffcf5e6;background-image:radial-gradient(#a69a7b45 .8px,transparent .8px);background-size:18px 18px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:auto;scrollbar-width:thin;scrollbar-color:#99b4b3 #ecede3;touch-action:pan-x pan-y}
+.puzzle-plane{position:relative;min-width:100%;min-height:100%;isolation:isolate}
+.puzzle-stack{position:absolute;display:flex;flex-direction:column;align-items:flex-start;width:var(--puzzle-card-width);min-width:var(--puzzle-card-width);margin:0;padding:0;list-style:none}
+.puzzle-toolbox h2{margin:0}
+.puzzle-fixed{margin-left:auto;font-size:17px;opacity:.5}
+.puzzle-connect{position:absolute;top:-20px;right:0;z-index:8;width:24px;height:22px;padding:0;border:1px solid #599ba2;border-radius:5px;background:#edfefa;color:#27616b;font-size:18px;line-height:1;cursor:pointer}
+.puzzle-canvas-note{position:absolute;left:12px;bottom:8px;max-width:calc(100% - 24px);color:#5a777b;font-size:10px;line-height:1.4;pointer-events:none}
+.puzzle-command{box-sizing:border-box}
+.puzzle-command .icon{width:27px;height:27px;flex-shrink:0}
+.puzzle-card,.puzzle-mode .puzzle-card.program-item{position:relative;display:block;flex:0 0 var(--puzzle-card-height);width:var(--puzzle-card-width);min-width:var(--puzzle-card-width);height:var(--puzzle-card-height);margin:0;padding:0;cursor:grab;touch-action:none;user-select:none;transition:transform 100ms ease-out}
+.puzzle-mode .puzzle-card>.puzzle-command,.puzzle-card>.puzzle-command{position:relative;display:flex;align-items:center;justify-content:flex-start;flex-direction:row;gap:8px;width:100%;height:var(--puzzle-card-height,58px);min-height:var(--puzzle-card-height,58px);margin:0;padding:10px 23px 8px 17px;border:0!important;border-bottom:3px solid #007f94!important;border-radius:6px 6px 4px 4px;background:linear-gradient(#17cbd2,#08a7b9)!important;box-shadow:inset 0 2px 1px #bdfeff70;color:#fff!important;font-size:11px;line-height:1.15;text-align:left;clip-path:polygon(0 0,22px 0,22px 4px,28px 8px,42px 8px,48px 4px,48px 0,100% 0,100% 100%,0 100%);overflow:visible}
+.puzzle-mode .puzzle-card>.puzzle-command:before,.puzzle-card>.puzzle-command:before{display:none!important}
+.puzzle-mode .puzzle-card>.puzzle-command:after,.puzzle-card>.puzzle-command:after{display:none!important}
+.puzzle-card:after{content:'';position:absolute;left:22px;top:var(--puzzle-card-height,58px);bottom:auto;width:26px;height:8px;border-radius:0;clip-path:polygon(0 0,100% 0,100% 50%,calc(100% - 6px) 100%,6px 100%,0 50%);background:#08a7b9;z-index:3;pointer-events:none}
+.puzzle-mode .puzzle-card>.puzzle-command .icon,.puzzle-card>.puzzle-command .icon{flex-shrink:0;width:27px;height:27px}
+.puzzle-card>.block-number{display:none}
+.puzzle-card .command-text{display:block;min-width:0}
+.puzzle-card .command-text small{display:block;margin-top:2px;color:#e7feff;font-size:9px}
+.puzzle-card>.block-delete{position:absolute;right:3px;top:5px;width:21px;height:21px;padding:0;border:1px solid #b9f6f6;background:#0a8da0;color:#eaffff;border-radius:50%;font-size:17px;line-height:1;z-index:6;opacity:0}
+.puzzle-card:hover>.block-delete,.puzzle-card:focus-within>.block-delete{opacity:1}
+.puzzle-mode .puzzle-card.has-direction-count>.puzzle-command{flex-direction:column;justify-content:center;gap:1px;align-items:flex-start;padding:8px 79px 6px 12px;height:58px;min-height:58px}
+.puzzle-mode .puzzle-card.has-direction-count>.puzzle-command .icon{width:20px;height:20px}
+.puzzle-card .direction-count{right:5px;top:21px;z-index:5}
+.puzzle-ghost .direction-count{position:absolute;display:flex;align-items:center;gap:3px;color:#fff}
+.puzzle-ghost .direction-count button{display:grid;place-items:center;padding:0;border:1px solid #baf8ff;border-radius:6px;background:#006c87;color:white;font-weight:800;line-height:1}
+.puzzle-ghost .direction-count output{display:block;min-width:15px;text-align:center;font-weight:800}
+.puzzle-ghost .puzzle-card.has-direction-count>.puzzle-command{padding-right:79px;gap:3px}
+.puzzle-card .direction-count button{width:22px;min-width:22px;height:25px;font-size:17px}
+.puzzle-card .direction-count output{font-size:12px}
+.puzzle-card.collect>.puzzle-command{background:linear-gradient(#678ff4,#4268ce)!important;border-bottom-color:#2c478f!important}
+.puzzle-card.collect:after{background:#4268ce}
+.puzzle-mode .puzzle-start{position:absolute;display:flex;flex-direction:row;gap:8px;align-items:center;justify-content:flex-start;flex:none;min-width:164px;width:164px;height:58px;min-height:58px;margin:0;padding:12px 17px;border:0;border-bottom:3px solid #b97910;border-radius:13px 13px 5px 5px;background:linear-gradient(#ffd161,#ffad25);box-shadow:inset 0 2px 1px #fff0b5;color:#664008;font-size:13px;font-weight:800;text-align:left;z-index:6;cursor:pointer;user-select:none}
+.puzzle-mode .puzzle-start:after{content:'';position:absolute;left:22px;right:auto;top:var(--puzzle-card-height,58px);bottom:auto;width:26px;height:8px;border-radius:0;clip-path:polygon(0 0,100% 0,100% 50%,calc(100% - 6px) 100%,6px 100%,0 50%);background:#ffad25;z-index:6}
+.puzzle-mode .puzzle-start .icon{width:25px;height:25px;flex-shrink:0}
+.puzzle-mode .puzzle-start:disabled{opacity:.65;cursor:default}
+.puzzle-mode .puzzle-start.tip-source,.puzzle-mode .puzzle-start.tip-target{outline-offset:-4px}
+.puzzle-mode.play-page .first-block-slot{position:absolute;display:grid;place-items:center;min-width:164px;width:164px;height:58px;margin:0;padding:5px;border:2px dashed #63aeb5;border-radius:7px;background:#d5eeea8c;color:#4b7a80;font-size:11px;pointer-events:none}
+.puzzle-snap-target{position:absolute;width:164px;height:4px;border:0;border-radius:2px;background:#e2a82f;box-shadow:0 0 0 2px #fff5c28a;pointer-events:none;z-index:8}
+.puzzle-being-dragged{opacity:.28}
+.puzzle-ghost{--puzzle-card-width:164px;--puzzle-card-height:58px;position:fixed;z-index:1000;pointer-events:none;width:164px;filter:drop-shadow(0 9px 9px #144b6155);transform:none;transform-origin:30px 20px}
+.puzzle-ghost .puzzle-card{width:164px;height:58px;--puzzle-card-height:58px}
+.puzzle-ghost .block-delete{display:none}
+.puzzle-mode .tip-ghost{display:block;border:0;border-radius:0;background:transparent;box-shadow:none;filter:drop-shadow(0 3px 3px #144b6126)}
+.puzzle-mode .tip-ghost .puzzle-command{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;height:100%;padding:10px 23px 8px 17px;border-radius:6px 6px 4px 4px;background:linear-gradient(#17cbd2,#08a7b9);box-shadow:inset 0 -3px #007f94,inset 0 2px 1px #bdfeff70;color:white;clip-path:polygon(0 0,22px 0,22px 4px,28px 8px,42px 8px,48px 4px,48px 0,100% 0,100% 100%,0 100%);font-size:11px}
+.puzzle-mode .tip-ghost:after{content:'';position:absolute;left:22px;top:58px;width:26px;height:8px;background:#08a7b9;clip-path:polygon(0 0,100% 0,100% 50%,calc(100% - 6px) 100%,6px 100%,0 50%)}
+@media(prefers-reduced-motion:reduce){.puzzle-card,.puzzle-mode .puzzle-card.program-item{transition:none}}
+@keyframes tip-drag-hand{0%,12%{transform:translate(calc(var(--from-x) + var(--hand-offset-x,19px)),calc(var(--from-y) + var(--hand-offset-y,19px)));opacity:1}55%,80%{transform:translate(calc(var(--to-x) + var(--hand-offset-x,19px)),calc(var(--to-y) + var(--hand-offset-y,19px)));opacity:1}90%,100%{transform:translate(calc(var(--to-x) + var(--hand-offset-x,19px)),calc(var(--to-y) + var(--hand-offset-y,19px)));opacity:0}}
+@keyframes tip-point{0%,100%{transform:translate(calc(var(--from-x) + var(--hand-offset-x,19px) - 4px),calc(var(--from-y) + var(--hand-offset-y,19px) - 5px))}50%{transform:translate(calc(var(--from-x) + var(--hand-offset-x,19px) - 4px),calc(var(--from-y) + var(--hand-offset-y,19px)))}}
+.puzzle-mode .puzzle-card.executing>.puzzle-command{outline:0;box-shadow:inset 0 0 0 3px #ffe078,inset 0 0 18px #ffed9f80;filter:brightness(1.08);transform:none}
+.puzzle-mode .puzzle-card.executing:after{background:#31bfc0}
+.puzzle-mode .puzzle-feedback{flex:0 0 auto;min-height:0;margin:0;border:0;border-radius:12px;padding:8px 12px;background:#fff3dfee;color:#79502c;font-size:12px;line-height:1.4}
+.puzzle-feedback[hidden]{display:none!important}
+.puzzle-hint{position:fixed;right:2vw;top:96px;z-index:60;max-width:360px;max-height:calc(100dvh - 120px);overflow:auto;padding:16px;border:1px solid #93c1ce;border-radius:16px;background:#f5fff9f5;color:#254d60;box-shadow:0 8px 28px #193d5a38;font-size:13px;line-height:1.5}
+.puzzle-hint p{margin:0 0 12px;overflow-wrap:anywhere}
+.puzzle-hint h2{margin:0 24px 8px 0;font-size:18px;line-height:1.25}
+.puzzle-hint-close{position:absolute;right:8px;top:8px;width:25px;height:25px;border:0;border-radius:50%;background:#dfede8;color:#315a62;font-size:20px;line-height:1;cursor:pointer}
+.puzzle-hint[hidden]{display:none}
+.puzzle-hint .secondary{font-size:12px}
+
+/* The large guide has its own left gutter and extends below the viewport. */
+.puzzle-mode .mission-companion{position:fixed;grid-column:1;grid-row:1;left:2vw;bottom:calc(var(--puzzle-guide-width)*-.38);display:block;width:var(--puzzle-guide-width);min-width:0;height:auto;padding:0;overflow:visible;z-index:20;pointer-events:none}
+.puzzle-mode .companion-bubble{position:absolute;left:8px;bottom:calc(100% - 8px);width:calc(100% - 16px);max-height:none;padding:16px 17px;border-radius:24px 24px 24px 8px;box-shadow:0 4px 12px #193a4526}
+.puzzle-mode .companion-bubble:after{left:45%;top:auto;bottom:-11px;width:20px;height:20px;transform:rotate(45deg);box-shadow:3px 3px 0 var(--tail-drop)}
+.puzzle-mode .companion-name{font-size:11px;margin-bottom:7px}
+.puzzle-mode .companion-tip{font-size:16px;line-height:1.4}
+.puzzle-mode .companion-robot{position:relative;display:block;width:100%;height:auto;object-fit:contain;object-position:center top}
+html[data-theme=dark] .puzzle-editor{background:#103044ef;border-color:#477e91}
+html[data-theme=dark] .puzzle-heading{background:#173b50;color:#dff7ff;border-color:#3b6677}
+html[data-theme=dark] .puzzle-toolbox{background:#173d4f;border-color:#3e6979}
+html[data-theme=dark] .puzzle-toolbox h2,html[data-theme=dark] .puzzle-toolbox-title{color:#b7e4ec}
+html[data-theme=dark] .puzzle-mode .puzzle-canvas{background-color:#153248ed;background-image:radial-gradient(#81becd50 .8px,transparent .8px)}
+html[data-theme=dark] .puzzle-hint{background:#15394ff5;color:#e4f7ff;border-color:#548fa5}
+html[data-theme=dark] .puzzle-trash{background:#1b4254;color:#afd9df}
+html[data-theme=dark] .puzzle-canvas-note{color:#9ac2cd}
+html[data-theme=dark] .puzzle-editor>.first-mission-tip{background:#1f495a;color:#defaff}
+html[data-theme=light] .play-page.puzzle-mode .puzzle-canvas{background-color:#fffcf5e6;background-image:radial-gradient(#a69a7b45 .8px,transparent .8px)}
+@media(max-width:1050px) and (min-width:761px){
+  .play-page.puzzle-mode{--puzzle-guide-width:clamp(160px,18vw,200px)}
+  .puzzle-mode .play-layout,.puzzle-mode.play-chapter-0 .play-layout{grid-template-columns:var(--puzzle-guide-width) minmax(0,1fr) clamp(290px,32vw,336px);gap:12px}
+  .puzzle-body{grid-template-columns:90px minmax(0,1fr)}
+  .puzzle-toolbox{padding-inline:4px}
+  .puzzle-mode .puzzle-toolbox .palette-block{width:78px;min-width:78px}
+  .puzzle-mode .companion-bubble{padding:12px 13px}
+  .puzzle-mode .companion-tip{font-size:13px;line-height:1.35}
+}
+@media(min-width:761px) and (max-height:600px){
+  .play-page.puzzle-mode{--puzzle-guide-width:clamp(160px,18vw,45dvh);grid-template-rows:64px minmax(0,1fr);padding-block:7px;gap:7px}
+  .puzzle-mode .play-header{height:64px}
+  .puzzle-mode .companion-bubble{padding:10px 12px}
+  .puzzle-mode .companion-tip{font-size:12px;line-height:1.35}
+  .puzzle-heading{min-height:40px;padding-block:5px}
+}
+@media(max-width:760px){
+  .play-page.puzzle-mode{padding:7px 10px;grid-template-rows:auto minmax(0,1fr);gap:7px}
+  .play-page.puzzle-mode .play-header{height:auto;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+  .puzzle-mode .play-header>.play-brand{grid-column:1;grid-row:1}
+  .play-page.puzzle-mode .play-header>.play-tools{grid-column:2;grid-row:1;justify-content:flex-end}
+  .puzzle-mode .play-header>.mission-road{grid-column:1/-1;grid-row:2}
+  .puzzle-mode .play-layout,.puzzle-mode.play-chapter-0 .play-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(150px,.85fr) 124px minmax(230px,1fr);gap:7px}
+  .puzzle-mode .play-stage{grid-column:1;grid-row:1}
+  .puzzle-editor{grid-column:1;grid-row:3;border-radius:15px}
+  .puzzle-heading{min-height:38px;padding:5px 10px}
+  .puzzle-heading h2{font-size:11px}
+  .puzzle-heading>.program-budget{font-size:11px;min-width:104px;padding:5px 10px}
+  .puzzle-body{grid-template-columns:86px minmax(0,1fr)}
+  .puzzle-toolbox{gap:9px;padding:10px 4px}
+  .puzzle-mode .puzzle-toolbox .palette-block{width:74px;min-width:74px;height:54px;min-height:54px;flex-basis:54px;font-size:9px}
+  .puzzle-mode .puzzle-toolbox .palette-block .icon{width:24px;height:24px}
+  .puzzle-mode .mission-companion{position:relative;grid-column:1;grid-row:2;left:auto;bottom:auto;display:flex;flex-direction:row-reverse;align-items:center;width:100%;height:124px;gap:8px;overflow:hidden;z-index:auto}
+  .puzzle-mode .companion-robot{bottom:-22px;flex-shrink:0;width:110px;height:auto;align-self:flex-end}
+  .puzzle-mode .companion-bubble{position:relative;flex:1;left:auto;bottom:auto;width:auto;padding:9px 11px;border-radius:16px}
+  .puzzle-mode .companion-bubble:after{left:-9px;width:16px;height:16px;bottom:auto;top:50%;transform:translateY(-50%) rotate(135deg);box-shadow:none}
+  .puzzle-mode .companion-name{font-size:9px;margin-bottom:4px}
+  .puzzle-mode .companion-tip{font-size:12px;line-height:1.3}
+  .puzzle-editor>.first-mission-tip{margin:5px;padding:5px 7px;gap:5px}
+  .puzzle-editor>.first-mission-tip p{font-size:10px}
+  .puzzle-trash{min-width:64px;min-height:48px;font-size:9px}
+  .puzzle-hint{right:10px;top:104px;left:10px;max-width:none}
+}
+/* Dragging a program block: the palette fades away and a friendly trash can
+   takes its place; its lid opens when the block is over it. */
+.puzzle-toolbox .block-palette,.puzzle-toolbox h2{transition:opacity .18s,transform .18s}
+.puzzle-dragging-stack .puzzle-toolbox .block-palette,.puzzle-dragging-stack .puzzle-toolbox h2{opacity:0;transform:scale(.85);pointer-events:none}
+.puzzle-dragging-stack .puzzle-toolbox{background:#fff1ee;border-color:#f3a99c;transition:background .18s,border-color .18s}
+.puzzle-dragging-stack .puzzle-toolbox .puzzle-trash-overlay{display:flex;flex-direction:column;gap:8px;filter:none;color:#e0503f}
+.puzzle-trash-overlay .trash-can{width:64px;height:76px;overflow:visible;transition:transform .2s}
+.trash-can .trash-lid{fill:#ff7b66;stroke:#b8382a;stroke-width:3;transform-box:fill-box;transform-origin:8% 100%;transition:transform .2s}
+.trash-can .trash-body{fill:#ff8f7c;stroke:#b8382a;stroke-width:3;stroke-linejoin:round}
+.trash-can .trash-ribs{stroke:#c94a3a;stroke-width:3.5;stroke-linecap:round;opacity:.55}
+.puzzle-dragging-stack .puzzle-trash-overlay span{display:block;font:800 13px/1.2 Outfit,system-ui,sans-serif;text-align:center;color:#b8382a;max-width:90px}
+.puzzle-toolbox.puzzle-trash-active{background:#ffd8cf!important;border-color:#e0503f!important}
+.puzzle-trash-active .trash-can{transform:scale(1.12)}
+.puzzle-trash-active .trash-can .trash-lid{transform:rotate(-28deg) translate(-4px,-6px)}
+.puzzle-trash-active .trash-can .trash-body{fill:#ff6b55}
+html[data-theme=dark] .puzzle-dragging-stack .puzzle-toolbox{background:#3a2226;border-color:#c86a5d}
+/* KAŞİF stands on the bottom edge of the screen with his wheels showing. */
+@media(orientation:landscape){.puzzle-mode .mission-companion{bottom:0}}
+/* Wide screens: no empty band at the top. The header row is only as tall as the
+   Home / sound / language buttons, so the code panel and the board start right below
+   them and grow taller. The logo hangs into the empty top of the left column, and the
+   mission bar is placed above the board by alignMissionRoad. */
+@media(min-width:761px) and (orientation:landscape){
+  .play-page.puzzle-mode{padding-top:10px;grid-template-rows:52px minmax(0,1fr);gap:8px}
+  .puzzle-mode .play-header{height:52px;align-items:start}
+  .puzzle-mode .play-header>.play-tools{align-self:start}
+  .puzzle-mode .play-header>.play-brand{align-self:start;position:relative;z-index:2}
+}
+
+/* Scratch-style Repeat: the orange top ("Repeat [−] 3 [+]"), the cards inside
+   drawn in the C, and the orange bottom with a ↻. */
+.puzzle-card.loop>.puzzle-command{background:linear-gradient(#ffbf3c,#ff9f1a)!important;border-bottom-color:#c77700!important;border-radius:13px 13px 3px 0!important;padding-right:92px!important;color:#4a2a00}
+.puzzle-card.loop:after{background:#ff9f1a;left:38px}
+.puzzle-card.loop>.puzzle-command .icon{color:#4a2a00}
+.puzzle-card .loop-count{position:absolute;right:6px;top:15px;display:flex;align-items:center;gap:4px;z-index:5}
+.puzzle-card .loop-count button{display:grid;place-items:center;width:26px;height:26px;padding:0;border:2px solid #fff3d6;border-radius:8px;background:#e07f00;color:#fff;font:900 18px/1 Outfit,system-ui,sans-serif;cursor:pointer}
+.puzzle-card .loop-count button:disabled{opacity:.45;cursor:default}
+.puzzle-card .loop-count output{display:grid;place-items:center;min-width:28px;height:26px;border-radius:13px;background:#fff;color:#4a2a00;font:900 15px/1 Outfit,system-ui,sans-serif}
+/* Cards inside a Repeat sit in the C, with the orange arm down their left. */
+.puzzle-card.in-loop{margin-left:18px!important}
+.puzzle-card.in-loop:before{content:'';position:absolute;left:-18px;top:-2px;bottom:-2px;width:18px;background:#ff9f1a;box-shadow:inset -3px 0 0 #d98300;z-index:1;pointer-events:none}
+.puzzle-card.loop-end{cursor:default}
+.puzzle-card.loop-end:after{background:#ff9f1a;left:22px}
+.puzzle-card.loop-end>.loop-end-arrow{position:absolute;inset:0 0 18px 0;display:flex;align-items:center;justify-content:flex-end;padding-right:14px;border-radius:0 3px 13px 13px;background:linear-gradient(#ffb02a,#ff9f1a);border-bottom:3px solid #c77700;color:#4a2a00}
+.puzzle-card.loop-end>.loop-end-arrow .icon{width:22px;height:22px}
+.puzzle-card.loop-end:before{content:'';position:absolute;left:0;top:-2px;width:18px;height:6px;background:#ff9f1a;pointer-events:none}
+.palette-block.loop{background:linear-gradient(#ffbf3c,#ff9f1a)!important;border-color:#c77700!important;color:#4a2a00!important}
+.palette-block.loop .icon{color:#4a2a00}
+/* Room for "Repeat" / "Tekrarla" beside − n +: the C shape says enough, so no icon. */
+.puzzle-card.loop>.puzzle-command{padding-left:12px!important;padding-right:84px!important}
+.puzzle-card.loop>.puzzle-command .icon{display:none}
+.puzzle-card.loop .command-text{font-size:14px;font-weight:800;white-space:nowrap}
+.puzzle-card .loop-count{gap:3px;right:5px;top:16px}
+.puzzle-card .loop-count button{width:24px;height:24px;font-size:17px}
+.puzzle-card .loop-count output{min-width:24px;height:24px;font-size:14px}
+/* While a Repeat is open for tapping, its bottom shows a ✓ to close it. */
+.puzzle-card.loop-end.is-open>.loop-end-arrow{box-shadow:0 0 0 3px #fff4c2,0 0 14px #ffcf5a}
+.puzzle-card .loop-done{position:absolute;left:26px;top:4px;height:26px;padding:0 12px;border:2px solid #e9ffe9;border-radius:13px;background:linear-gradient(#36d46f,#16a34a);color:#fff;font:900 16px/1 Outfit,system-ui,sans-serif;z-index:6;cursor:pointer}
+
+/* Repeat, final look: dark purple, and a bottom piece that fills its slot so the
+   connector under it touches the next block (no floating tab). */
+.puzzle-card.loop>.puzzle-command{background:linear-gradient(#7c4ddb,#5b2bb5)!important;border-bottom-color:#3b1a7a!important;color:#fff!important}
+.puzzle-card.loop:after{background:#5b2bb5}
+.puzzle-card.loop .command-text{color:#fff}
+.puzzle-card .loop-count button{border-color:#d9c8ff;background:#3f1d86}
+.puzzle-card .loop-count output{color:#3b1a7a}
+.puzzle-card.in-loop:before{background:#5b2bb5;box-shadow:inset -3px 0 0 #3b1a7a}
+.puzzle-card.loop-end:before{background:#5b2bb5}
+.puzzle-card.loop-end>.loop-end-arrow{inset:0;border-radius:0 3px 13px 13px;background:linear-gradient(#6a3bc9,#5b2bb5);border-bottom:3px solid #3b1a7a;color:#fff}
+.puzzle-card.loop-end:after{background:#5b2bb5}
+.puzzle-card.loop-end.is-open>.loop-end-arrow{box-shadow:0 0 0 3px #e4d8ff,0 0 14px #a78bfa}
+.palette-block.loop{background:linear-gradient(#7c4ddb,#5b2bb5)!important;border-color:#3b1a7a!important;color:#fff!important}
+.palette-block.loop .icon{color:#fff}
+.palette-block.loop span{color:#fff}
+/* The palette's Repeat button matches the purple Repeat block. */
+.puzzle-mode .puzzle-toolbox .palette-block.loop{background:linear-gradient(#7c4ddb,#5b2bb5)!important;border-color:#a78bfa!important;border-bottom-color:#3b1a7a!important;color:#fff!important}
+.puzzle-mode .puzzle-toolbox .palette-block.loop:after{background:#5b2bb5!important}
+.puzzle-mode .puzzle-toolbox .palette-block.loop .icon,.puzzle-mode .puzzle-toolbox .palette-block.loop span{color:#fff!important}
+
+@media(min-width:761px) and (orientation:landscape){.puzzle-mode .play-header>.play-tools{grid-column:3;justify-self:end}}
+/* Turn blocks are green: Forward stays cyan and Repeat purple. */
+.puzzle-mode .puzzle-toolbox .palette-block:is(.turnLeft,.turnRight){background:linear-gradient(#34c46a,#1f9a4d)!important;border-bottom-color:#13662f!important;color:#fff!important}
+.puzzle-mode .puzzle-toolbox .palette-block:is(.turnLeft,.turnRight):after{background:#1f9a4d!important}
+.puzzle-card:is(.turnLeft,.turnRight)>.puzzle-command{background:linear-gradient(#3ccf73,#22a152)!important;border-bottom-color:#13662f!important;color:#fff!important}
+.puzzle-card:is(.turnLeft,.turnRight):after{background:#22a152!important}
+/* Quiz mission (Mars 15): choose the block set that gets KAŞİF to the crystal, then Submit. */
+.quiz-editor .puzzle-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.quiz-editor .puzzle-heading h2{text-transform:none;letter-spacing:0;font-size:18px}
+.quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px;overflow:auto;min-height:0;flex:1}
+.quiz-option{display:flex;gap:10px;align-items:flex-start;padding:12px;border:3px solid #2c5a7a;border-radius:16px;background:#0b2a45;color:#fff;text-align:left;cursor:pointer;font:inherit;transition:border-color .15s,box-shadow .15s}
+.quiz-option:disabled{cursor:default}
+.quiz-option.is-chosen{border-color:#ffd23f;box-shadow:0 0 0 4px #ffd23f40}
+.quiz-option.is-wrong{border-color:#e8473a;opacity:.6}
+.quiz-dot{flex:none;width:22px;height:22px;margin-top:2px;border:3px solid #9fc8e0;border-radius:50%}
+.quiz-option.is-chosen .quiz-dot{border-color:#ffd23f;background:radial-gradient(circle,#ffd23f 0 45%,transparent 50%)}
+.quiz-option.is-wrong .quiz-dot{border-color:#e8473a;background:none}
+.quiz-blocks{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.quiz-block{display:flex;align-items:center;gap:6px;padding:4px 9px;border-radius:7px;border-bottom:3px solid #007f94;background:linear-gradient(#22c9dc,#0aa2b6);color:#fff;font:800 13px/1.2 Outfit,system-ui,sans-serif;white-space:nowrap}
+.quiz-block .icon{flex:none;width:16px;height:16px}
+.quiz-block:is(.turnLeft,.turnRight){border-bottom-color:#13662f;background:linear-gradient(#34c46a,#1f9a4d)}
+.quiz-block.executing{outline:3px solid #ffd23f;outline-offset:1px}
+.quiz-submit{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border:0;border-bottom:4px solid #c25e00;border-radius:14px;background:linear-gradient(#ffb12b,#ff8a1f);color:#3a1d00;font:900 17px/1 Outfit,system-ui,sans-serif;cursor:pointer}
+.quiz-submit:disabled{opacity:.45;cursor:default}
+.quiz-submit .icon{width:18px;height:18px}
+
+/* An empty Repeat: the C's arm, a dashed slot for the first block, and a shorter bottom bar. */
+.puzzle-card.loop-end.is-empty:before{height:auto;bottom:22px}
+.puzzle-card.loop-end.is-empty>.loop-end-arrow{top:34px}
+.puzzle-card.loop-end.is-empty .loop-done{display:none}
+.puzzle-card .loop-slot{position:absolute;left:22px;right:4px;top:3px;height:27px;display:flex;align-items:center;padding-left:10px;border:2px dashed #c4b5fd;border-radius:8px;background:#7c4ddb33;color:#e9e2ff;font:800 12px/1 Outfit,system-ui,sans-serif;white-space:nowrap;overflow:hidden;pointer-events:none}
+/* Blocks not joined to Start are see-through: they will not run. */
+.puzzle-stack.puzzle-detached{opacity:.5}
+.puzzle-stack.puzzle-detached:focus-within{opacity:.75}
+/* ✕: a small square inside the block's right end, always visible (tablets have no hover). */
+.play-page .puzzle-card.program-item>.block-delete,.puzzle-card>.block-delete{left:auto;right:8px;top:16px;width:26px;height:26px;margin:0;border:1.5px solid #ffffffa6;border-radius:7px;background:#00000026;color:#fff;font:700 18px/1 Outfit,system-ui,sans-serif;display:grid;place-items:center;opacity:1}
+.play-page .puzzle-card>.block-delete:hover,.play-page .puzzle-card>.block-delete:focus-visible{background:#e8473a;border-color:#fff}
+.puzzle-card>.block-delete:disabled{opacity:.35}
+/* The Repeat's ✕ sits in its bottom bar, beside the loop arrow. */
+.play-page .puzzle-card.loop-end>.block-delete,.puzzle-card.loop-end>.block-delete{right:44px;top:18px;width:22px;height:22px;font-size:16px;z-index:7}
+.play-page .puzzle-card.loop-end.is-empty>.block-delete,.puzzle-card.loop-end.is-empty>.block-delete{top:35px}
+/* The dragged block rides on its own GPU layer, placed by transform, with a
+   plain shadow painted once (a CSS filter here was redrawn on every move). */
+.puzzle-ghost{left:0;top:0;filter:none;transform-origin:0 0;will-change:transform}
+.puzzle-ghost .puzzle-card>.puzzle-command{box-shadow:0 9px 14px #144b6140}
+/* Start over: clears every block from the program. It sits right of the counter in the
+   heading's free third column and wears the panel's own teal, so it blends in. */
+.puzzle-heading>.program-clear{grid-column:3;justify-self:end;display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;padding:6px 12px 5px;border:1px solid #4f8296;border-bottom:3px solid #0d2d3d;border-radius:9px;background:#1f4d63;color:#dff7ff;font:800 12px 'DM Sans',sans-serif;letter-spacing:.2px;white-space:nowrap;cursor:pointer;transition:background .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.puzzle-heading>.program-clear:hover{background:#28637d}
+.puzzle-heading>.program-clear:active{transform:translateY(2px);border-bottom-width:1px;margin-bottom:2px}
+.puzzle-heading>.program-clear:focus-visible{outline:2px solid #8fe3ff;outline-offset:2px}
+.program-clear-icon{font-size:15px;line-height:1;transition:transform .3s}
+.program-clear:hover .program-clear-icon{transform:rotate(-200deg)}
+.program-clear-label{overflow:hidden;text-overflow:ellipsis}
+/* Narrow editors keep just the arrow; the name stays in the tooltip and for screen readers. */
+@media(max-width:1100px){.program-clear-label{display:none}.puzzle-heading>.program-clear{padding:5px 9px 4px}}

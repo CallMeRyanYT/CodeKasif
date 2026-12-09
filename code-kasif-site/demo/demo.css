@@ -1,0 +1,40 @@
+/* The few rules the website's demo adds to the game's stylesheets. */
+
+/* The demo fills its frame exactly; the page around it does the scrolling. */
+html,body{height:100%;overflow:hidden;background:#0b1a2c}
+
+/* The game stops a tablet's rubber-band scrolling. In the frame that would trap the
+   finger on phones, so a swipe over the board scrolls the website as usual. */
+html,body{overscroll-behavior:auto!important}
+
+/* The demo's end box: one mission, then only two ways on. Both are links styled like the
+   game's chunky dialog buttons: a quiet one back to the site, a big orange one to the download. */
+.demo-end-text{max-width:34ch;margin:10px auto 0;color:#c9d6ea;font:600 16px/1.4 "DM Sans",system-ui,sans-serif;text-align:center}
+.demo-end-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:22px}
+.demo-end-choices a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 24px;border-radius:18px;border:1px solid #ffffff40;border-bottom-width:5px;font:900 19px/1 Outfit,system-ui,sans-serif;text-decoration:none;transition:transform .15s}
+.demo-end-choices a span[aria-hidden]{font-size:22px;line-height:1}
+.demo-end-back{background:#ffffff14;border-color:#ffffff3a;border-bottom-color:#ffffff26;color:#fff}
+.demo-end-download{background:linear-gradient(#ff9a3d,#f77d22);border-bottom-color:#a84c08;color:#fff;box-shadow:0 0 22px #f77d2255}
+.demo-end-choices a:hover{transform:translateY(-2px)}
+.demo-end-choices a:focus-visible{outline:3px solid #ffc644;outline-offset:4px}
+@media (max-width:520px){.demo-end-choices{flex-direction:column;align-items:stretch}}
+
+/* Off screen (the site says so), nothing animates. */
+html.demo-resting *,html.demo-resting *::before,html.demo-resting *::after{animation-play-state:paused!important}
+
+/* The board's decoration sets its animation with !important and a longer selector, so the
+   rule above never reached it and the trees and crystals kept animating off screen. #app
+   outranks it. Removed rather than paused, and transitions too (KAŞİF's blink). */
+html.demo-resting #app *,html.demo-resting #app *::before,html.demo-resting #app *::after{animation:none!important;transition:none!important}
+
+/* The demo has no big KAŞİF beside the board, so his column (his strip, in portrait) goes
+   too: the board and the program share the whole frame. */
+@media(min-width:761px) and (orientation:landscape){
+  .play-page.puzzle-mode .play-layout,.play-page.puzzle-mode.play-chapter-0 .play-layout{grid-template-columns:minmax(0,1fr) clamp(336px,38vw,610px)}
+  .play-page.puzzle-mode .play-stage{grid-column:1}
+  .play-page.puzzle-mode .puzzle-editor{grid-column:2}
+}
+@media(max-width:760px),(orientation:portrait){
+  .play-page.puzzle-mode .play-layout,.play-page.puzzle-mode.play-chapter-0 .play-layout{grid-template-rows:minmax(0,1.1fr) minmax(230px,1fr)}
+  .play-page.puzzle-mode .puzzle-editor{grid-row:2}
+}

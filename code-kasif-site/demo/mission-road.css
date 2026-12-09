@@ -1,0 +1,28 @@
+/* The mission bar is a small pill of dots, so every mission fits without scrolling. */
+.mission-road{--dot:9px;flex:0 0 auto;justify-self:center;align-self:center;width:max-content;max-width:100%;min-width:0;box-sizing:border-box;padding:3px 10px;border:1px solid #3d6a7e;border-radius:999px;background:#0c2b3dd9;box-shadow:inset 0 1px 0 #ffffff14,0 3px 10px #00101a55;color:#eef8fc;position:relative;z-index:30}
+.mission-road-track{display:flex;align-items:center;justify-content:center;gap:2px;margin:0;padding:0;list-style:none;min-width:0}
+.mission-road-step{display:flex;flex:0 1 auto;min-width:0}
+.mission-road-node{position:relative;display:grid;place-items:center;width:15px;min-width:7px;height:28px;padding:0;border:0;border-radius:8px;background:none;color:#082031;font-family:inherit;font-size:12px;font-weight:800;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mission-road-node:before{content:"";width:var(--dot);height:var(--dot);border-radius:50%;background:#4d6f80;box-shadow:inset 0 0 0 1px #ffffff1c;transition:transform .15s,background .15s}
+.mission-road-step.is-complete .mission-road-node:before{background:#3fc27f}
+.mission-road-step.is-partial .mission-road-node:before{background:#ffc437}
+.mission-road-node:hover:before{transform:scale(1.35)}
+.mission-road-step.is-current .mission-road-node{width:30px;min-width:30px;margin:0 2px}
+.mission-road-step.is-current .mission-road-node:before{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;background:#fff;box-shadow:0 0 0 3px #ffffff33,0 0 12px #8fe3ff88;transform:none}
+.mission-road-step.is-current.is-complete .mission-road-node:before{box-shadow:0 0 0 3px #3fc27f99,0 0 12px #8fe3ff88}
+.mission-road-step.is-current.is-partial .mission-road-node:before{box-shadow:0 0 0 3px #ffc437aa,0 0 12px #8fe3ff88}
+.mission-road-node>span{position:relative}
+.mission-road-node:focus-visible{outline:2px solid #8fe3ff;outline-offset:1px}
+/* The hover label: the mission's number and name, below the dot. */
+.mission-road-node:after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;transform:translate(-50%,-3px);padding:5px 9px;border:1px solid #3d6a7e;border-radius:8px;background:#061925;color:#eef8fc;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 6px 16px #0008;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s,transform .12s;z-index:40}
+.mission-road-node:focus-visible:after{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(hover:hover){.mission-road-node:hover:after{opacity:1;visibility:visible;transform:translate(-50%,0)}}
+.mission-road-step:first-child .mission-road-node:after{left:0;transform:translate(0,-3px)}
+.mission-road-step:last-child .mission-road-node:after{left:auto;right:0;transform:translate(0,-3px)}
+.mission-road-step:is(:first-child,:last-child) .mission-road-node:focus-visible:after{transform:none}
+@media(hover:hover){.mission-road-step:is(:first-child,:last-child) .mission-road-node:hover:after{transform:none}}
+@media(max-width:760px){.mission-road{--dot:7px;padding:2px 8px}.mission-road-node{width:12px;height:24px}.mission-road-step.is-current .mission-road-node{width:26px;min-width:26px}.mission-road-step.is-current .mission-road-node:before{width:20px;height:20px;margin:-10px 0 0 -10px}.mission-road-node{font-size:11px}}
+/* Wide screens: the bar lies just above the board, as wide as its frame (placed by alignMissionRoad). */
+.play-page .play-header{position:relative}
+.mission-road.is-over-board{position:absolute;margin:0;max-width:none;padding:3px 14px}
+.mission-road.is-over-board .mission-road-track{justify-content:space-between}

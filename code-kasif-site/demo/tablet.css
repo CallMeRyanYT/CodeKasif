@@ -1,0 +1,97 @@
+/* Fullscreen button: a large, high-contrast pill until fullscreen is on, then a
+   small corner control so it never covers the board or the map. */
+.fullscreen-toggle{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:900;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 16px;border:3px solid #fff;border-radius:999px;background:linear-gradient(180deg,#ff9b2f,#f06a00);color:#fff;font:800 17px/1 Outfit,system-ui,sans-serif;letter-spacing:.2px;box-shadow:0 5px 0 #a54300,0 10px 22px #00142f80;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.fullscreen-toggle svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fullscreen-toggle:hover{filter:brightness(1.06)}
+.fullscreen-toggle:active{transform:translateY(3px);box-shadow:0 2px 0 #a54300,0 6px 14px #00142f80}
+.fullscreen-toggle:focus-visible{outline:4px solid #ffe066;outline-offset:3px}
+html[data-fullscreen=off] .fullscreen-toggle{animation:fullscreen-nudge 2.4s ease-in-out 3}
+@keyframes fullscreen-nudge{0%,70%,100%{transform:none}80%{transform:translateY(-4px)}90%{transform:none}}
+.fullscreen-toggle.is-on{min-height:46px;width:46px;padding:0;justify-content:center;border-width:2px;background:#061a3bd9;box-shadow:0 3px 10px #0006;opacity:.82}
+.fullscreen-toggle.is-on span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fullscreen-toggle.is-on svg{width:22px;height:22px}
+html[data-device=desktop] .fullscreen-toggle:not(.is-on){min-height:44px;font-size:15px;padding:0 16px 0 12px}
+@media(prefers-reduced-motion:reduce){.fullscreen-toggle{animation:none!important}}
+
+/* Touch screens: smooth scrolling. Fixed backgrounds repaint the whole page on
+   every scroll frame (iPad Safari ignores them anyway), and backdrop blurs over
+   large paintings are re-rendered as content moves beneath them. */
+@media (hover:none),(pointer:coarse){
+  .adventure-shell,.play-page,.play-page.play-chapter-0,html[data-theme=light] .play-page.play-chapter-0{background-attachment:scroll!important}
+  .scene-tag,.camera-tools,.hud-chip,.play-page .mission-panel,.play-page .program-dock,.play-page .play-palette,html[data-theme=light] .play-page .camera-tools{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html,body{overscroll-behavior:none}
+  html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  body{-webkit-touch-callout:none}
+  .mission-node,.mission-road-node,.space-button,.adventure-tools>button,.space-back{touch-action:manipulation}
+}
+/* A game, not a page: dragging the mouse never paints a blue selection over the board,
+   panels or mission bar. Only places where you type (the certificate name) stay selectable. */
+body{-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable]:not([contenteditable=false]){-webkit-user-select:text;user-select:text}
+/* Animated props get their own compositor layer, so sway and float never repaint the board. */
+.classroom-reference-board[data-motion=on] :is(.prop-bush,.reference-crystal-floating),.classroom-board[data-motion=on] .classroom-crystal-gem{will-change:transform}
+.journey-map{contain:layout paint}
+
+/* Tablet sizes: larger targets on the map and comfortable spacing. */
+html[data-device=tablet] .adventure-tools>button{min-width:48px;height:48px}
+@media(min-width:601px) and (max-width:1366px) and (pointer:coarse){
+  .adventure-shell{padding:16px 3vw 16px}
+}
+/* Leave room for the large fullscreen pill until fullscreen is on. */
+html[data-fullscreen=off] .map-sidepanel{padding-bottom:64px}
+@media(max-width:1023px){html[data-fullscreen=off] .map-sidepanel{padding-bottom:0}html[data-fullscreen=off] .adventure-map{padding-bottom:80px}}
+/* Portrait tablets: the board takes the top of the screen at full width, KAŞİF
+   speaks from a strip below it, and the program fills the bottom. */
+@media(min-width:761px) and (orientation:portrait){
+  .puzzle-mode .play-layout,.puzzle-mode.play-chapter-0 .play-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 120px minmax(345px,1fr);gap:10px}
+  .puzzle-mode .play-stage{grid-column:1;grid-row:1}
+  .puzzle-editor{grid-column:1;grid-row:3}
+  .puzzle-mode .mission-companion{position:relative;grid-column:1;grid-row:2;left:auto;bottom:auto;display:flex;flex-direction:row-reverse;align-items:center;width:100%;height:120px;gap:10px;overflow:hidden;z-index:auto}
+  .puzzle-mode .companion-robot{bottom:-26px;flex-shrink:0;width:128px;height:auto;align-self:flex-end}
+  .puzzle-mode .companion-bubble{position:relative;flex:1;left:auto;bottom:auto;width:auto;padding:12px 16px;border-radius:18px}
+  .puzzle-mode .companion-bubble:after{left:-9px;width:16px;height:16px;bottom:auto;top:50%;transform:translateY(-50%) rotate(135deg);box-shadow:none}
+  .puzzle-mode .companion-tip{font-size:16px;line-height:1.35}
+  .puzzle-hint{right:12px;left:12px;max-width:none}
+  .puzzle-mode .puzzle-toolbox{padding-top:8px}
+  .puzzle-mode .puzzle-toolbox .block-palette{gap:7px}
+  .puzzle-mode .puzzle-toolbox .palette-block{height:52px;min-height:52px;flex-basis:52px}
+}
+/* Android app updates: a friendly full-screen wait while new game files install. */
+.app-updating{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#1b4f8f,#061a3b 70%);color:#fff;font-family:Outfit,system-ui,sans-serif}
+.app-updating-card{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:24px}
+.app-updating-card img{width:170px;height:auto;animation:app-update-bob 1.4s ease-in-out infinite}
+.app-updating-card strong{font-size:30px}
+.app-updating-card span{font-size:18px;color:#cfe6ff}
+.app-updating-bar{width:min(420px,80vw);height:18px;border-radius:99px;background:#ffffff26;overflow:hidden;border:2px solid #ffffff55}
+.app-updating-bar i{display:block;height:100%;width:4%;border-radius:inherit;background:linear-gradient(90deg,#ffb238,#ff7a00);transition:width .3s}
+@keyframes app-update-bob{50%{transform:translateY(-10px)}}
+.app-native-update{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:1500;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 28px);padding:12px 14px 12px 18px;border-radius:16px;background:#fff7e8;color:#4a2a00;font:600 16px/1.3 Outfit,system-ui,sans-serif;box-shadow:0 8px 24px #0006;border:2px solid #ffb238}
+.app-native-update a{padding:8px 14px;border-radius:12px;background:#ff8a1f;color:#fff;text-decoration:none;font-weight:800}
+.app-native-update button{border:0;background:none;font-size:24px;line-height:1;color:#7a4a10;cursor:pointer}
+/* Smooth on tablets: one compositor-only float per crystal instead of five
+   SVG animations that repaint every frame, and no filters over moving parts. */
+@media (hover:none),(pointer:coarse){
+  .classroom-board[data-motion=on] :is(.classroom-crystal-gem,.classroom-crystal-aura,.classroom-crystal-shadow,.classroom-crystal-spark){animation:none!important}
+  .classroom-board[data-motion=on] .classroom-crystal .classroom-crystal-art{animation:tablet-crystal-float 2.8s ease-in-out infinite;animation-delay:var(--classroom-crystal-delay,0s);will-change:transform}
+  .classroom-full-grid .classroom-route .classroom-flower,.classroom-marker,.classroom-robot{filter:none!important}
+  .classroom-reference-board .reference-eyes{filter:none}
+}
+@keyframes tablet-crystal-float{0%,100%{transform:translateY(3%)}50%{transform:translateY(-5%)}}
+/* The companion breathes on its own layer; a filter around it would be redone every frame. */
+.mission-companion .companion-robot{filter:none!important}
+.mission-companion .companion-robot::after{content:'';position:absolute;left:18%;right:18%;bottom:2%;height:5%;border-radius:50%;background:#2b1a0e40;z-index:-1}
+.app-version-panel{margin-top:16px;padding:12px 14px;border-radius:14px;background:#eef6fb;color:#22445a;font-size:14px;line-height:1.45}
+.app-version-panel h3{margin:0 0 4px;font-size:15px}
+.app-version-panel p{margin:2px 0}
+.app-version-panel small{opacity:.7}
+.app-version-panel button{margin-top:8px}
+html[data-theme=dark] .app-version-panel{background:#163a52;color:#e3f3ff}
+.app-native-update.is-error{background:#fff0ee;border-color:#e2584a;color:#6a1a12}
+/* Version, bottom left on menu screens (missions keep KAŞİF in that corner). */
+.app-version-label{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));z-index:800;padding:3px 9px;border-radius:8px;background:#02102a99;color:#d8ecff;font:600 12px/1.3 Outfit,system-ui,sans-serif;letter-spacing:.3px;pointer-events:none;-webkit-user-select:none;user-select:none}
+html[data-view=game] .app-version-label{display:none}
+.app-updating-skip{margin-top:18px;padding:12px 22px;border:0;border-radius:14px;background:linear-gradient(#2fd06b,#139a48);color:#fff;font:800 17px/1 Outfit,system-ui,sans-serif;box-shadow:0 4px 0 #0a6a30}
+.app-updating-skip[hidden]{display:none}
+/* Animations that run all the time on the board move on their own layers, so the
+   tablet slides them instead of redrawing them (and their shadows) every frame. */
+.classroom-reference-board[data-motion=on] .prop-tree,.classroom-board[data-motion=on] :is(.classroom-crystal-aura,.classroom-crystal-shadow,.classroom-crystal-spark),.classroom-reference-board[data-motion=on] .reference-robot-art{will-change:transform}
