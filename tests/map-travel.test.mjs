@@ -21,3 +21,10 @@ test('His map position is remembered per chapter and cleared with progress', () 
   resetPositions(storage);
   assert.equal(readPosition(0, storage), null);
 });
+
+test('Following KAŞİF never slides a world map sideways (the tablet bug of December 2026)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../dist/adventure.css', import.meta.url), 'utf8');
+  assert.match(css, /\.adventure-map \.all-missions\.chapter-map-0\{overflow:clip!important\}/, 'a clipped map cannot be scrolled by scrollIntoView');
+  assert.match(css, /\.map-weather\{position:absolute;inset:0;overflow:hidden/, 'the weather layers stay inside the map');
+});

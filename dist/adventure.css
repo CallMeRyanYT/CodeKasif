@@ -368,6 +368,10 @@ html[data-scenery-motion=off] .map-traveler img{animation:none}
   .adventure-map:has(.all-missions.ice-map){background:#0b1f3a url('/assets/ice-map-blur.webp') center/cover no-repeat!important}
 }
 
+/* The map is clipped, never scrolled: following KAŞİF (scrollIntoView) must not slide
+   the map sideways, as it did on tablets when a wide weather layer spilled out. */
+.adventure-map .all-missions.chapter-map-0{overflow:clip!important}
+
 /* The fact robot on every world map: top left, under the icon strip, where no
    mission sits on any map. Tap: the next fact pops in. */
 
