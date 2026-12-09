@@ -56,20 +56,47 @@ export const MAP_WATER = [
   {r:[770,950,840,1060],flow:[1,.3],speed:16},
   {r:[840,950,1024,1400],flow:[.25,1],speed:45,fall:true}
 ];
-// The wide floating-island map (journey-map.webp, 1536×1024): its rivers, the
-// distant river, and three waterfalls (top, middle, right).
+// The wide floating-island map (journey-map.webp, 1536×1024): four waterfalls (top,
+// distant twin, right, middle) and the three river stretches between them. The mask
+// is traced from the painting's own water colours when the map opens (waterMask), so
+// streaks never land on rocks, grass, sky or mountains. `fade` softens the bottom of
+// a fall that drops into the clouds; `far` falls are told apart from the haze by
+// brightness alone.
 export const MAP_WATER_WIDE = [
-  {r:[600,180,700,300],flow:[0,1],speed:80,fall:true},
-  {r:[700,140,1120,250],flow:[1,.2],speed:10},
-  {r:[700,250,1180,300],flow:[1,.3],speed:18},
-  {r:[560,300,1180,440],flow:[1,.35],speed:18},
-  {r:[960,440,1080,540],flow:[.5,1],speed:20},
-  {r:[1080,440,1290,520],flow:[.6,1],speed:22},
-  {r:[640,540,960,660],flow:[.7,1],speed:20},
-  {r:[640,660,830,720],flow:[.7,1],speed:20},
-  {r:[830,660,980,900],flow:[0,1],speed:90,fall:true},
-  {r:[1180,520,1370,840],flow:[0,1],speed:90,fall:true}
+  {r:[622,192,702,296],flow:[0,1],speed:210,fall:true},
+  {r:[842,150,928,212],flow:[0,1],speed:90,fall:true,far:true},
+  {r:[1175,515,1378,860],flow:[0,1],speed:240,fall:true,fade:.3},
+  {r:[828,662,988,955],flow:[0,1],speed:240,fall:true,fade:.3},
+  {r:[540,296,1010,420],flow:[1,.3],speed:30},
+  {r:[960,420,1310,515],flow:[1,.45],speed:34},
+  {r:[630,515,1000,662],flow:[.75,.65],speed:32}
 ];
+/** How much of a pixel is water (0–1), from its colour; see MAP_WATER_WIDE. */
+export function waterAmount(region, r, g, b) {
+  const cyan = b > 140 && g > 130 && b - r > 45 && g - r > 25 && g < b + 25;
+  const foam = r > 165 && g > 190 && b > 200 && b >= r && b >= g - 8;
+  if (region.far) return b > 238 && b - r > 60 ? 1 : 0;
+  if (region.fall) return cyan || foam ? 1 : 0;
+  return cyan ? 1 : foam && b - r > 15 ? .7 : 0;
+}
+/** A soft-edged mask of the water inside one region, traced from the artwork. */
+function waterMask(art, region) {
+  const [x0, y0, x1, y1] = region.r, w = x1 - x0, h = y1 - y0;
+  const read = document.createElement('canvas'); read.width = w; read.height = h;
+  const rc = read.getContext('2d', { willReadFrequently: true }); rc.drawImage(art, x0, y0, w, h, 0, 0, w, h);
+  const pixels = rc.getImageData(0, 0, w, h), d = pixels.data;
+  for (let y = 0; y < h; y++) {
+    const t = y / h, f = region.fade ? Math.min(1, Math.max(0, (1 - t) / region.fade)) : 1, fade = f * f * (3 - 2 * f);
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4, a = waterAmount(region, d[i], d[i + 1], d[i + 2]) * fade;
+      d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = Math.round(a * 255);
+    }
+  }
+  rc.putImageData(pixels, 0, 0);
+  const mask = document.createElement('canvas'); mask.width = w; mask.height = h;
+  const mc = mask.getContext('2d'); mc.filter = 'blur(1.2px)'; mc.drawImage(read, 0, 0);
+  return mask;
+}
 export const CARD_WATER = [
   {r:[240,410,420,480],flow:[.15,1],speed:24},
   {r:[240,480,385,810],flow:[0,1],speed:70,fall:true},
@@ -82,25 +109,38 @@ function streakTile(fall, seed = 7) {
   const rand = () => ((s = (s * 16807) % 2147483647) / 2147483647);
   const tile = document.createElement('canvas'); tile.width = tile.height = TILE;
   const t = tile.getContext('2d'); t.lineCap = 'round';
-  for (let i = 0; i < (fall ? 56 : 38); i++) {
-    const x = rand() * TILE, y = rand() * TILE;
-    const len = fall ? 18 + rand() * 50 : 5 + rand() * 12;
-    const alpha = fall ? .22 + rand() * .4 : .16 + rand() * .32;
-    t.strokeStyle = `rgba(240,255,255,${alpha.toFixed(2)})`;
-    t.lineWidth = fall ? .8 + rand() * 1.8 : 1 + rand() * 1.4;
-    // Each streak is drawn across the wrapped edges so the tile repeats seamlessly.
+  // Each stroke fades in and out along its length, so water reads as soft ribbons
+  // (falls) and glints (rivers), not hard scan lines.
+  const strand = (x, y, len, width, alpha) => {
     for (const dx of [-TILE, 0, TILE]) for (const dy of [-TILE, 0, TILE]) {
+      const g = t.createLinearGradient(0, y + dy, 0, y + dy + len);
+      g.addColorStop(0, 'rgba(240,255,255,0)'); g.addColorStop(.45, `rgba(240,255,255,${alpha.toFixed(2)})`); g.addColorStop(1, 'rgba(240,255,255,0)');
+      t.strokeStyle = g; t.lineWidth = width;
+      // Drawn across the wrapped edges so the tile repeats seamlessly.
       t.beginPath(); t.moveTo(x + dx, y + dy); t.lineTo(x + dx, y + dy + len); t.stroke();
     }
+  };
+  if (fall) {
+    for (let i = 0; i < 7; i++) strand(rand() * TILE, rand() * TILE, 70 + rand() * 60, 6 + rand() * 6, .1 + rand() * .08);
+    for (let i = 0; i < 34; i++) strand(rand() * TILE, rand() * TILE, 30 + rand() * 70, 1.2 + rand() * 2.2, .3 + rand() * .4);
+  } else {
+    for (let i = 0; i < 30; i++) strand(rand() * TILE, rand() * TILE, 6 + rand() * 14, 1 + rand() * 1.6, .25 + rand() * .35);
+    t.fillStyle = 'rgba(255,255,255,.75)';
+    for (let i = 0; i < 8; i++) { const x = rand() * TILE, y = rand() * TILE; t.beginPath(); t.arc(x, y, .9 + rand() * .8, 0, Math.PI * 2); t.fill(); }
   }
   return tile;
 }
-function waterRegions(maskImage, regions) {
+/**
+ * `source` is either a black-and-white mask picture (the world card) or, with
+ * `traced`, the painting itself, whose water pixels are found by colour.
+ */
+function waterRegions(source, regions, traced = false) {
   const fallTile = streakTile(true), riverTile = streakTile(false, 19);
   return regions.map(region => {
     const [x0, y0, x1, y1] = region.r, w = x1 - x0, h = y1 - y0;
-    const mask = document.createElement('canvas'); mask.width = w; mask.height = h;
-    mask.getContext('2d').drawImage(maskImage, x0, y0, w, h, 0, 0, w, h);
+    let mask;
+    if (traced) mask = waterMask(source, region);
+    else { mask = document.createElement('canvas'); mask.width = w; mask.height = h; mask.getContext('2d').drawImage(source, x0, y0, w, h, 0, 0, w, h); }
     const layer = document.createElement('canvas'); layer.width = w; layer.height = h;
     const l = layer.getContext('2d');
     const [dx, dy] = region.flow, len = Math.hypot(dx, dy);
@@ -114,8 +154,9 @@ function paintWater(c, regions, time, overlay = true) {
   for (const p of regions) {
     const a = p.l;
     a.globalCompositeOperation = 'source-over'; a.clearRect(0, 0, p.w, p.h);
-    // Two layers at different scales and speeds avoid a visibly repeating tile.
-    [[1, 1, 1], [1.7, .62, .7]].forEach(([scale, rate, alpha], i) => {
+    // Two layers at different scales and speeds avoid a visibly repeating tile; on a
+    // fall the near layer rushes past the far one, which gives the water depth.
+    (p.fall ? [[1, 1, .85], [1.6, 1.4, .6]] : [[1, 1, 1], [1.7, .62, .7]]).forEach(([scale, rate, alpha], i) => {
       const pattern = p.patterns[i], travel = (time * p.speed * rate) % (TILE * scale);
       pattern.setTransform(new DOMMatrix().translate(p.w / 2, p.h / 2).rotate(p.angle).translate(0, travel).scale(scale));
       a.globalAlpha = alpha; a.fillStyle = pattern; a.fillRect(0, 0, p.w, p.h);
@@ -240,7 +281,8 @@ export function mountIllustrations(root) {
       // Neptune's card (world 3) is a still picture.
       else if (chapter === 2) entry.still = true;
       else if (chapter === 0) entry.regions = waterRegions(plate, CARD_WATER);
-      else if (plate) entry.regions = waterRegions(plate, canvas.dataset.water === 'wide' ? MAP_WATER_WIDE : MAP_WATER);
+      else if (canvas.dataset.water === 'wide') entry.regions = waterRegions(img, MAP_WATER_WIDE, true);
+      else if (plate) entry.regions = waterRegions(plate, MAP_WATER);
       else { canvas.hidden = true; return; }
       canvas.width = img.width; canvas.height = img.height;
       add(entry);
@@ -249,7 +291,8 @@ export function mountIllustrations(root) {
   function tick(now) {
     if (stopped) return;
     frame = requestAnimationFrame(tick);
-    if (now - last < 45 || document.hidden) return;
+    // About 30 frames a second: smooth enough for fast-falling water, light on tablets.
+    if (now - last < 32 || document.hidden) return;
     const dt = Math.min(60, now - last); last = now;
     const enabled = document.documentElement.dataset.sceneryMotion !== 'off';
     if (enabled) time += dt / 1000;

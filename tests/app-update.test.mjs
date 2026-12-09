@@ -229,11 +229,21 @@ test('Certificate file names are plain and the wording matches on screen and in 
 });
 
 // --- Home screen motion ------------------------------------------------------
-import { MAP_WATER_WIDE, HOME_STARS, starShine, homeBlinking } from '../dist/illustration-motion.js';
+import { MAP_WATER_WIDE, HOME_STARS, starShine, homeBlinking, waterAmount } from '../dist/illustration-motion.js';
 import { existsSync as fileExists } from 'node:fs';
 
 test('The island map has flowing water inside the picture, and home stars twinkle at their own pace', () => {
-  assert.ok(fileExists('dist/assets/journey-map-water-mask.png'));
+  // The streaks are masked by the painting's own water colours, not a separate mask file.
+  assert.ok(!fileExists('dist/assets/journey-map-water-mask.png'), 'the old hand-made mask is gone');
+  const river = MAP_WATER_WIDE.find(r => !r.fall), fall = MAP_WATER_WIDE.find(r => r.fall && !r.far), far = MAP_WATER_WIDE.find(r => r.far);
+  assert.equal(waterAmount(river, 60, 183, 216), 1, 'bright river blue is water');
+  assert.equal(waterAmount(river, 70, 120, 60), 0, 'grass is dry');
+  assert.equal(waterAmount(river, 120, 110, 105), 0, 'rock is dry');
+  assert.equal(waterAmount(fall, 230, 245, 250), 1, 'white foam on a fall is water');
+  assert.equal(waterAmount(river, 235, 240, 238), 0, 'a white cloud is not river');
+  assert.equal(waterAmount(far, 159, 199, 246), 1, 'the distant fall');
+  assert.equal(waterAmount(far, 169, 193, 228), 0, 'the hazy sky beside it');
+  for (const f of MAP_WATER_WIDE.filter(r => r.fall && !r.far)) assert.ok(f.speed >= 200, 'falls rush down');
   for (const { r: [x0, y0, x1, y1] } of MAP_WATER_WIDE) assert.ok(x0 >= 0 && y0 >= 0 && x1 <= 1536 && y1 <= 1024 && x0 < x1 && y0 < y1);
   // Water areas never overlap, so no strip is painted twice.
   MAP_WATER_WIDE.forEach((a, i) => MAP_WATER_WIDE.slice(i + 1).forEach(b => {

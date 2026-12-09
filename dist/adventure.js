@@ -1,3 +1,4 @@
+import { mapFxMarkup } from './map-fx.js';
 import { CHAPTERS, LEVELS, WORLDS } from './levels.js';
 import { brandMarkup } from './brand.js';
 import { chapterMissionCount } from './chapter-config.js';
@@ -54,12 +55,11 @@ function buildingSigns(chapter, map = false) {
 const weather = chapter => `<div class="map-weather weather-${['earth', 'mars', 'neptune'][chapter]}" aria-hidden="true"><i class="wx wx-a"></i><i class="wx wx-b"></i></div>`;
 function livingScenery(chapter=0, card=false) {
   if(card)return `<canvas class="chapter-animation" data-illustration="chapter" data-chapter="${chapter}" data-src="/assets/chapter-islands.webp" aria-hidden="true"></canvas>`;
-  // Chapter 2 is Mars: no terrestrial wildlife or flowing-water effects.
-  if (chapter === 1) return weather(1);
-  // The ice map is still: falling snow kept tablets redrawing the whole map.
-  if (chapter === 2) return weather(2);
-  // The wide Explorer map: its rivers and waterfalls flow, and birds fly over it.
-  return weather(0) + `<canvas class="water-texture" data-illustration="water" data-water="wide" data-src="/assets/journey-map.webp" data-mask="/assets/journey-map-water-mask.png" aria-hidden="true"></canvas><canvas class="bird-layer" data-illustration="birds" aria-hidden="true"></canvas>`;
+  // Each world also gets its living effects (map-fx.js): Mars dust, Neptune mist and snow.
+  if (chapter === 1) return weather(1) + mapFxMarkup(1);
+  if (chapter === 2) return weather(2) + mapFxMarkup(2);
+  // The wide Explorer map: its rivers and waterfalls flow, mist rises and birds fly over it.
+  return weather(0) + mapFxMarkup(0) + `<canvas class="water-texture" data-illustration="water" data-water="wide" data-src="/assets/journey-map.webp" aria-hidden="true"></canvas><canvas class="bird-layer" data-illustration="birds" aria-hidden="true"></canvas>`;
 }
 
 export function adventureMenu({ page, chapter, world, lang, progress, sound, theme, unlockAll, motion = true }) {

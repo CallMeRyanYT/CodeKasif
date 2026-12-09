@@ -58,7 +58,9 @@ test('Home animates the original illustration and the island map’s water flows
   assert.match(home,/data-illustration="robot"/);
   assert.doesNotMatch(home,/menu-robot scene-host/);
   const map=adventureMenu(options);
-  assert.match(map,/class="water-texture" data-illustration="water" data-water="wide" data-src="\/assets\/journey-map\.webp" data-mask="\/assets\/journey-map-water-mask\.png"/);
+  // The water mask is traced from the painting itself (illustration-motion.js waterMask).
+  assert.match(map,/class="water-texture" data-illustration="water" data-water="wide" data-src="\/assets\/journey-map\.webp" aria-hidden/);
+  assert.doesNotMatch(map,/data-mask=/);
   assert.match(map,/data-illustration="birds"/);
   assert.doesNotMatch(map,/river-current|waterfall-mist/);
   // Names are HTML text, never URL-encoded ("Wake%20Up").
