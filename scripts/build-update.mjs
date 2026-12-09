@@ -22,7 +22,7 @@ export const MIN_NATIVE_VERSION = '1.0.1';
 // The newest APK on GitHub. Older apps keep updating the game as usual, but show a
 // small "new version of the app" banner with the download link. Raise it only once
 // that APK release has finished building, so the link never gives an older APK.
-export const LATEST_NATIVE_VERSION = '1.0.3';
+export const LATEST_NATIVE_VERSION = '1.0.6';
 const GENERATED = new Set(['build-info.js', 'app-update.json']);
 /** SHA-256 of a file's bytes, hex: the name the tablets ask for and check. */
 export const fileHash = data => createHash('sha256').update(data).digest('hex');
