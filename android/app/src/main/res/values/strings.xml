@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">Code KAŞİF</string>
     <string name="title_activity_main">Code KAŞİF</string>
-    <string name="package_name">com.kesfetlab.code</string>
-    <string name="custom_url_scheme">com.kesfetlab.code</string>
+    <string name="package_name">com.codekasif.app</string>
+    <string name="custom_url_scheme">com.codekasif.app</string>
 </resources>

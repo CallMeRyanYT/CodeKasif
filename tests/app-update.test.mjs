@@ -141,7 +141,12 @@ test('The game, website and app are called Code KAŞİF, and updates come from i
   assert.ok(read('dist/index.html').includes('<title>Code KAŞİF · Coding Adventure</title>'));
   assert.equal(JSON.parse(read('dist/manifest.webmanifest')).short_name, 'Code KAŞİF');
   assert.equal(JSON.parse(read('capacitor.config.json')).appName, 'Code KAŞİF');
-  assert.equal(JSON.parse(read('capacitor.config.json')).appId, 'com.kesfetlab.code', 'the hidden app ID stays, so tablets keep updating and keep progress');
+  // Since v1.0.7 the app has its own ID: a separate app from the old Keşfet Code one.
+  assert.equal(JSON.parse(read('capacitor.config.json')).appId, 'com.codekasif.app');
+  for (const file of ['android/app/build.gradle', 'android/app/src/main/res/values/strings.xml', 'android/app/src/main/java/com/codekasif/app/MainActivity.java']) {
+    assert.ok(read(file).includes('com.codekasif.app'), file);
+    assert.ok(!read(file).includes('kesfetlab'), `${file} has no old ID`);
+  }
   assert.ok(read('android/app/src/main/res/values/strings.xml').includes('<string name="app_name">Code KAŞİF</string>'));
   assert.ok(read('scripts/build-update.mjs').includes('/CodeKasif/releases/latest/download/CodeKasif.apk'));
   assert.ok(read('.github/workflows/android-release.yml').includes('cp KesfetCode.apk') === false);
