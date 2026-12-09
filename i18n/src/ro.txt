@@ -556,3 +556,5 @@
 555	PROGRAM
 556	terminat
 557	Ia-o de la capăt
+558	Te rog, folosește un ecran mai mare
+559	Acest joc este făcut pentru tablete și calculatoare. Deschide-l pe un ecran mai mare ca să joci!

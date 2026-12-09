@@ -2620,8 +2620,8 @@
    "planet-facts.js"
   ]
  },
- "Earth is tilted, and that tilt gives us the seasons as we travel around the Sun!": {
-  "tr": "Dünya eğik durur; Güneş’in etrafında dolaşırken bu eğiklik bize mevsimleri verir!",
+ "Earth is tilted, and that tilt gives us our seasons!": {
+  "tr": "Dünya eğik durur ve bu eğiklik bize mevsimleri verir!",
   "files": [
    "planet-facts.js"
   ]
@@ -2871,6 +2871,18 @@
   "tr": "Neptün",
   "files": [
    "rocket-trip.js"
+  ]
+ },
+ "Please use a bigger screen": {
+  "tr": "Lütfen daha büyük bir ekran kullan",
+  "files": [
+   "small-screen.js"
+  ]
+ },
+ "This game is made for tablets and computers. Open it on a bigger screen to play!": {
+  "tr": "Bu oyun tabletler ve bilgisayarlar için yapıldı. Oynamak için daha büyük bir ekranda aç!",
+  "files": [
+   "small-screen.js"
   ]
  },
  "KAŞİF wakes up": {

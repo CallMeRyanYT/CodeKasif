@@ -556,3 +556,5 @@
 555	PROGRAMM
 556	geschafft
 557	Neu anfangen
+558	Bitte nutze einen größeren Bildschirm
+559	Dieses Spiel ist für Tablets und Computer gemacht. Öffne es zum Spielen auf einem größeren Bildschirm!

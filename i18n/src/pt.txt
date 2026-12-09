@@ -556,3 +556,5 @@
 555	PROGRAMA
 556	concluída
 557	Recomeçar
+558	Usa um ecrã maior, por favor
+559	Este jogo foi feito para tablets e computadores. Abre-o num ecrã maior para jogar!

@@ -1,0 +1,9 @@
+/* Phones: the game is hidden and a friendly card asks for a bigger screen (small-screen.js). */
+html[data-small-screen=true],html[data-small-screen=true] body{height:100%;overflow:hidden}
+html[data-small-screen=true] #app{display:none!important}
+#small-screen{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:linear-gradient(#00162bd9,#00162be6),url('/assets/journey-map.webp') center/cover no-repeat;color:#eef8fc;text-align:center;font-family:'DM Sans',system-ui,sans-serif}
+.small-screen-card{max-width:340px;padding:22px 22px 24px;border:1px solid #3d6a7e;border-radius:22px;background:#0c2b3df0;box-shadow:0 10px 30px #0009}
+.small-screen-card img{display:block;width:96px;height:auto;margin:0 auto 10px;filter:drop-shadow(0 6px 8px #0007)}
+.small-screen-card h1{margin:0 0 8px;font-size:22px;line-height:1.2;letter-spacing:0;word-spacing:normal;color:#ffc437}
+.small-screen-card p{margin:0;font-size:15px;line-height:1.45;color:#d6ecf5}
+@media(orientation:landscape){.small-screen-card{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 16px;align-items:center;max-width:520px;text-align:left}.small-screen-card img{grid-row:1/3;width:84px;margin:0}.small-screen-card h1{align-self:end;margin:0}.small-screen-card p{align-self:start}}

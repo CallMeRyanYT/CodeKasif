@@ -556,3 +556,5 @@
 555	PROGRAMME
 556	réussie
 557	Recommencer
+558	Utilise un écran plus grand, s’il te plaît
+559	Ce jeu est fait pour les tablettes et les ordinateurs. Ouvre-le sur un écran plus grand pour jouer !

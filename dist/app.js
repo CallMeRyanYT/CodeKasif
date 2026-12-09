@@ -9,6 +9,7 @@ import { PUZZLE_GEOMETRY, CONNECTED_STACK, createPuzzleWorkspace, puzzleBlockCou
 import { AmbientMusic } from './ambient.js';
 import { mountIllustrations } from './illustration-motion.js';
 import { mountTabletSupport } from './tablet.js';
+import { updateSmallScreenNotice } from './small-screen.js';
 import { mountMotionBudget } from './motion-budget.js';
 import { routePreview, routePreviewSvg } from './route-preview.js';
 import { startAppUpdates, appUpdater, mountVersionLabel } from './app-update.js';
@@ -400,6 +401,7 @@ function render({ preserveCanvas = true } = {}) {
   disposeGuide(); disposeIllustrations(); disposePuzzle(); disposeRoad();
   activeBoard().setReducedMotion(reducedRobotMotion);
   document.documentElement.lang = lang;
+  updateSmallScreenNotice(document, text);
   // Arabic reads right to left; the board and blocks keep their layout.
   document.documentElement.dataset.rtl = String(isRtl(lang));
   document.documentElement.dataset.theme = theme;
@@ -736,6 +738,7 @@ document.addEventListener('keydown', e => { if (view !== 'game' || running || do
 window.addEventListener('storage', e => { if (e.key === 'kesfet-code-progress-v2') { progress = normalizeProgress(read(e.key, null)); if (view === 'menu') render(); } if (e.key === MARS_PROGRESS_KEY) { marsProgress = normalizeProgress(read(e.key, null)); if (view === 'menu') render(); } if (e.key === ICE_PROGRESS_KEY) { iceProgress = normalizeProgress(read(e.key, null)); if (view === 'menu') render(); } });
 render();
 mountTabletSupport({ lang: () => lang });
+addEventListener('resize', () => updateSmallScreenNotice(document, text));
 mountLanguageMenus();
 startBlinking();
 // Never reload over a child's running program; menus are safe to refresh.

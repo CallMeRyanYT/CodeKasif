@@ -556,3 +556,5 @@
 555	PROQRAM
 556	tamamlandı
 557	Yenidən başla
+558	Zəhmət olmasa, daha böyük ekrandan istifadə et
+559	Bu oyun planşetlər və kompüterlər üçün hazırlanıb. Oynamaq üçün onu daha böyük ekranda aç!

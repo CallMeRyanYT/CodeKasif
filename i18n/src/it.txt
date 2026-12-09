@@ -556,3 +556,5 @@
 555	PROGRAMMA
 556	completata
 557	Ricomincia
+558	Usa uno schermo più grande, per favore
+559	Questo gioco è fatto per tablet e computer. Aprilo su uno schermo più grande per giocare!
